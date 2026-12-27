@@ -166,7 +166,7 @@ header{margin:0}header h1{font:600 25px/1.1 Georgia,serif;letter-spacing:-.7px;m
 button{font-size:14px;padding:10px 13px;font-weight:600;transition:filter .14s,background-color .14s}
 button:hover:enabled{filter:brightness(.94)}
 button:active:enabled{transform:translateY(1px)}
-body:not(.expert) .technical,body.expert .basic,body:not(.expert) #coords,body:not(.expert) #sheetGC,body:not(.expert) #styleHint,body:not(.expert) #deviceState,body:not(.expert) #syncBoard,body:not(.expert) #desk>details,body:not(.expert) #gridSettings,body:not(.expert) #machine,body:not(.expert) #stats,body:not(.expert) #practicePanel,body:not(.expert) #bankPanel,body:not(.expert) #sheetPanel{display:none!important}
+body:not(.expert) .technical,body.expert .basic,body:not(.expert) #coords,body:not(.expert) #sheetGC,body:not(.expert) #styleHint,body:not(.expert) #deviceState,body:not(.expert) #desk>details,body:not(.expert) #gridSettings,body:not(.expert) #machine,body:not(.expert) #stats,body:not(.expert) #practicePanel,body:not(.expert) #bankPanel,body:not(.expert) #sheetPanel{display:none!important}
 #composition{display:grid;grid-template-columns:clamp(345px,32vw,445px) minmax(0,1fr);gap:22px;align-items:start}
 #inputs,#viewer,.belowTools{min-width:0}
 #inputs{display:grid;gap:14px;align-content:start}
@@ -194,7 +194,7 @@ body:not(.expert) .technical,body.expert .basic,body:not(.expert) #coords,body:n
 #quickPanel .setting{min-height:33px}
 #quickPanel label>span{display:flex;gap:6px;align-items:center}
 #quickPanel select{font-size:14px;color:#23483f;background:#f6f8f4;border:1px solid #dee5db}
-#simpleModes{display:flex;gap:5px;padding:4px;background:#eef1eb;border-radius:10px;margin-top:12px}
+#simpleModes{display:flex;flex-wrap:wrap;gap:5px;padding:4px;background:#eef1eb;border-radius:10px;margin-top:12px}
 #simpleModes button{flex:1;background:transparent;color:#39594e;padding:8px 5px;font-weight:600}
 #simpleModes button[aria-pressed=true]{background:#fff;box-shadow:0 1px 5px #1f463626;color:#155745}
 #viewer{position:sticky;top:88px;overflow:hidden}
@@ -418,24 +418,238 @@ body:not(.expert) #dock:not(.online) #linkUSB{background:#e5ebe4;color:#214b40}
 #quickSetup>div{flex:1;min-width:190px}
 #suggestSetup{justify-content:center;padding:7px}
 #suggestSetup button{padding:7px;font-size:13px}
+#limitReadout span{background:#edf1ef;padding:6px 10px;border-radius:7px;font-size:13px}
+#limitReadout span[data-active="true"]{background:#ffe3cf;color:#87341b}
+#limitReadout span[data-active="false"]{background:#deefe6;color:#19583e}
+#toolsNote{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:7px 0}
+#toolsNote :is(select,button){padding:5px 8px;font-size:13px;width:auto}
+#toolsNote label{display:flex;align-items:center;gap:5px;font-size:13px}
+#traceUI{border:1px solid #bdcdc6;color:#204137;border-radius:14px;width:min(560px,90vw)}
+#traceUI::backdrop{background:#162e275c}
+#traceUI canvas{display:block;width:100%;margin:12px auto;background:#fafaf7}
+#traceUI label{display:flex;justify-content:space-between;margin:9px 0}
+#paper svg rect[data-object]{fill:transparent;pointer-events:all;cursor:grab;touch-action:none}
+#paper .noteObject circle{fill:white;stroke:#257961;stroke-width:1.6px;vector-effect:non-scaling-stroke;touch-action:none;pointer-events:all;opacity:0}
+#paper .noteObject:hover circle,#paper .noteObject.moving circle{opacity:1}
+@media (hover:none){#paper .noteObject circle{opacity:1}}
+.objectSize{position:fixed;pointer-events:none;z-index:10000;background:#19493e;color:white;padding:6px 10px;border-radius:7px;font:13px system-ui}
+#paper svg .noteObject:hover rect[data-object],#paper svg .noteObject.moving rect[data-object]{stroke:#257961;stroke-width:.4;stroke-dasharray:2 1;fill:#2579610a}
+#objectMenu.editBlock{width:min(590px,94vw);max-height:92dvh;overflow:auto;box-sizing:border-box}
+#objectMenu::backdrop{background:#162e275c}
+#objectMenu.editBlock .row,.blockBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#objectMenu.editBlock #objectDelete{order:-1;background:transparent!important;color:#a83b22;margin-right:auto}
+#objectTip{font-size:14px;line-height:1.45}
+.blockGrid{overflow:auto;max-height:28vh;margin-top:8px}
+.blockGrid table{width:100%;border-collapse:collapse}
+.blockGrid td{padding:0;border:1px solid #c9d6d1}
+#blockFields .blockGrid input{width:100%;min-width:94px;border:0;border-radius:0;padding:8px;box-sizing:border-box}
+#blockFields input:focus{outline:2px solid #287566;outline-offset:-2px}
+.blockGrid tr:first-child input{background:#e8f1eb;font-weight:600}
+.blockBar button{font-size:13px;padding:7px}
+#blockFields label{display:flex;align-items:center;gap:6px}
+#blockFields input{min-width:0;width:100%;flex:1}
+.blockAxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 15px;margin-top:10px}
+#blockPreview{width:100%;height:clamp(115px,23vh,220px);margin:14px 0;background:#f7f9f6;border-radius:10px}
+#blockStatus{color:#a83b22;font-size:14px;margin:10px 0}
+#compose,#handwriting{
+ --ink:#213b33;--muted:#516960;--accent:#205847;--line:#dce5df;--surface:#f5f8f5;
+ --tiny:12px;--ui:14px;--title:17px;--unit:4px;--round:10px;--focus:0 0 0 3px #22664a20;
+ --pace:120ms;
+ color:var(--ink)
+}
+#inputs :is(#compose,#handwriting) h2,#inputs #compose h2 label{font-size:var(--title)}
+#compose .noteHeader,#compose .noteActions,#compose #toolsNote{display:flex;align-items:center;gap:var(--unit)}
+#compose .noteHeader{justify-content:space-between;margin-bottom:12px}
+#compose .noteActions{gap:2px}
+#compose .noteIcon{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:32px;min-height:32px;color:var(--accent);border-radius:7px;background:transparent;padding:5px;font:600 13px system-ui}
+#compose svg.noteSymbol{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#compose #generate{background:#e8f1eb;padding:6px 9px;margin-left:4px}
+#compose .notePad{border:1px solid #bacdc1;border-radius:var(--round);overflow:hidden}
+#compose .notePad:focus-within{border-color:var(--accent);box-shadow:var(--focus)}
+#compose #toolsNote{margin:0;padding:4px 6px;gap:2px;background:var(--surface);border-bottom:1px solid var(--line);flex-wrap:nowrap}
+#compose #toolsNote #localSize{background:transparent;border:0;color:var(--ink);padding:5px 1px;min-height:32px;font-size:13px;width:78px}
+#compose #underNote{border-left:1px solid var(--line);border-radius:0}
+#compose #imageNote{margin-left:auto}
+#compose #source{display:block;padding:12px;border:0;outline:0;margin:0;background:white;line-height:1.55;border-radius:0;color:var(--ink)}
+#compose #draftLine{margin:4px 0 8px;line-height:1.4;color:var(--muted)}
+#compose #draftState{overflow-wrap:anywhere}
+#compose #draftAction{white-space:nowrap;font-size:var(--tiny);min-height:30px}
+#compose #toolsHint{display:block;margin:6px 0;color:#914020}
+#compose #toolsHint:empty{display:none}
+#inputs :is(#compose,#handwriting) small{letter-spacing:normal;font:var(--tiny)/1.5 system-ui}
+#inputs :is(#compose,#handwriting) details{margin:0;background:none;border-radius:0;padding:0;border-top:1px solid var(--line);color:var(--ink)}
+#inputs :is(#compose,#handwriting) summary{list-style:none;display:flex;align-items:center;gap:10px;font-size:var(--ui);font-weight:550;min-height:41px}
+#inputs :is(#compose,#handwriting) summary::-webkit-details-marker{display:none}
+#inputs :is(#compose,#handwriting) summary:after{content:'';margin:0 5px 0 auto;width:6px;height:6px;border:solid var(--muted);border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translateY(-2px)}
+#inputs :is(#compose,#handwriting) details[open]>summary:after{transform:rotate(225deg)}
+#compose summary svg{color:var(--muted)}
+#compose details p{font-size:13px;color:var(--muted);line-height:1.5}
+#compose #noteSettings label{display:flex;align-items:center;gap:7px;min-height:34px}
+#compose #noteSettings input{accent-color:var(--accent)}
+#inputs #handwriting .setting{display:grid;grid-template-columns:minmax(0,1fr) 36% 54px;gap:8px;margin:9px 0;min-height:26px;font-size:var(--ui)}
+#inputs #handwriting .setting input{width:100%;margin:0}
+#handwriting .setting :is(span,output){text-align:right;font-size:13px;color:var(--accent);white-space:nowrap}
+#inputs #handwriting #inkSettings{margin-top:12px}
+#inputs #handwriting #inkSettings .setting{margin-top:0}
+#handwriting #wobbleHint{color:var(--muted)}
+#inputs :is(#compose,#handwriting) :is(button,summary,select):hover:not(:disabled){background-color:#e4efe9;color:#164736}
+#inputs :is(#compose,#handwriting) :is(button,summary,select):active:not(:disabled){background:#cfe2d7}
+#inputs :is(#compose,#handwriting) :is(button,summary,select):focus-visible{outline:2px solid #23664f;outline-offset:-2px}
+@media(min-width:761px){#inputs :is(#compose,#handwriting){padding-bottom:10px}}
+@media(max-width:370px){#compose #imageNote span,#compose #generate svg{display:none}}
+:root{--ink:#213b33;--muted:#516960;--accent:#205847;--line:#dce5df;--surface:#f5f8f5;--round:10px;--ui:14px;--title:17px}
+body{background:#f3f5f1;color:var(--ink)}
+#dock{background:#f3f5f1;border-color:#d6e0d9}
+#dock header h1{font:680 20px system-ui;letter-spacing:-.5px}
+#dock .row{gap:7px}
+#dock>label{font-size:13px;color:var(--muted);line-height:1.55}
+#dock #openDesk[aria-expanded=true],#dock #moreUI[aria-pressed=true]{color:#fff;background:var(--accent)}
+#dock button.light,#printTools button.light,#desk button.light,#viewer .plain,#quickPanel .plain,.belowTools button.light{background:#e8f1eb;color:var(--accent)}
+#desk,#inputs>details,#quickPanel,.belowTools>details,#viewer{border-color:var(--line);border-radius:16px;box-shadow:none}
+:is(#dock,#desk,#quickPanel,#machine,#gridSettings,#viewer,.belowTools) small{letter-spacing:normal;color:var(--muted);font:13px/1.45 system-ui}
+:is(#desk,#quickPanel,#gridSettings,#machine,#viewer,.belowTools) :is(input[type=number],input[type=text],select){box-sizing:border-box;font:14px system-ui;color:var(--ink);background:#fff;border:1px solid #bacdc1;border-radius:7px;padding:6px 8px;min-height:33px;font-variant-numeric:tabular-nums}
+:is(#desk,#quickPanel,#gridSettings,#machine,#viewer,.belowTools) select{background-color:var(--surface)}
+:is(#desk,#quickPanel,#gridSettings,#machine,#viewer,.belowTools,#dock) :is(button,input,select,summary):focus-visible{outline:2px solid #216e57;outline-offset:2px}
+:is(#desk,#quickPanel,#gridSettings,#machine,#viewer,.belowTools,#dock) input{accent-color:var(--accent)}
+:is(#desk,#gridSettings,#machine,.belowTools) p{color:var(--muted);font-size:13px;line-height:1.45}
+:is(#desk,#gridSettings,#machine,.belowTools) p:empty{display:none}
+:is(#desk,#gridSettings,#machine,.belowTools) summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:34px;font-weight:600;color:var(--ink)}
+:is(#desk,#gridSettings,#machine,.belowTools) summary:hover{color:#197051}
+:is(#desk,#gridSettings,#machine,.belowTools) summary::-webkit-details-marker{display:none}
+:is(#desk,#gridSettings,#machine,.belowTools) summary:after{content:'';margin:0 6px 0 auto;width:6px;height:6px;flex-shrink:0;border:solid var(--muted);border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translateY(-2px)}
+:is(#desk,#gridSettings,#machine,.belowTools details)[open]>summary:after,#desk details[open]>summary:after{transform:rotate(225deg)}
+#inputs :is(#gridSettings,#machine){padding-block:10px}
+#inputs #quickPanel h2,#viewer #previewHeading,#desk>summary{font-size:var(--title);font-weight:680;letter-spacing:-.2px}
+.uiSymbol{width:18px;height:18px;vertical-align:middle;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;color:var(--accent)}
+#quickPanel #swapFormat{padding:7px 10px;font-weight:600}
+#inputs #quickPanel .setting{margin-top:7px;gap:8px;min-height:34px}
+#inputs #quickPanel .setting input[type=number]{width:75px}
+#quickPanel .setting span:has(input){font-size:13px;color:var(--muted);justify-content:flex-end}
+#quickPanel #simpleModes{gap:2px;flex-wrap:nowrap;background:#edf2ed;margin:12px 0}
+#quickPanel #simpleModes button{white-space:nowrap;min-height:36px;border-radius:7px}
+#quickPanel #simpleModes button[aria-pressed=true]{background:var(--accent);box-shadow:none;color:white}
+#quickPanel .sheetGroup{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+#quickPanel .groupHead{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:620;justify-content:space-between}
+#quickPanel #marginUnit{font-size:12px;font-weight:450;color:var(--muted)}
+#quickPanel #marginTip:empty{display:none}
+#quickPanel #flowLabel:not([hidden]),#quickPanel #transitionUI:not([hidden])>label{display:flex;align-items:center;gap:8px;justify-content:flex-start;font-size:13px;margin:9px 0 0}
+#quickPanel #transitionUI input[type=checkbox],#quickPanel #flowLabel input{margin:0;width:16px;height:16px}
+#quickPanel #transitionFields:not([hidden]){background:var(--surface);padding:4px 10px 10px;border-radius:8px;margin:9px 0}
+#quickPanel #transitionFields small,#quickPanel #leftHint{display:block;margin:6px 0}
+#quickPanel .sheetGroup .setting:first-child{margin:0!important}
+#inputs :is(#machine,#gridSettings) input[type=number]{width:84px}
+#inputs #machine section,#inputs #gridSettings .side{padding:12px 0;border-radius:0;border:0;border-top:1px solid var(--line)}
+#inputs #gridSettings .side legend{padding-left:0}
+#inputs #gridSettings .side.chosen legend{color:#1a7056}
+#desk{padding:14px 18px;scroll-margin-top:var(--dockHeight,88px)}
+#desk #quickSetup{background:var(--surface);padding:11px 14px;margin:8px 0}
+#desk #quickNote{color:var(--muted);font-size:13px}
+#desk .warnDesk{display:flex;align-items:center;gap:9px;margin:10px 0;color:#76421b;background:#fff6e8;padding:9px 12px;border-radius:8px}
+#desk .warnDesk svg{color:inherit}
+#desk #boardStrip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:12px 0 18px}
+#boardStrip #limitReadout{flex:1;min-width:min(100%,245px)}
+#desk #boardStrip button{min-height:32px;padding:7px 10px}
+#desk .controlsLayout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+#desk .consoleBox{border:1px solid var(--line);background:white;padding:13px 15px;border-radius:12px;min-width:0}
+#desk .consoleBox legend{font-size:16px;letter-spacing:-.15px;color:var(--ink);padding:0 6px;display:flex;align-items:center;gap:7px}
+#desk .consoleBox p,#desk .consoleBox small{font-size:13px;letter-spacing:0;line-height:1.45;margin:7px 0;overflow-wrap:anywhere}
+#desk .consoleBox small:not(:empty){display:block}
+#desk .consoleBox label{gap:8px;line-height:1.4;margin:8px 0}
+#desk .consoleBox label:has(input[type=checkbox]){justify-content:flex-start;font-size:13px}
+#desk .consoleBox label input[type=checkbox]{width:16px;height:16px;margin:0}
+#desk .consoleBox button,#desk #quickSetup button,#desk>.row button{font-size:13px;padding:9px 10px;border-radius:8px;min-height:36px}
+#desk .consoleBox .row{gap:6px;margin:7px 0}
+#desk .consoleBox .row button{margin:0}
+#desk .consoleBox button:disabled{background:#edf1ee;color:#68756f;opacity:1;border:1px solid #e3ebe5;cursor:not-allowed}
+#desk button:disabled{cursor:not-allowed}
+#desk .consoleBox #armLabel{background:#f1f6f2;border-radius:8px;padding:10px;margin-top:0}
+#desk .pad{padding:10px;border-radius:12px;background:#f2f6f3;gap:6px;max-width:330px}
+#desk .pad button{padding:9px 2px;margin:0;min-height:40px}
+#desk .pad button:disabled{background:#fff;color:#68756f}
+#desk .pad span{color:var(--accent);font-size:20px}
+#desk .consoleBox h3{margin:14px 0 6px;padding-top:13px;border-top:1px solid var(--line);font-size:14px;font-weight:630}
+#desk #homeSpeed{max-width:100%;flex:1 1 165px;min-width:165px}
+#desk .consoleBox #findHome{flex:1 0 106px}
+#desk .consoleBox button:enabled:hover{filter:brightness(.93)}
+#desk .consoleBox #resetCanvas{white-space:nowrap}
+#desk .consoleBox .row:has(#resetCanvas) button{flex:1 1 145px}
+#desk .consoleBox .row:has(#bindCanvas) button{flex:1 1 145px}
+#desk .consoleBox #armLabel input{flex-shrink:0}
+#desk #baseType{max-width:100%;flex:1}
+#desk details,#desk #rulerBox details{background:transparent;padding:4px 0;border-top:1px solid var(--line);margin:7px 0;border-radius:0}
+#desk details summary{font-size:14px;min-height:32px}
+#desk .consoleBox .measureLayout{gap:10px}
+#desk .measureLayout select{width:115px;max-width:100%}
+#desk .measureLayout input{width:74px}
+#desk #rulerPaper{width:75px}
+#desk .measureLayout>div:last-child{min-width:0;flex:1}
+#desk #bindEdges,#desk #simpleZero{width:100%}
+#desk #bindCanvas,#desk #captureCanvas{flex-basis:50%}
+#desk #canvasInfo,#desk #edgeRoom,#desk #measureNote{color:var(--accent)}
+#desk>.row.technical{padding-top:12px;border-top:1px solid var(--line)}
+#viewer #previewBar button,#viewer #pager button,#viewer #frameTools button{background:#edf3ef;color:var(--accent);font-size:13px;min-height:32px;border-radius:7px}
+#viewer #previewBar #frameToggle[aria-pressed=true],#viewer #pager #sheetGC:enabled{background:var(--accent);color:white}
+#viewer #paper{background:#e2e9e4}
+#viewer #pager,#viewer #frameTools{background:var(--surface);border-color:var(--line)}
+#viewer #estimate{border-top:1px solid var(--line);color:var(--muted)!important}
+#viewer #paperHelp{border:0}
+#viewer #printTools{border-top:1px solid var(--line)}
+.belowTools>details{padding:12px 16px}
+.belowTools>details>summary{font-size:14px}
+@media(min-width:761px){#viewer #printTools button{min-height:40px}#dock button{padding:9px 13px}}
+@media(max-width:1180px){#desk .controlsLayout{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ #desk .controlsLayout{grid-template-columns:minmax(0,1fr)}
+ #desk{padding:10px}
+ #desk .consoleBox{padding:10px}
+ #dock .row{gap:5px}
+ #dock #coords{font-size:12px}
+ #dock button{padding:8px;font-size:12px}
+ #viewer #previewBar button,#viewer #pager button{font-size:12px;min-height:28px}
+ #viewer #previewBar .row{gap:5px}
+ #desk .measureLayout select{width:107px}
+ #desk #rulerPaper{width:55px}
+}
+@media(max-width:385px){#desk .measureLayout label{flex-wrap:wrap}#desk #rulerPaper{width:44px}#desk .consoleBox .measureLayout{gap:5px}}
 </style><body>
+<dialog id="objectMenu" style="border:1px solid #bdcdc6;border-radius:14px;color:#204137;padding:20px">
+<h2 id="objectName"></h2><p id="objectTip">Чтобы переместить объект, потяни его на листе.<br>После отпускания текст обтечёт его автоматически.</p>
+<section id="blockForm" hidden>
+<div id="blockFields"></div>
+<svg id="blockPreview" aria-label="Предпросмотр объекта"><path stroke="#273647" stroke-width=".32" stroke-linecap="round" fill="none"/></svg>
+<div id="blockStatus" role="status"></div>
+</section>
+<div class="row"><button id="objectClose" class="light">Закрыть</button><button id="objectEdit" hidden>Настройки рисунка</button><button id="objectDelete" style="background:#a83b22">Удалить</button><button id="blockApply" hidden>Применить</button></div></dialog>
+<dialog id="traceUI"><h2 id="traceTitle">Линии рисунка</h2>
+<label>Способ переноса <select id="traceStyle"><option value="line">Одиночные линии</option><option value="outline">Контуры фигур</option></select></label>
+<small>Для схем и текста выбирай линии, для силуэтов и заливок — контуры.</small>
+<canvas id="traceView" width="1200" height="720"></canvas>
+<label>Сравнить с оригиналом <input type="checkbox" id="traceOriginal"></label>
+<label>Детализация <select id="traceDetail"><option value="2.4">Меньше мелочей</option><option value="1.15" selected>Обычная</option><option value=".75">Высокая</option></select></label>
+<label>Порог яркости <input type="range" min="10" max="245" value="150" id="traceLevel"></label>
+<label>Ширина, мм <input type="number" min="5" max="180" value="60" id="traceSize"></label>
+<p id="traceInfo" role="status"></p>
+<div class="row"><button id="traceCancel" class="light">Отмена</button><button id="traceApply">Вставить в текст</button></div></dialog>
 <dialog id="usbGuide"><h2>Печать через USB</h2><p>Открой этот файл в настольном Chrome или Edge. Подключи плоттер кабелем и выбери «Подключить плоттер», затем порт USB Serial.</p><p>Здесь можно подготовить текст и скачать его для переноса в другой браузер.</p><form method="dialog" class="row"><button id="takeDraft">Скачать текст</button><button class="light">Закрыть</button></form></dialog>
 
 <div id="dock">
  <div class="row"><header><h1><span id="brandIcon"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 7h4M3 12h4M3 17h4M10 8h6M10 12h4"/></svg></span>Конспект</h1></header><strong id="linkLabel">Плоттер отключён</strong><span id="coords">X —　Y —　Z —</span>
- <button id="linkUSB">Подключить USB</button><button id="openDesk" class="light">Ручка</button>
+ <button id="linkUSB">Подключить USB</button><button id="openDesk" aria-controls="desk" aria-expanded="false" class="light">Плоттер</button>
  <button id="moreUI" class="light" aria-pressed="false">Все настройки</button>
  <button id="pauseJob" class="light" hidden>Пауза</button><button id="stopJob" disabled>Стоп</button></div>
  <div id="jobMeter" hidden><progress id="doneJob" max="1" value="0"></progress><span id="runText"></span></div>
- <div id="usbNotice" role="status"></div>
+ <label><input id="autoResumeUSB" type="checkbox" checked> Продолжить после обрыва USB · не трогай лист и каретку до остановки задания</label>
+<div id="usbNotice" role="status"></div>
 </div>
-<details id="desk"><summary>Управление ручкой</summary>
+<details id="desk"><summary>Управление плоттером</summary>
 <div id="quickSetup"><div><b>Печать одним нажатием</b><div id="quickNote"></div></div><button id="keepSetup" disabled>Запомнить настройку</button><button id="recheckSetup" hidden>Проверить привязку</button><button id="forgetSetup" class="light" hidden>Отключить</button></div>
-<p class="basic">Убери руки с пути каретки. Плоттер не распознаёт упоры. При опасности отключи питание двигателей.</p>
-<p class="technical" id="usbHelp">MKS DLC32 · FluidNC · USB 115200. Выбери USB Serial (CH340/CH341). При открытии порта плата может перезапуститься. Проверь привязку перед движением. Концевики отключены. При опасности отключи питание двигателей.</p>
-<div class="row"><button id="syncBoard" data-live>Считать с платы</button><span id="deviceState">Нет данных с платы</span></div>
-<div class="pair">
-<fieldset class="consoleBox"><legend>Сдвинуть ручку</legend>
+<p class="warnDesk basic"><svg class="uiSymbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3zm0 6v5m0 3v.2"/></svg>Убери руки с пути каретки. Концевики работают только при поиске нуля. При опасности отключи питание двигателей.</p>
+<p class="warnDesk technical" id="usbHelp"><svg class="uiSymbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3zm0 6v5m0 3v.2"/></svg>MKS DLC32 · FluidNC · USB 115200. Выбери USB Serial (CH340/CH341). При открытии порта плата может перезапуститься. Проверь привязку перед движением. При обычном движении концевики не останавливают каретку. При опасности отключи питание двигателей.</p>
+<div id="boardStrip"><div class="row" id="limitReadout" role="status"><span id="pinX">Левый · —</span><span id="pinY">Верхний · —</span><small id="limitState"></small></div>
+<div class="row"><button class="light" id="syncBoard" data-live>Считать с платы</button><span id="deviceState">Нет данных с платы</span></div>
+</div><div class="controlsLayout">
+<fieldset class="consoleBox"><legend><svg class="uiSymbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3m14-6 3 3-3 3M9 19l3 3 3-3"/></svg>Движение ручки</legend>
+<p id="edgeRoom" role="status"></p>
 <label id="armLabel"><input id="freeArm" type="checkbox" autocomplete="off"> Путь свободен, ручка поднята или снята</label>
 <label>Шаг по листу, мм <input id="jogXY" type="number" min=".1" max="50" step=".1" value="1"></label>
 <label class="technical">Скорость XY, мм/мин <input id="jogF" type="number" min="1" max="3000" value="300"></label>
@@ -444,7 +658,8 @@ body:not(.expert) #dock:not(.online) #linkUSB{background:#e5ebe4;color:#214b40}
 <button data-step="X-" data-live>← Влево</button><span>✥</span><button data-step="X+" data-live>Вправо →</button>
 <button data-step="Y-" data-live>↓ Вниз</button>
 </div>
-<label>Шаг по высоте, мм <input id="jogZ" type="number" min=".05" max="5" step=".05" value="0.2"></label>
+<h3>Высота ручки</h3><div class="basic"><div class="row"><button id="simpleLift" data-live>Поднять ручку</button><button id="simpleTouch" data-live>Опустить ручку</button></div>
+</div><label>Шаг по высоте, мм <input id="jogZ" type="number" min=".05" max="5" step=".05" value="0.2"></label>
 <label class="technical">Скорость Z, мм/мин <input id="jogZF" type="number" min="1" max="600" value="180"></label>
 <div class="row"><button data-step="Z-" data-live>Чуть выше</button><button data-step="Z+" data-live>Чуть ниже</button></div>
 <p class="technical">Стрелки для тетради с полем слева. Шаг Z указан по шкале платы. Проверь зазор до упоров с обеих сторон.</p>
@@ -453,7 +668,24 @@ body:not(.expert) #dock:not(.online) #linkUSB{background:#e5ebe4;color:#214b40}
 <p id="baseText"></p>
 <p class="basic">Направления указаны для тетради, как на экране. Если ручка опущена, сначала подними её.</p>
 </fieldset>
-<fieldset class="consoleBox"><legend>Положение на листе</legend><div id="rulerBox">
+<fieldset class="consoleBox"><legend><svg class="uiSymbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0M11 12h2"/></svg>Поиск нуля</legend><div class="row"><button id="findHome" data-live>Найти ноль</button><select id="homeSpeed" aria-label="Скорость поиска нуля"><option value="120">Проверка · 2 мм/с</option><option value="3600">Быстро · 60 мм/с</option></select></div>
+<details><summary>Предельный путь поиска нуля</summary>
+<label class="setting">Вверх до верхнего, мм <input id="seekY" type="number" min="10" max="220" step="1" value="220"></label>
+<label class="setting">Влево до левого, мм <input id="seekX" type="number" min="10" max="320" step="1" value="320"></label>
+<small>Укажи проверенный ход. При срабатывании концевика поиск остановится раньше.</small></details>
+<p>Сначала вверх, затем влево. Перед поиском подними ручку.</p>
+<h3>Начало холста</h3>
+<p>От нуля плоттера до верхнего левого угла листа</p>
+<label class="setting">Вправо, мм <input id="canvasX" type="number" step="0.001" min="-210" max="210" value="-7"></label>
+<label class="setting">Вниз, мм <input id="canvasY" type="number" step="0.001" min="0" max="300" value="18.6"></label>
+<small>Минус по горизонтали означает влево. Если угол левее концевика, ручка остановится в 4 мм справа от концевика.</small>
+<div class="row"><button id="captureCanvas" class="light" data-live>По положению ручки</button><button id="resetCanvas" class="light">Вернуть −7 и 18,6 мм</button></div>
+<small>Чтобы применить значения без движения, нажми «Запомнить ноль холста».</small>
+<label><input id="autoTop" type="checkbox" checked> После поиска нуля привязать лист и перейти к верхнему краю</label>
+<div class="row"><button id="bindCanvas" data-live>Запомнить ноль холста</button><button id="canvasTop" data-live>К верхнему краю</button></div>
+<small>После USB-печати ручка вернётся на максимальной скорости сначала по горизонтали, затем по вертикали. При автопереходе — после обеих страниц.</small>
+<p id="canvasInfo" role="status"></p></fieldset>
+<fieldset class="consoleBox"><legend><svg class="uiSymbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 3v18M5 8h14M5 13h14M5 18h14"/></svg>Привязка листа</legend><div id="rulerBox">
 <div class="measureLayout">
 <div id="rulerPaper" aria-hidden="true"><i id="penDot" hidden></i><i id="baseDot" hidden></i></div>
 <div>
@@ -479,8 +711,7 @@ body:not(.expert) #dock:not(.online) #linkUSB{background:#e5ebe4;color:#214b40}
 </div>
 
 <div class="basic">
-<div class="row"><button id="simpleLift" data-live>Поднять ручку</button><button id="simpleTouch" data-live>Опустить ручку</button></div>
-<p>Чтобы задать высоту письма, подведи кончик ручки до лёгкого касания бумаги.</p>
+<h3>Касание бумаги</h3><p>Чтобы задать высоту письма, подведи кончик ручки до лёгкого касания бумаги.</p>
 <button id="simpleZero" class="light" data-live>Запомнить касание</button>
 <details><summary>Другой способ · по красной линии</summary>
 <p>Подними ручку. Стрелками подведи кончик к пересечению красной линии с первой синей горизонталью сверху.</p>
@@ -508,7 +739,7 @@ body:not(.expert) #dock:not(.online) #linkUSB{background:#e5ebe4;color:#214b40}
 <button id="usePen" class="light">Перенести высоты в G-code</button></div>
 </fieldset>
 </div>
-<details><summary>Калибровка и ускорения</summary>
+<details><summary><svg class="uiSymbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h3m4 0h11M3 17h11m4 0h3M6 5h4v4H6zM14 15h4v4h-4z"/></svg>Калибровка и ускорения</summary>
 <div class="pair"><fieldset class="consoleBox"><legend>Параметры FluidNC</legend>
 <div id="calInputs"></div>
 <label>Скругление углов, мм <input id="junction" type="number" min=".01" max=".1" step=".001" value="0.025"></label>
@@ -534,19 +765,28 @@ body:not(.expert) #dock:not(.online) #linkUSB{background:#e5ebe4;color:#214b40}
 <main id="editor"><div id="composition">
 <aside id="inputs">
 <div id="compose">
-<div class="row"><h2><label for="source">Твой текст</label></h2><button id="generate" class="plain">Переписать</button></div>
-<textarea id="source" rows="6" aria-label="Текст" placeholder="Напиши или вставь текст…">Производная функции
+<div class="noteHeader"><h2><label for="source">Твой текст</label></h2><div class="noteActions"><button id="openMD" class="noteIcon" title="Открыть Markdown (.md)" aria-label="Открыть Markdown (.md)"><svg class="noteSymbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V5h7l2 2h8v3M2 10h20l-3 10H5z"/></svg></button><button id="saveMD" class="noteIcon" title="Скачать Markdown (.md)" aria-label="Скачать Markdown (.md)"><svg class="noteSymbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button><button id="generate" class="noteIcon" title="Переписать" aria-label="Переписать"><svg class="noteSymbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg><span>Переписать</span></button></div></div><input type="file" id="mdFile" accept=".md,.markdown,text/markdown" hidden><div class="notePad"><div id="toolsNote" role="group" aria-label="Оформление текста"><select id="localSize" aria-label="Высота выделенного текста"><option value="">Размер</option><option value="1.6">1.6 мм</option><option value="2">2 мм</option><option value="2.4">2.4 мм</option><option value="2.8">2.8 мм</option><option value="3">3 мм</option><option value="3.5">3.5 мм</option><option value="4">4 мм</option><option value="5">5 мм</option><option value="6">6 мм</option></select>
+<button id="underNote" class="noteIcon" title="Подчеркнуть" aria-label="Подчеркнуть"><svg class="noteSymbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v7a6 6 0 0 0 12 0V4M4 21h16"/></svg></button><button id="boxNote" class="noteIcon" title="Обвести рамкой" aria-label="Обвести рамкой"><svg class="noteSymbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 12h10"/></svg></button><button id="clearNote" class="noteIcon" title="Сбросить оформление" aria-label="Сбросить оформление"><svg class="noteSymbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h12M10 5 7 19M14 14l6 6m0-6-6 6"/></svg></button><button id="imageNote" class="noteIcon" title="Рисунок" aria-label="Рисунок"><svg class="noteSymbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M16 8h.1"/></svg><span>Рисунок</span></button></div><textarea id="source" rows="6" aria-label="Текст" placeholder="Напиши или вставь текст…">Производная функции
 Производная показывает, как быстро меняется значение функции при изменении аргумента.
 Рассмотрим пример. Если $y=3x^2+5x-7$, то $y'=6x+5$.
 При $x=2$ получаем $y'=17$.</textarea>
-<div id="draftLine"><span id="draftState">Пример конспекта</span><button class="plain" id="draftAction">Начать с чистого листа</button></div>
-<details id="mathUI"><summary>Формулы LaTeX · вставить пример</summary>
+</div><input hidden id="imageFile" type="file" accept="image/png,image/jpeg,image/webp"><small id="toolsHint" role="status"></small><div id="draftLine"><span id="draftState">Пример конспекта</span><button class="noteIcon" id="draftAction">Очистить</button></div>
+<details id="noteTools"><summary><svg class="noteSymbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 10h18M10 10v10"/></svg>Таблицы и графики</summary>
+<div class="row" style="flex-wrap:wrap"><button id="tableInsert" class="light">Таблица</button><button id="graphInsert" class="light">График</button><button id="drawingInsert" class="light">Чертёж</button></div>
+<p>Выбери пример, затем нажми на таблицу или график на листе для правки.</p>
+<p>Чертёж в миллиметрах, вправо и вниз. <code>line 0 0 30 20</code> — отрезок, <code>rect 0 0 30 20</code> — прямоугольник, <code>circle 15 10 5</code> — окружность, <code>text 15 10 А</code> — подпись по центру.</p>
+</details>
+<details id="mathUI"><summary><svg class="noteSymbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 7V4H5l8 8-8 8h14v-3"/></svg>Формулы LaTeX</summary>
 <p>Набери формулу между двумя знаками $ или выдели её в тексте и нажми «В формулу». Для отдельной строки используй $$…$$. Кнопки ниже вставляют редактируемые примеры.</p>
 <div id="mathKeys"><button id="wrap">В формулу</button></div>
 <p>Поддерживаются дроби, степени, индексы, корни, матрицы, системы, круглые и квадратные скобки, пределы, суммы, интегралы, греческие буквы и основные операции. Неизвестная команда блокирует экспорт и показывает ошибку.</p>
 </details>
-</div>
-<div id="handwriting"><h2>Почерк</h2><section id="modeRow">
+<details id="noteSettings"><summary><svg class="noteSymbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h3m4 0h11M3 17h11m4 0h3M6 5h4v4H6zM14 15h4v4h-4z"/></svg>Настройки текста</summary><label><input id="markdown" type="checkbox"> Markdown</label>
+<label><input id="autoFormula" type="checkbox" checked> Распознавать формулы</label>
+<label><input type="checkbox" id="numberFormulas"> Нумеровать формулы</label>
+<label id="breakControl"><input type="checkbox" id="hyphenate" checked> Переносить слова по слогам</label>
+<button class="plain" id="resetMoves" hidden>Сбросить размеры и положение объектов</button>
+</details></div><div id="handwriting"><h2>Почерк</h2><section id="modeRow">
 <div id="styles" role="radiogroup" aria-label="Стиль почерка" aria-describedby="styleHint">
 <label><input name="style" type="radio" value="clear" checked><span><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M1 15 Q7 5 10 9 C13 14 2 19 3 14 M11 8 Q6 20 15 13 M16 12 C24 2 20 15 15 21 Q12 24 16 17 L24 9 C19 17 27 16 28 11 Q30 5 24 9 M30 12 Q37 5 36 11 C33 18 27 15 33 10 M37 8 Q34 19 41 13"/></svg>Разборчиво</span></label>
 <label><input name="style" type="radio" value="quick"><span><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M1 16 L7 11 Q2 18 10 12 T13 13 Q13 14 18 12 L24 6 Q7 27 13 19 L25 11 Q23 15 28 11 L30 13 Q32 14 36 10 T35 13 L41 12"/></svg>Как курица лапой</span></label>
@@ -555,22 +795,33 @@ body:not(.expert) #dock:not(.online) #linkUSB{background:#e5ebe4;color:#214b40}
 
 <label class="setting">Высота букв <input type="range" min="1.6" max="4" value="2.4" step=".1" id="size"><span><output id="mm"></output> мм</span></label>
 <label class="setting">Разброс букв <input type="range" id="variance" min="5" value="52"><output id="varianceText">52%</output></label>
-<label id="breakControl"><input type="checkbox" id="hyphenate" checked> Переносить слова по слогам</label>
-</div>
+<details id="inkSettings"><summary>Кривизна линий</summary><label class="setting">Текст и формулы <input type="range" id="wobble" min="0" max="100" step="1" value="0" aria-describedby="wobbleHint"><output id="wobbleText" for="wobble">0%</output></label>
+<label class="setting">Рисунки и таблицы <input type="range" id="graphicWobble" min="0" max="100" step="1" value="0" aria-describedby="wobbleHint"><output id="graphicWobbleText" for="graphicWobble">0%</output></label>
+<small id="wobbleHint">Для точных линий графиков и чертежей выбери 0%.</small></details></div>
 <div id="quickPanel">
 <div class="row"><h2>Лист</h2><button id="swapFormat" class="plain">Выбрать A4</button></div>
 <div id="bookOptions">
 <div id="simpleModes"><button id="rightPage">Правая</button><button id="leftPage">Левая</button><button id="bothPages">По очереди</button></div>
+<div id="transitionUI" hidden>
+<label class="setting"><span>Автоматический переход</span><input type="checkbox" id="autoNext"></label>
+<div id="transitionFields" hidden>
+<label class="setting">От нуля до сгиба <span><input id="foldX" value="140" type="number" step="0.1" min="0.1" max="500" placeholder="мм" style="width:76px"> мм</span></label>
+<small>Измерь вправо от рабочего нуля первой страницы. Перед переходом ручка поднимется и сместится по X. Ход по X — 320 мм от машинного нуля.</small>
+</div></div>
 <label class="setting" id="firstRow">Первая страница <select id="firstPage"><option value="RL">Правая</option><option value="LR">Левая</option></select></label>
 <label class="setting">Строки <select id="rowChoice"><option value="10">Через клетку</option><option value="5">В каждой клетке</option></select></label>
-<label class="setting" id="rGap">От красной линии <span><input id="rCells" type="number" step=".5" min="0" max="4"> клет.</span></label>
+<div class="sheetGroup"><div class="groupHead">Поля и абзац<span id="marginUnit">В клетках по 5 мм</span></div><label class="setting" id="rGap">От красной линии <span><input id="rCells" type="number" step=".5" min="0" max="4"> клет.</span></label>
 <label class="setting" id="rEdge">До правого края <span><input id="edgeCells" type="number" step=".5" min="0" max="15"> клет.</span></label>
-<label class="setting" id="lGap">Заход за красную <span><input id="lCells" type="number" step=".5" min="-4" max="4"> клет.</span></label>
+<div id="leftMargin"><label class="setting">От левого края <span><input id="leftCells" type="number" step="any" min="0" max="25" aria-describedby="leftHint"> клет.</span></label>
+<small id="leftHint"></small> <button class="plain" id="nearLeft" style="padding:4px 8px;font-size:12px">К границе печати</button></div>
+<label class="setting" id="lGap">Заход за линию <span><input id="lCells" type="number" step=".5" min="-4" max="4"> клет.</span></label>
 <label class="setting">Абзац <span><input id="paraCells" type="number" step=".5" min="0" max="5"> клет.</span></label>
-<label class="setting">Скорость <select id="speedChoice"><option value="fast">Быстро</option><option value="normal">Обычно</option></select></label>
-<small id="marginTip"></small>
+<small id="marginTip"></small></div><div class="sheetGroup"><label class="setting">Скорость <select id="speedChoice"><option value="extra">Экстра · 24 000 мм/мин</option><option value="fast">Быстро</option><option value="normal">Обычно</option></select></label>
+<label id="flowLabel" title="Объединять штрихи, чтобы реже поднимать ручку"><input id="flowInk" type="checkbox" checked> Связное письмо</label>
+<small id="extraRates" hidden>Письмо и холостые переходы — 24 000 мм/мин. Обычный подъём и опускание — 600 мм/мин.<label><input id="testZ" type="checkbox" autocomplete="off"> Перо · 2 400 мм/мин, 300 мм/с²</label><button id="applyPen2400" data-live disabled>Применить 2 400 / 300 до перезагрузки</button></small>
+
 </div></div>
-<details id="gridSettings"><summary>Точные размеры и привязка</summary>
+</div><details id="gridSettings"><summary><svg class="uiSymbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM7 6v5m5-5v7m5-7v5"/></svg>Точные размеры и привязка</summary>
 <p><label><input id="gridMode" type="checkbox"> Писать по клеткам 5 мм</label></p>
 <div class="paperRow">
 <label>Порядок страниц <select id="sideMode"><option value="R">Только правые</option><option value="L">Только левые</option><option value="RL">Правая → левая</option><option value="LR">Левая → правая</option></select></label>
@@ -596,10 +847,13 @@ body:not(.expert) #dock:not(.online) #linkUSB{background:#e5ebe4;color:#214b40}
 <p>При ширине 140 мм на прежнем листе справа остаётся около одной клетки.</p>
 </fieldset></div>
 <p id="sideStatus"></p>
-<p><label><input id="quickGrid" type="checkbox" checked> Быстрое письмо</label> · подача 4500 мм/мин, короткий подъём до Z−0,2 на переходах до 6 мм. Проверь зазор на одной строке. Если ручка оставляет следы между буквами, отключи этот режим.</p>
+<p><label><input id="quickGrid" type="checkbox" checked> Быстрое письмо</label> · перед каждым холостым переходом ручка поднимается на высоту, заданную в настройках пера.</p>
+<label><input id="routeInk" type="checkbox" checked> Объединять штрихи и сокращать переходы</label>
+<label><input id="inkArcs" type="checkbox" checked> Плавные дуги G2/G3</label>
+<label><input id="cornerFeed" type="checkbox" checked> Замедляться на резких поворотах</label>
 <p>Привязка в G54 по замерам текущего листа. Если лист сдвинулся или контроллер перезагружен, повтори привязку. Укажи X красной линии и Y первой горизонтали сетки сверху. Для этого положения листа +X идёт вправо, +Y вверх. Первая строка и переносы начинаются с обычного отступа. Enter начинает новый абзац. Первая строка занимает клетку под первой горизонталью. Сетка и поля на экране служат ориентирами и не рисуются.</p>
 <p id="gridStart" aria-live="polite"></p></details>
-<details id="machine"><summary>G-code · настройки и экспорт</summary>
+<details id="machine"><summary><svg class="uiSymbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg>G-code · настройки и экспорт</summary>
 <p>Каждый файл содержит один выбранный лист. Единицы — миллиметры, координаты абсолютные. Программа не выполняет поиск нуля. Проверь рабочую область, положение нуля и команды пера по рабочему файлу своего плоттера. Сначала проверь движения без ручки.</p>
 <div id="fluidSettings">
 <button type="button" id="fluidProfile">Подставить настройки MKS DLC32</button>
@@ -640,9 +894,10 @@ body:not(.expert) #dock:not(.online) #linkUSB{background:#e5ebe4;color:#214b40}
 </nav>
 <p id="msg"></p>
 <article id="paper" aria-label="Предпросмотр листа"></article>
-<div id="paperHelp"><span id="paperHint">Нажми на букву, чтобы заменить её.</span> <button id="undoPaper" hidden>Вернуть последний образец</button></div>
+<div id="paperHelp"><span id="paperHint">Нажми на букву, чтобы заменить её.</span> <button id="restoreObject" hidden>Вернуть удалённый объект</button> <button id="undoPaper" hidden>Вернуть последний образец</button></div>
 <section id="editBar" hidden><span id="editInfo" role="status"></span><button id="undoEdit">Отменить замену</button><button id="clearEdits">Вернуть исходный лист</button></section>
 <div id="suggestSetup" hidden><span>Всё получилось?</span> <button class="light">Запомнить настройку</button></div>
+<div id="estimate" style="padding:5px 12px;font-size:13px;color:#31584e;text-align:center" hidden></div>
 <div class="row" id="printTools">
 <span class="basic" id="easyHint" role="status"></span><span id="printHint" class="technical"></span><button class="light" id="goFirst" data-live disabled>К первому штриху</button>
 <button class="basic" id="easyPrint">Подключить плоттер</button><button class="technical" id="startPrint" data-live disabled>Печатать лист</button></div>
@@ -8477,6 +8732,7 @@ function gallery(){
 }
 $('removedOnly').onchange=gallery
 $('paper').onclick=e=>{
+ if(e.target.closest('.noteObject'))return
  const svg=e.target.closest('svg')
  if(!svg)return
  if(+svg.dataset.page!==previews.get(mode).index){selectSheet(+svg.dataset.page);return}
@@ -8787,6 +9043,7 @@ function contactPoints(block,h,side,target){
  }
  return candidates.sort((a,b)=>a.cost-b.cost).slice(0,7)
 }
+function flowing(){return $('gridMode').checked&&$('quickGrid').checked&&$('routeInk').checked&&$('flowInk').checked}
 function planTransition(left,right,h){
  const {trace,exact}=right.transition
  const slope=trace.slope,tilt=right.tilt
@@ -8980,6 +9237,21 @@ function clearPaths(t){
  return corrected.get(t)
 }
 
+// Reserve ink-to-ink clearance after slant, not just a nominal advance.
+// Either a vertical or a slanted separator can clear an overhanging glyph.
+function punctuationShift(last,ch,lines,tilt,h){
+ const pair=last.ch+ch
+ if(!/^(?:\p{L}\p{P}|\p{P}\p{L})$/u.test(pair))return 0
+ const left=last.strokes.flat(),right=lines.flat()
+ const space=Math.max(.85,.44*h)
+ const need=slope=>{
+  const project=([x,y])=>x+slope*y
+  const gap=Math.min(...right.map(project))-Math.max(...left.map(project))
+  return space*Math.hypot(1,slope)-gap
+ }
+ return Math.max(0,Math.min(need(0),need(tilt)))
+}
+
 function compose(letters,h,r,random,handMotion={tilt:0,width:0,height:0,base:0}){
  const style=styles[mode], readable=mode==='clear'
  const j=()=>style.scatter*r*(random()*2-1)
@@ -9000,7 +9272,7 @@ function compose(letters,h,r,random,handMotion={tilt:0,width:0,height:0,base:0})
   const width=scale*factor*rhythm*(!personal&&t?.guided&&t.word?.length>1?.86:1)
   const maxU=Math.max(...body.map(p=>p[0]),1)
   const minU=personal&&body.length?Math.min(...body.map(p=>p[0])):Math.min(...body.map(p=>p[0]),0)
-  const cursive=last && ((russian(last.ch) && /^[а-яё]$/.test(ch)) || (recorded && /^[a-z]$/.test(ch)))
+  const cursive=last && ((russian(last.ch) && /^[а-яё]$/.test(ch)) || (recorded && !/\p{P}/u.test(last.ch) && /^[a-z]$/.test(ch)))
   const russianPair=readable && cursive && russian(ch)
   const transition=russianPair?selectTransition(letters,blocks.length,last,random):null
   const edge=russianPair?transition:cursive?observedEdge(last,letter,random):null
@@ -9063,6 +9335,13 @@ function compose(letters,h,r,random,handMotion={tilt:0,width:0,height:0,base:0})
     const shift=clamp(space*h-gap,-.42*h,.6*h)*(gap<.17*h?.94:.72)
     x+=shift
     for(const line of strokes)for(const p of line)p[0]+=shift
+   }
+  }
+  if(last){
+   const extra=punctuationShift(last,ch,strokes,tilt,h)
+   if(extra>0){
+    x+=extra
+    for(const p of new Set(strokes.flat()))p[0]+=extra
    }
   }
   const block={x,span:maxU*wx,base,width,strokes,ch,join,recorded,t,tilt,transition,russianPair}
@@ -9371,9 +9650,836 @@ function parseMath(input,random){
  if(!result.lines.length)throw Error('Пустая формула.')
  return result
 }
-function* splitText(text){
+// Markdown stays editable. Only the plotter token stream is transformed.
+const noteExamples={
+ table:'| x | Значение |\n| --- | --- |\n| 1 | $y=1$ |\n| 2 | $y=4$ |',
+ graph:'```graph\ny = x^2 - 2\n-3 3 -3 8\n```',
+ drawing:'```draw\nline 5 35 5 5 45 35 5 35\nrect 5 30 5 5\ntext 1 4 A\ntext 0 41 B\ntext 46 37 C\ntext 20 14 50\n```'
+}
+// Keep raster data out of the editor. Embed only referenced sources in the draft and MD.
+const traceAssets=new Map()
+const traceTag=/^@image ([\da-f-]{36}) (line|outline) (2\.4|1\.15|\.75) (\d{1,3}) ([\d.]+)$/
+function packImages(text){
+ if(!text.includes('@image '))return text
+ return text.split('\n').map(line=>{
+  const m=line.match(traceTag),png=m&&traceAssets.get(m[1])
+  return png?line+' '+png:line
+ }).join('\n')
+}
+function unpackImages(text){
+ if(!text.includes('@image '))return text
+ return text.split('\n').map(line=>{
+  if(!line.startsWith('@image '))return line
+  const i=line.indexOf(' data:image/png;base64,')
+  if(i<0)return line
+  const tag=line.slice(0,i),m=tag.match(traceTag),png=line.slice(i+1)
+  if(!m||!/^data:image\/png;base64,[a-zA-Z0-9+/]+=*$/.test(png))return line
+  let id=m[1]
+  if(traceAssets.has(id)&&traceAssets.get(id)!==png)id=crypto.randomUUID()
+  traceAssets.set(id,png)
+  return tag.replace(m[1],id)
+ }).join('\n')
+}
+let editingTrace=null
+function traceDialog(c){
+ traceSource=c;traceCache=null;$('traceOriginal').checked=false
+ imageMask=c.getContext('2d').getImageData(0,0,c.width,c.height)
+ $('traceApply').textContent=editingTrace?'Применить изменения':'Вставить в текст'
+ $('traceTitle').textContent=editingTrace?'Настройки рисунка':'Линии рисунка'
+ refreshTrace();$('traceUI').showModal()
+}
+async function editPicture(o,source,page,tag,png){
+ if(source!==$('source').value)return
+ editingTrace={o,source,page,tag,png}
+ $('traceSize').value=tag?tag[5]:Math.max(5,Math.min(180,(o.x1-o.x0)/o.scale)).toFixed(2)
+ if(!png){$('imageFile').click();return}
+ try{
+  const img=new Image()
+  img.src=png;await img.decode()
+  if(img.width>1284||img.height>1284)throw Error()
+  const c=document.createElement('canvas')
+  c.width=img.width;c.height=img.height
+  c.getContext('2d').drawImage(img,0,0)
+  $('traceStyle').value=tag[2];$('traceDetail').value=tag[3];$('traceLevel').value=tag[4]
+  if($('objectMenu').open){
+   $('objectMenu').close()
+   traceDialog(c)
+  }
+ }catch{
+  $('objectName').textContent='Не удалось прочитать исходник'
+  $('objectEdit').textContent='Привязать исходник'
+  $('objectEdit').onclick=()=>editPicture(o,source,page,null,null)
+ }
+}
+
+let noteName='Конспект.md'
+function notesChanged(){
+ try{sessionStorage.setItem('md-draft',JSON.stringify([$('markdown').checked,$('autoFormula').checked,noteName]))}catch{}
+ rememberText()
+ redraw()
+}
+for(const id of ['markdown','autoFormula'])$(id).onchange=notesChanged
+$('openMD').onclick=()=>$('mdFile').click()
+$('mdFile').onchange=async e=>{
+ const file=e.target.files[0]
+ if(!file)return
+ e.target.value=''
+ try{
+  if(file.size>32*1024*1024)throw Error('Файл больше 32 МБ. Раздели его на главы.')
+  const source=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()).replace(/\r\n?/g,'\n')
+  if($('editor').inert)throw Error('Дождись завершения печати.')
+  if(!source.trim()||source.includes('\0'))throw Error('Ожидается текстовый файл Markdown.')
+  if($('source').value.trim()&&$('source').value!==$('source').defaultValue&&$('source').value!==source&&!confirm('Заменить текущий текст файлом «'+file.name+'»?'))return
+  noteName=file.name.replace(/\.(markdown|md)$/i,'')+'.md'
+  $('markdown').checked=true
+  $('source').value=unpackImages(source)
+  notesChanged()
+  $('draftState').textContent=noteName
+ }catch(err){$('draftState').textContent=err.name==='TypeError'?'Сохрани файл в UTF-8.':err.message}
+}
+$('saveMD').onclick=()=>{
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([packImages($('source').value)],{type:'text/markdown;charset=utf-8'}))
+ link.download=noteName;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+for(const [id,body] of Object.entries(noteExamples))$(id+'Insert').onclick=()=>{
+ const area=$('source'),a=area.selectionStart,b=area.selectionEnd
+ $('markdown').checked=true
+ area.setRangeText((a&&area.value[a-1]!=='\n'?'\n':'')+body+'\n',a,b,'end')
+ area.focus();notesChanged()
+}
+function mathText(s){
+ return s.replace(/−/g,'-').replace(/²/g,'^2').replace(/³/g,'^3')
+  .replace(/(?:sqrt|√)\(([^()]+)\)/g,'\\sqrt{$1}').replace(/√([a-zA-Z0-9]+)/g,'\\sqrt{$1}')
+  .replace(/\^(-?\d+(?:\.\d+)?)/g,'^{$1}').replace(/<=/g,'≤').replace(/>=/g,'≥').replace(/!=/g,'≠')
+  .replace(/\b(sin|cos|tan|ln|log|tg)(?=\()/g,'\\$1')
+  .replace(/\*/g,'·').replace(/(?<![.\w])([a-zA-Z0-9]+)\s*\/\s*([a-zA-Z0-9]+)(?![.\w^])/g,'\\frac{$1}{$2}')
+}
+function* plainTokens(s){
+ const words=str=>str.split(/(\n|[^\S\n]+)/).filter(Boolean)
+ if(!$('autoFormula').checked){yield* words(s);return}
+ if(/^(?:sqrt|√)\([a-zA-Z0-9^+*/ -]+\)$/.test(s.trim())){
+  yield {math:mathText(s.trim()),display:false};return
+ }
+ // Match standalone expressions, never consume surrounding prose or dates.
+ const expr=/(?<![\p{L}\d_])(?:[a-zA-Zα-ω][a-zA-Z0-9'′]*(?:\([a-zA-Z0-9]+\))?|\d+(?:[.,]\d+)?|√\([\w+*-]+\))(?:[ \t]*(?:<=|>=|!=|[=<>≤≥≈+*/^_−-])[ \t]*[+-]?(?:[a-zA-Z0-9α-ωπ√]+(?:\.\d+)?(?:\([\w+*^./-]+\))?|\([\w+*^./-]+\))[²³]?|[²³])+(?![\p{L}\d_])/gu
+ let start=0
+ for(const m of s.matchAll(expr)){
+  const raw=m[0]
+  if(!/[=<>≤≥≈^²³_]/.test(raw)&&!/[a-zA-Zα-ω]/.test(raw)&&!/^\d+\/\d+$/.test(raw))continue
+  if(/[a-zA-Z]{3,}/.test(raw.replace(/sqrt|sin|cos|tan|log/g,'')))continue
+  yield* words(s.slice(start,m.index))
+  yield {math:mathText(raw),display:false}
+  start=m.index+raw.length
+ }
+ yield* words(s.slice(start))
+}
+function cleanMD(s){
+ return s.replace(/!?(?:\[([^\]]+)\])\([^)]*\)/g,'$1').replace(/\*\*([^*]+)\*\*|__([^_]+)__|~~([^~]+)~~/g,'$1$2$3')
+  .replace(/(^|\s)[*_]([^*_\n]+)[*_](?=\s|[.,;:!?]|$)/g,'$1$2').replace(/`([^`]+)`/g,'$1')
+}
+const movePattern=/^<!--move (\d+) (-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)(?: (\d+(?:\.\d+)?))?-->$/
+function inkBounds(lines){
+ let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity
+ for(const l of lines)for(const [x,y] of l){
+  x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)
+ }
+ return {x0,y0,x1,y1}
+}
+function formatNote(tag){
+ const el=$('source'),s=el.value
+ let a=el.selectionStart,b=el.selectionEnd
+ if(a===b){$('toolsHint').textContent='Сначала выдели фрагмент в поле текста.';el.focus();return}
+ const clean=/<\/?(?:u|box|size(?:=[\d.]+)?)>/g
+ const insideMath=end=>{
+  let close=''
+  for(const m of s.slice(0,end).matchAll(/\$\$?|\\[\[\]()]/g)){
+   if(close===m[0])close=''
+   else if(!close)close=({'\\(':'\\)','\\[':'\\]'})[m[0]]||(m[0][0]==='$'?m[0]:'')
+  }
+  return !!close
+ }
+ if(insideMath(a)||insideMath(b)){
+  $('toolsHint').textContent='Выдели формулу целиком вместе со знаками $.';return
+ }
+ let content=s.slice(a,b),before='',after=''
+ if(/^\s*(?:\x60{3}|\||<!--move)/m.test(content)){
+  $('toolsHint').textContent='Выдели обычный текст без блоков таблиц и рисунков.';return
+ }
+ while(true){
+  const outer=s.slice(0,a).match(/<(u|box|size)(?:=[\d.]+)?>$/)
+  if(!outer||tag&&outer[1]!==tag.split('=')[0]||!s.slice(b).startsWith('</'+outer[1]+'>'))break
+  a-=outer[0].length;b+=outer[1].length+3
+  if(tag){if(outer[0]==='<'+tag+'>')tag=null;break}
+ }
+ if(tag){before='<'+tag+'>';after='</'+tag.split('=')[0]+'>'}
+ if(tag==='')content=content.replace(clean,'')
+ el.setRangeText(before+content+after,a,b)
+ el.focus();el.setSelectionRange(a+before.length,a+before.length+content.length)
+ $('toolsHint').textContent=''
+ rememberText();reflowCurrent()
+}
+$('source').addEventListener('select',()=>{$('toolsHint').textContent=''})
+$('source').addEventListener('input',()=>{$('toolsHint').textContent=''})
+$('localSize').onchange=e=>{if(e.target.value)formatNote('size='+e.target.value);e.target.value=''}
+$('underNote').onclick=()=>formatNote('u')
+$('boxNote').onclick=()=>formatNote('box')
+$('clearNote').onclick=()=>formatNote('')
+$('numberFormulas').onchange=()=>reflowCurrent()
+$('resetMoves').onclick=()=>{
+ const el=$('source')
+ el.value=el.value.split('\n').filter(line=>!movePattern.test(line)).join('\n')
+ rememberText();reflowCurrent()
+}
+let deletedObject=null
+$('objectClose').onclick=()=>$('objectMenu').close()
+function setupBlockEditor(o,page,source){
+ const table=o.kind==='table',root=$('blockFields'),menu=$('objectMenu')
+ const lines=source.split('\n'),block=lines.slice(o.line,o.end+1)
+ const status=$('blockStatus'),apply=$('blockApply'),preview=$('blockPreview')
+ const state=previews.get(mode).state
+ let rows,range,expr,activeRow=0,activeCol=0
+ root.replaceChildren()
+ $('objectName').textContent=table?'Редактировать таблицу':'Редактировать график'
+ $('objectTip').textContent=table?'Первая строка — заголовок. Выбери ячейку, чтобы добавить или убрать строку и столбец.':'Введи функцию, например sin(x) или x^2 − 2. Границы осей можно менять отдельно.'
+ function field(title,value){
+  const el=document.createElement('input')
+  el.type='text';el.setAttribute('aria-label',title);el.value=value
+  el.autocomplete='off';el.spellcheck=false
+  return el
+ }
+ function grid(){
+  root.replaceChildren()
+  const bar=document.createElement('div'),scroll=document.createElement('div'),cells=document.createElement('table')
+  bar.className='blockBar';scroll.className='blockGrid'
+  function action(name,fn){
+   const b=document.createElement('button')
+   b.textContent=name;b.className='light'
+   b.onclick=()=>{
+    fn();grid();update()
+    root.querySelector('table').rows[activeRow].cells[activeCol].firstChild.focus()
+   }
+   bar.append(b);return b
+  }
+  action('+ Строка',()=>rows.splice(++activeRow,0,rows[0].map(()=>'')))
+  const less=action('− Строка',()=>{rows.splice(activeRow,1);activeRow=Math.min(activeRow,rows.length-1)})
+  action('+ Столбец',()=>{activeCol++;for(const row of rows)row.splice(activeCol,0,'')})
+  action('− Столбец',()=>{for(const row of rows)row.splice(activeCol,1);activeCol=Math.min(activeCol,rows[0].length-1)}).disabled=rows[0].length===1
+  less.disabled=activeRow===0
+  rows.forEach((row,i)=>{
+   const tr=cells.insertRow()
+   row.forEach((v,j)=>{
+    const el=field('Строка '+(i+1)+', столбец '+(j+1),v)
+    el.onfocus=()=>{activeRow=i;activeCol=j;less.disabled=i===0}
+    el.oninput=()=>{row[j]=el.value;update()}
+    tr.insertCell().append(el)
+   })
+  })
+  scroll.append(cells);root.append(bar,scroll)
+ }
+ if(table){
+  rows=block.filter((_,i)=>i!==1).map(s=>s.trim().replace(/^\||\|$/g,'').split('|').map(v=>v.trim()))
+  grid()
+ }else{
+  const body=block.slice(1,-1).filter(t=>t.trim())
+  expr=field('Функция',body[0].trim().replace(/^y\s*=\s*/i,''));expr.id='blockFormula'
+  const label=document.createElement('label')
+  label.textContent='y = ';label.append(expr);root.append(label)
+  const limits=(body[1]||'-5 5 -5 5').trim().replace(/−/g,'-').split(/\s+/)
+  const axes=document.createElement('div')
+  axes.className='blockAxes'
+  range=['X от','X до','Y от','Y до'].map((name,i)=>{
+   const item=document.createElement('label'),el=field(name,limits[i])
+   item.textContent=name;item.append(el);axes.append(item);return el
+  })
+  root.append(axes)
+  for(const el of [expr,...range])el.oninput=update
+ }
+ function content(){
+  if(table){
+   if(rows.some(row=>row.some(v=>v.includes('|'))))throw Error('Символ | разделяет ячейки. Убери его из текста.')
+   const result=rows.map(row=>'| '+row.map(v=>v.trim()).join(' | ')+' |')
+   result.splice(1,0,'| '+rows[0].map(()=>'---').join(' | ')+' |')
+   return result
+  }
+  const numbers=range.map(el=>el.value.trim().replace(/−/g,'-').replace(',','.'))
+  if(numbers.some(v=>!v||!Number.isFinite(Number(v))))throw Error('Укажи четыре числа для границ осей.')
+  if(+numbers[0]>=+numbers[1]||+numbers[2]>=+numbers[3])throw Error('Начало каждой оси должно быть меньше её конца.')
+  return [block[0],'y = '+expr.value.trim().replace(/^y\s*=\s*/i,'').replace(/(\d),(?=\d)/g,'$1.'),numbers.join(' '),block.at(-1)]
+ }
+ function fail(e){
+  status.textContent=e.message;apply.disabled=true;preview.style.display='none'
+ }
+ function update(){
+  try{
+   const word=notebookTokens(content().join('\n')).next().value
+   const missing=new Set(),h=+$('size').value
+   word.height=Math.max(9,Math.ceil(h*3.5))
+   const g=diagram(word,pageFrame(page).w,h,pageRandom(state.seed),missing)
+   if(missing.size)throw Error('Нет знаков «'+[...missing].join(' ')+'»')
+   const box=inkBounds(g.lines)
+   preview.setAttribute('viewBox',[-2,-2,g.w+4,box.y1+4].join(' '))
+   preview.firstElementChild.setAttribute('d',g.lines.map(curve).join(''))
+   preview.style.display='block';status.textContent='';apply.disabled=false
+  }catch(e){fail(e)}
+ }
+ apply.onclick=()=>{
+  if(source!==$('source').value){fail(Error('Текст изменился. Открой объект заново.'));return}
+  try{
+   const next=lines.slice()
+   next.splice(o.line,block.length,...content())
+   const draft=render(state,true,null,next.join('\n'))
+   if(draft.error)throw Error(draft.error)
+   // Keep the top-left corner of manually moved blocks as their bounds change.
+   const parts=draft.sheets.flatMap(s=>s.objects).filter(t=>t.line===o.line)
+   if(!parts.length)throw Error('Проверь границы блока в тексте.')
+   for(const part of parts){
+    const old=previews.get(mode).sheets.flatMap(s=>s.objects).find(t=>t.line===o.line&&t.chunk===part.chunk)
+    if(!old||part.comment==null)continue
+    const x=part.tx+old.x0-part.x0,y=part.ty+old.y0-part.y0
+    next[part.comment]='<!--move '+part.chunk+' '+x.toFixed(3)+' '+y.toFixed(3)+' '+old.scale.toFixed(6)+'-->'
+   }
+   for(const [chunk,move] of Object.entries(o.moves).sort((a,b)=>b[1][2]-a[1][2])){
+    if(!parts.some(p=>p.chunk===+chunk))next.splice(move[2],1)
+   }
+   $('source').value=next.join('\n')
+   menu.close();rememberText();reflowCurrent()
+  }catch(e){fail(e)}
+ }
+ update()
+}
+
+function objectMenu(o,page){
+ const label={table:'таблицу',trace:'рисунок',draw:'чертёж',graph:'график'}[o.kind]
+ $('objectName').textContent='Удалить '+(o.kind==='table'?'всю ':'')+label+'?'
+ $('objectDelete').textContent='Удалить '+label
+ const source=renderedSource
+ const edit=$('objectEdit')
+ edit.hidden=o.kind!=='trace'
+ $('objectTip').textContent='Чтобы переместить объект, потяни его на листе.'
+ if(!edit.hidden){
+  const tag=source.split('\n')[o.line+1]?.match(traceTag),png=tag&&traceAssets.get(tag[1])
+  $('objectName').textContent='Рисунок'
+  $('objectTip').textContent=png?'Измени линии и размер без повторной вставки.':'В этом рисунке сохранены только линии. Выбери исходную картинку один раз для настройки.'
+  edit.textContent=png?'Настройки рисунка':'Привязать исходник'
+  edit.onclick=()=>editPicture(o,source,page,tag,png)
+ }
+ $('objectDelete').onclick=()=>{
+  $('objectMenu').close()
+  if($('source').value!==source)return
+  const lines=source.split('\n')
+  let start=o.line
+  while(start&&movePattern.test(lines[start-1]))start--
+  lines.splice(start,o.end-start+1)
+  $('source').value=lines.join('\n')
+  deletedObject={source,after:$('source').value}
+  rememberText();reflowCurrent()
+ }
+ const editable=o.kind==='table'||o.kind==='graph'
+ $('blockForm').hidden=$('blockApply').hidden=!editable
+ $('objectMenu').classList.toggle('editBlock',editable)
+ $('objectClose').textContent=editable?'Отмена':'Закрыть'
+ if(editable)setupBlockEditor(o,page,source)
+ $('objectMenu').showModal()
+}
+$('restoreObject').onclick=()=>{
+ if(!deletedObject||$('source').value!==deletedObject.after)return
+ $('source').value=deletedObject.source
+ deletedObject=null
+ rememberText();reflowCurrent()
+}
+function objectHandle(svg,o){
+ const make=name=>document.createElementNS(svg.namespaceURI,name)
+ const group=make('g'),rect=make('rect'),grips=[]
+ group.classList.add('noteObject')
+ rect.dataset.object=o.line
+ group.append(rect);svg.append(group)
+ const w=o.x1-o.x0,h=o.y1-o.y0
+ const label=document.createElement('output')
+ label.className='objectSize'
+ function outline(x,y,width,height){
+  for(const [k,v] of Object.entries({x:x-1,y:y-1,width:width+2,height:height+2}))rect.setAttribute(k,v)
+  for(const g of grips){
+   g.setAttribute('cx',g.dataset.corner.endsWith('w')?x-1:x+width+1)
+   g.setAttribute('cy',g.dataset.corner.startsWith('n')?y-1:y+height+1)
+  }
+ }
+ for(const corner of ['nw','ne','sw','se']){
+  const g=make('circle')
+  g.dataset.corner=corner
+  g.setAttribute('r',1.8)
+  g.style.cursor=(corner==='nw'||corner==='se'?'nwse':'nesw')+'-resize'
+  group.append(g);grips.push(g)
+ }
+ outline(o.x0,o.y0,w,h)
+ group.onpointerenter=()=>{
+  const units=1/Math.abs(svg.getScreenCTM().a)
+  for(const g of grips)g.setAttribute('r',Math.min(5*units,Math.min(w,h)/3+1))
+ }
+ group.onpointerdown=e=>{
+  if(e.button!==0||!e.isPrimary||group.hasPointerCapture(e.pointerId))return
+  e.preventDefault();e.stopPropagation()
+  const matrix=svg.getScreenCTM().inverse(),pt=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix)
+  const p=pt(e),base=svg.firstChild,d=base.getAttribute('d'),temp=base.cloneNode()
+  if(d.slice(o.start,o.start+o.d.length)!==o.d)return
+  const corner=e.target.dataset.corner,west=corner?.endsWith('w'),north=corner?.startsWith('n')
+  const vx=west?-w:w,vy=north?-h:h
+  const maxRatio=Math.min(w?1+(west?o.tx-o.left:o.right-o.tx)/w:Infinity,
+                          h?1+(north?o.ty-o.up:o.down-o.ty)/h:Infinity)
+  const minRatio=Math.min(1,Math.max(6/Math.max(w,h),.1/o.scale))
+  group.setPointerCapture(e.pointerId)
+  group.classList.add('moving')
+  temp.setAttribute('d',o.d);svg.insertBefore(temp,group)
+  base.setAttribute('d',d.slice(0,o.start)+d.slice(o.start+o.d.length))
+  if(corner)document.body.append(label)
+  let dx=0,dy=0,k=1
+  function update(ev){
+   const q=pt(ev)
+   if(corner){
+    k=clamp(1+((q.x-p.x)*vx+(q.y-p.y)*vy)/(w*w+h*h||1),minRatio,maxRatio)
+    dx=west?w*(1-k):0;dy=north?h*(1-k):0
+    label.textContent=(w*k).toFixed(1)+' × '+(h*k).toFixed(1)+' мм'
+    label.style.left=Math.max(4,Math.min(innerWidth-155,ev.clientX+13))+'px'
+    label.style.top=Math.max(4,ev.clientY-40)+'px'
+   }else{
+    dx=clamp(o.tx+q.x-p.x,o.left,o.right)-o.tx
+    dy=clamp(o.ty+q.y-p.y,o.up,o.down)-o.ty
+   }
+   temp.setAttribute('transform','matrix('+[k,0,0,k,o.x0*(1-k)+dx,o.y0*(1-k)+dy].join(' ')+')')
+   outline(o.x0+dx,o.y0+dy,w*k,h*k)
+  }
+  group.onpointermove=update
+  group.onlostpointercapture=group.onpointercancel=group.onpointerup=ev=>{
+   if(ev.type==='pointerup')update(ev)
+   group.onpointermove=group.onpointerup=group.onpointercancel=group.onlostpointercapture=null
+   group.classList.remove('moving')
+   label.remove();temp.remove();base.setAttribute('d',d);outline(o.x0,o.y0,w,h)
+   if(ev.type!=='pointerup'||$('source').value!==renderedSource)return
+   if(Math.hypot(dx,dy,w*(k-1),h*(k-1))<.1){if(!corner)objectMenu(o,+svg.dataset.page);return}
+   const rows=renderedSource.split('\n'),scale=o.scale*k
+   const values=[o.chunk,(o.tx+dx).toFixed(3),(o.ty+dy).toFixed(3)]
+   if(scale!==1)values.push(scale.toFixed(6))
+   rows.splice(o.comment??o.line,o.comment==null?0:1,'<!--move '+values.join(' ')+'-->')
+   $('source').value=rows.join('\n')
+   rememberText();reflowCurrent()
+  }
+ }
+}
+function readTrace(body,width){
+ if(!body.length||body.length>600)throw Error('Для рисунка нужно от 1 до 600 линий.')
+ let count=0
+ const lines=body.map(s=>{
+  const tokens=s.trim().split(/\s+/)
+  if(tokens.length<2||(count+=tokens.length)>8000)throw Error('Проверь длину линий рисунка.')
+  return tokens.map(t=>{
+   if(!/^\d{1,3}(?:\.\d+)?,\d{1,3}(?:\.\d+)?$/.test(t))throw Error('В рисунке нужны координаты x,y в мм.')
+   return t.split(',').map(Number)
+  })
+ })
+ const {x0,x1,y0,y1}=inkBounds(lines)
+ if(x1-x0>width+.001||y1-y0>320)throw Error('Рисунок слишком большой для рамки.')
+ return {w:x1-x0,lines:lines.map(l=>l.map(([x,y])=>[x-x0,y-y0]))}
+}
+// Follow oriented pixel edges, keeping holes and touching silhouettes separate.
+function outlineInk(mask,w){
+ const edges=new Map(),lines=[]
+ function add(a,b){
+  if(!edges.has(a))edges.set(a,[])
+  edges.get(a).push(b)
+ }
+ mask.forEach((v,i)=>{
+  if(!v)return
+  if(!mask[i-w])add(i,i+1)
+  if(!mask[i+1])add(i+1,i+w+1)
+  if(!mask[i+w])add(i+w+1,i+w)
+  if(!mask[i-1])add(i+w,i)
+  if(edges.size>200000)throw Error('Слишком много деталей. Измени порог или выбери более простой рисунок.')
+ })
+ for(const start of edges.keys())while(edges.has(start)){
+  let i=start,prev=0
+  const path=[]
+  do{
+   path.push([i%w,Math.floor(i/w)])
+   const choices=edges.get(i)
+   const right=prev===1?w:prev===w?-1:prev===-1?-w:1
+   const j=choices.splice(Math.max(0,choices.indexOf(i+right)),1)[0]
+   if(!choices.length)edges.delete(i)
+   prev=j-i;i=j
+  }while(i!==start)
+  if(path.length>6)lines.push([...path,path[0]])
+ }
+ return lines
+}
+// Iterative Douglas-Peucker. Repeating sharp vertices pins them in curve().
+function cleanTrace(path,tol){
+ const n=path.length,keep=new Uint8Array(n),jobs=[0,n-1]
+ keep[0]=keep[n-1]=1
+ while(jobs.length){
+  const b=jobs.pop(),a=jobs.pop(),[x,y]=path[a],u=path[b][0]-x,v=path[b][1]-y
+  const denom=u*u+v*v||1
+  let far=tol*tol,k=0
+  for(let i=a+1;i<b;i++){
+   const dx=path[i][0]-x,dy=path[i][1]-y,t=clamp((dx*u+dy*v)/denom,0,1)
+   const d=(dx-t*u)**2+(dy-t*v)**2
+   if(d>far){far=d;k=i}
+  }
+  if(k){keep[k]=1;jobs.push(a,k,k,b)}
+ }
+ const p=path.filter((_,i)=>keep[i])
+ if(p.length===2&&dist(...p)<Math.max(1.5,tol))return []
+ const out=[]
+ for(let i=0;i<p.length;i++){
+  const point=p[i]
+  out.push(point)
+  if(i&&i<p.length-1){
+   const [x,y]=point,a=p[i-1],b=p[i+1]
+   if((x-a[0])*(b[0]-x)+(y-a[1])*(b[1]-y)<.72*dist(a,point)*dist(b,point))out.push(point)
+  }
+ }
+ return out
+}
+function traceInk(data,w,h,threshold,style='line'){
+ const mask=new Uint8Array(w*h),dirs=[-w,1-w,1,w+1,w,w-1,-1,-1-w]
+ for(let i=w;i<mask.length-w;i++)if(i%w&&i%w!==w-1)
+  mask[i]=data[i*4]*.299+data[i*4+1]*.587+data[i*4+2]*.114<threshold
+ if(style==='outline')return outlineInk(mask,w)
+ // Precompute thinning decisions for each possible 8-neighbour pattern.
+ const remove=new Uint8Array(256)
+ for(let m=0;m<256;m++){
+  const a=dirs.map((_,k)=>(m>>k)&1)
+  let n=0,jumps=0
+  for(let k=0;k<8;k++){n+=a[k];jumps+=!a[k]&&a[(k+1)%8]}
+  if(n<2||n>6||jumps!==1)continue
+  const [N,,E,,S,,W]=a
+  if(!(N*E*S||E*S*W))remove[m]|=1
+  if(!(N*E*W||N*S*W))remove[m]|=2
+ }
+ const frontier=new Set()
+ function boundary(i){
+  if(mask[i]&&!(mask[i-1]&&mask[i+1]&&mask[i-w]&&mask[i+w]))frontier.add(i)
+ }
+ mask.forEach((v,i)=>{if(v)boundary(i)})
+ let changed=true
+ while(changed){
+  changed=false
+  for(const phase of [1,2]){
+   const gone=[]
+   for(const i of frontier){
+    let m=0
+    for(let k=0;k<8;k++)m|=mask[i+dirs[k]]<<k
+    if(remove[m]&phase)gone.push(i)
+   }
+   for(const i of gone){mask[i]=0;frontier.delete(i)}
+   for(const i of gone)for(const d of dirs)boundary(i+d)
+   if(gone.length)changed=true
+  }
+ }
+ if(frontier.size>160000)throw Error('Слишком много штрихов. Попробуй изменить порог.')
+ const graph=new Map(),lines=[]
+ mask.forEach((v,i)=>{
+  if(v)graph.set(i,new Set(dirs.flatMap((d,k)=>mask[i+d]&&(!(k%2)||!mask[i+dirs[k-1]]&&!mask[i+dirs[(k+1)%8]])?[i+d]:[])))
+ })
+ const ends=new Set([...graph.keys()].filter(i=>graph.get(i).size!==2))
+ for(const start of [...ends,...graph.keys()])for(const next of graph.get(start)){
+  let i=start,j=next,delta=0
+  const path=[i]
+  while(true){
+   graph.get(i).delete(j);graph.get(j).delete(i)
+   if(delta===j-i)path.pop()
+   delta=j-i;path.push(j);i=j
+   if(ends.has(i)||!graph.get(i).size)break
+   j=graph.get(i).values().next().value
+  }
+  if(path.length>2||Math.abs(start%w-i%w)+Math.abs(Math.floor(start/w)-Math.floor(i/w))>=2)
+   lines.push(path.map(k=>[k%w,Math.floor(k/w)]))
+ }
+ return lines
+}
+let imageMask,traceBody,traceSource,traceCache
+function refreshTrace(){
+ const canvas=$('traceView'),ctx=canvas.getContext('2d'),size=+$('traceSize').value
+ ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,600,360)
+ $('traceApply').disabled=true
+ const info=$('traceInfo'),{data,width:w,height:h}=imageMask
+ if($('traceOriginal').checked){
+  const fit=Math.min(570/w,330/h)
+  ctx.drawImage(traceSource,300-w*fit/2,180-h*fit/2,w*fit,h*fit)
+ }
+ const key=$('traceLevel').value+':'+$('traceStyle').value
+ let lines
+ try{
+  if(traceCache?.key!==key)traceCache={key,raw:traceInk(data,w,h,+$('traceLevel').value,$('traceStyle').value)}
+  lines=traceCache.raw.map(l=>cleanTrace(l,+$('traceDetail').value)).filter(l=>l.length>1)
+ }catch(e){info.textContent=e.message;return}
+ if(lines.length>600){info.textContent='Больше 600 линий. Уменьши детализацию или измени порог.';return}
+ if(!lines.length){info.textContent='Линий нет. Смени порог или выбери контрастный линейный рисунок.';return}
+ const {x0,x1,y0,y1}=inkBounds(lines),unit=size/Math.max(1,x1-x0),z=Math.min(570/Math.max(1,x1-x0),330/Math.max(1,y1-y0))
+ ctx.strokeStyle='#193c36';ctx.lineWidth=clamp(.28*z/unit,.55,3);ctx.lineJoin=ctx.lineCap='round'
+ if($('traceOriginal').checked){
+  ctx.clearRect(0,0,600,360)
+  ctx.drawImage(traceSource,300-(x0+x1)/2*z,180-(y0+y1)/2*z,w*z,h*z)
+ }
+ else for(const l of lines){
+  const projected=l.map(([x,y])=>coords(300+(x-(x0+x1)/2)*z,180+(y-(y0+y1)/2)*z))
+  ctx.stroke(new Path2D(curve(projected)))
+ }
+ if(size<5||size>180){info.textContent='Укажи ширину от 5 до 180 мм.';return}
+ const f=pageFrame(editingTrace?.page??previews.get(mode)?.index??0)
+ if(size>f.w||(y1-y0)*unit>f.h-5){info.textContent='Уменьши рисунок до размеров рамки.';return}
+ traceBody=lines.map(l=>l.map(([x,y])=>coords((x-x0)*unit,(y-y0)*unit).join(',')).join(' '))
+ try{readTrace(traceBody,f.w)}catch(e){info.textContent=e.message+' Попробуй более простой контур.';return}
+ info.textContent=lines.length+' штр. · '+((x1-x0)*unit).toFixed(1)+' × '+((y1-y0)*unit).toFixed(1)+' мм'
+ $('traceApply').disabled=false
+}
+$('imageNote').onclick=()=>{editingTrace=null;$('imageFile').click()}
+$('imageFile').onchange=async e=>{
+ const file=e.target.files[0];e.target.value=''
+ if(!file)return
+ try{
+  if(!/^image\/(png|jpeg|webp)$/.test(file.type))throw Error()
+  const img=await createImageBitmap(file),c=document.createElement('canvas')
+  const scale=Math.min(2,1280/Math.max(img.width,img.height))
+  c.width=Math.round(img.width*scale)+4;c.height=Math.round(img.height*scale)+4
+  const ctx=c.getContext('2d')
+  ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height)
+  ctx.imageSmoothingQuality='high'
+  ctx.drawImage(img,2,2,c.width-4,c.height-4);img.close()
+  if($('objectMenu').open)$('objectMenu').close()
+  traceDialog(c)
+ }catch{$('toolsHint').textContent='Не удалось открыть рисунок. Выбери PNG, JPEG или WebP.'}
+}
+for(const id of ['traceStyle','traceDetail','traceSize','traceLevel','traceOriginal'])$(id).oninput=refreshTrace
+$('traceCancel').onclick=()=>$('traceUI').close()
+$('traceApply').onclick=()=>{
+ const el=$('source'),fence=String.fromCharCode(96).repeat(3)
+ const png=editingTrace?.png||traceSource.toDataURL('image/png')
+ const id=editingTrace?.png?editingTrace.tag[1]:crypto.randomUUID()
+ traceAssets.set(id,png)
+ const meta=['@image',id,$('traceStyle').value,$('traceDetail').value,$('traceLevel').value,Number($('traceSize').value)].join(' ')
+ const block=[fence+'trace',meta,...traceBody,fence].join('\n')
+ if(editingTrace){
+  const {source,o,page}=editingTrace
+  if(el.value!==source){$('traceInfo').textContent='Текст изменился. Открой рисунок заново.';return}
+  const rows=source.split('\n')
+  rows.splice(o.line,o.end-o.line+1,block)
+  el.value=rows.join('\n')
+  const state=previews.get(mode).state
+  if(o.comment!=null){
+   // Compensate for centering of a new bounding box before applying the saved shift.
+   const draft=render(state,true)
+   const obj=draft.sheets[page]?.objects.find(t=>t.line===o.line)
+   if(obj){
+    const x=obj.tx+o.x0-obj.x0,y=obj.ty+o.y0-obj.y0
+    rows[o.comment]='<!--move 0 '+x.toFixed(3)+' '+y.toFixed(3)+' '+o.scale.toFixed(6)+'-->'
+    el.value=rows.join('\n')
+   }
+  }
+  $('traceUI').close();rememberText();reflowCurrent()
+ }else{
+  el.setRangeText('\n'+block+'\n',el.selectionStart,el.selectionEnd,'end')
+  $('traceUI').close();$('markdown').checked=true;notesChanged()
+ }
+ editingTrace=null
+}
+
+function* notebookTokens(text){
+ if(!$('markdown').checked){yield* splitText(text);return}
+ const lines=text.split('\n'),cells=s=>s.trim().replace(/^\||\|$/g,'').split('|').map(v=>cleanMD(v.trim()))
+ let first=true
+ for(let i=0;i<lines.length;i++){
+  let s=lines[i]
+  if(!s.trim()||movePattern.test(s))continue
+  const obj={line:i,moves:{}}
+  for(let j=i-1;j>=0;j--){
+   const m=lines[j].match(movePattern)
+   if(!m)break
+   obj.moves[m[1]]=[+m[2],+m[3],j,Number(m[4]||1)]
+  }
+  if(!first)yield '\n'
+  first=false
+  const fence=s.trim().match(/^```(\w*)\s*$/)
+  if(fence){
+   const body=[]
+   while(++i<lines.length&&lines[i].trim()!=='```')body.push(lines[i])
+   if(i===lines.length)throw Error('Закрой блок тремя обратными кавычками.')
+   const kind=fence[1].toLowerCase()
+   if(kind==='trace'&&traceTag.test(body[0]))body.shift()
+   if(kind==='math'||kind==='latex')yield {math:body.join(' '),display:true}
+   else if(['graph','draw','trace'].includes(kind))yield {...obj,end:i,kind,body:body.filter(t=>t.trim()),display:true}
+   else yield* body.join('\n').split(/(\s)/).filter(Boolean)
+   continue
+  }
+  if(s.includes('|')&&lines[i+1]?.includes('|')&&cells(lines[i+1]).every(c=>/^:?-{2,}:?$/.test(c))){
+   const rows=[cells(s)]
+   i++
+   while(lines[i+1]?.includes('|'))rows.push(cells(lines[++i]))
+   if(rows.some(row=>row.length!==rows[0].length))throw Error('В таблице разное число столбцов.')
+   yield {...obj,end:i,kind:'table',rows,display:true}
+   continue
+  }
+  if(/^(\$\$|\\\[)\s*$/.test(s.trim())){
+   const end=s.trim()==='$$'?'$$':'\\]',block=[]
+   while(++i<lines.length&&lines[i].trim()!==end)block.push(lines[i])
+   if(i===lines.length)throw Error('Закрой формулу знаком '+end+'.')
+   yield {math:block.join(' '),display:true}
+   continue
+  }
+  if(/^\s*(?:-{3,}|_{3,}|\*{3,})\s*$/.test(s))continue
+  if(/^\s*(?:\\frac|\\sqrt|\\sum|\\int|\\lim)\b/.test(s)&&!/[а-яё$]/i.test(s)){
+   yield {math:s,display:true}
+   continue
+  }
+  if(/^\s*#{1,6}\s+/.test(s))yield {heading:true}
+  s=s.replace(/^\s*>+\s?/,'').replace(/^\s*#{1,6}\s+/,'').replace(/^\s*[-+*]\s+(?:\[[ xX]\]\s+)?/,'- ')
+  yield* splitText(s,true)
+ }
+}
+function graphFunction(raw){
+ const s=raw.replace(/^\s*y\s*=/i,'').replace(/\s/g,'').replace(/²/g,'^2').replace(/³/g,'^3').replace(/−/g,'-')
+ const tokens=s.match(/\d+(?:\.\d+)?|sin|cos|tan|sqrt|abs|ln|exp|pi|[xπ()+*^/-]/g)||[]
+ if(tokens.join('')!==s||tokens.length>120)throw Error('Проверь выражение графика. Пример y = sin(x) + x^2')
+ let i=0
+ function read(min=0){
+  const t=tokens[i++]
+  let f
+  if(t==='x')f=x=>x
+  else if(t==='pi'||t==='π')f=()=>Math.PI
+  else if(t==='-'||t==='+'){const a=read(3);f=x=>t==='-'?-a(x):a(x)}
+  else if(Number.isFinite(Number(t)))f=()=>Number(t)
+  else{
+   const fn={sin:Math.sin,cos:Math.cos,tan:Math.tan,sqrt:Math.sqrt,abs:Math.abs,ln:Math.log,exp:Math.exp}[t]
+   if(t!=='('&&(!fn||tokens[i++]!=='('))throw Error('Проверь функцию графика.')
+   const a=read()
+   if(tokens[i++]!==')')throw Error('Закрой скобку в графике.')
+   f=fn?x=>fn(a(x)):a
+  }
+  while(i<tokens.length&&tokens[i]!==')'){
+   const op=tokens[i],rank={'+':1,'-':1,'*':2,'/':2,'^':3}[op]||2
+   if(rank<min)break
+   if('+-*/^'.includes(op))i++
+   const a=f,b=read(rank+(op==='^'?0:1))
+   f=x=>op==='+'?a(x)+b(x):op==='-'?a(x)-b(x):op==='/'?a(x)/b(x):op==='^'?a(x)**b(x):a(x)*b(x)
+  }
+  return f
+ }
+ const result=read()
+ if(i!==tokens.length)throw Error('Проверь скобки в графике.')
+ return result
+}
+function diagram(word,width,h,random,missing){
+ const lines=[]
+ function label(s){
+  const out=[]
+  let x=0
+  for(const token of splitText(s)){
+   if(typeof token==='object'){
+    const b=parseMath(token.math,random)
+    for(const l of b.lines)out.push(l.map(([u,v])=>[x+u*h,v*h]))
+    x+=h*b.w
+   }else if(!token.trim())x+=h
+   else{
+    const letters=chooseWord([...token],new Map(),random,missing)
+    const blocks=compose(letters,h,.05,random)
+    let end=x,prev
+    for(const b of blocks){
+     const paths=b.strokes.map(l=>l.map(([u,v])=>[x+u,v]))
+     if(prev&&b.plan)drawTransition(prev,paths,b.plan,x,0)
+     for(const l of paths)if(!prev?.includes(l))out.push(l)
+     end=Math.max(end,x+b.x+b.span);prev=paths
+    }
+    x=end
+   }
+  }
+  return out
+ }
+ function bounds(paths){
+  let x=Infinity,y=Infinity,r=-Infinity,b=-Infinity
+  for(const line of paths)for(const [u,v] of line){
+   x=Math.min(x,u);r=Math.max(r,u);y=Math.min(y,v);b=Math.max(b,v)
+  }
+  return {x,y,w:r-x,h:b-y}
+ }
+ const stroke=(x,y,u,v)=>lines.push([[x,y],[(x+u)/2+.15*(random()-.5),(y+v)/2+.15*(random()-.5)],[u,v]])
+ function rect(x,y,w,h){
+  stroke(x,y,x+w,y);stroke(x+w,y,x+w,y+h);stroke(x+w,y+h,x,y+h);stroke(x,y+h,x,y)
+ }
+ function text(s,x,y,maxW=Infinity,maxH=Infinity){
+  const paths=label(s)
+  if(!paths.length)return
+  const b=bounds(paths),k=Math.min(1,maxW/b.w,maxH/b.h)
+  if(k<.48)throw Error('Надпись слишком длинная для ячейки. Сократи текст или расширь рамку.')
+  for(const l of paths)lines.push(l.map(([u,v])=>[x+(u-b.x-b.w/2)*k,y+(v-b.y-b.h/2)*k]))
+ }
+ if(word.kind==='table'){
+  const cols=word.rows[0].length,w=Math.min(width-1,cols*35),cell=w/cols,height=word.height
+  if(cell<5)throw Error('Таблица шире листа.')
+  for(let i=0;i<=cols;i++)stroke(i*cell,0,i*cell,word.rows.length*height)
+  for(let i=0;i<=word.rows.length;i++)stroke(0,i*height,w,i*height)
+  word.rows.forEach((row,n)=>row.forEach((s,i)=>text(s,(i+.5)*cell,(n+.5)*height,cell-2,height-2)))
+ }else if(word.kind==='graph'){
+  const [formula='',range='-5 5 -5 5']=word.body
+  const f=graphFunction(formula)
+  const nums=range.replace(/−/g,'-').trim().split(/\s+/).map(Number),[a,b,c,d]=nums
+  if(word.body.length>2||nums.length!==4||!nums.every(Number.isFinite)||!(a<b&&c<d)||nums.some(n=>Math.abs(n)>1e5))throw Error('После функции укажи границы x и y, например −5 5 −5 5.')
+  const w=Math.min(80,width-12),height=w*.64
+  const X=x=>w*(x-a)/(b-a),Y=y=>height*(d-y)/(d-c)
+  const x0=clamp(X(0),0,w),y0=clamp(Y(0),0,height)
+  stroke(0,y0,w+2,y0);stroke(x0,height,x0,-2)
+  stroke(w,y0-1,w+2,y0);stroke(w,y0+1,w+2,y0);stroke(x0-1,0,x0,-2);stroke(x0+1,0,x0,-2)
+  text('x',w+5,y0);text('y',x0,-5)
+  for(const [lo,hi,map,horiz] of [[a,b,X,true],[c,d,Y,false]]){
+   const step=10**Math.ceil(Math.log10((hi-lo)/12))
+   for(let i=Math.ceil(lo/step),n=0;i<=hi/step&&n++<15;i++){
+    if(i===0)continue
+    const v=map(i*step)
+    if(horiz)stroke(v,y0-.6,v,y0+.6)
+    else stroke(x0-.6,v,x0+.6,v)
+    if(i===1||i===-1&&hi<step){
+     text(String(+(i*step).toPrecision(5)),horiz?v:x0-4,horiz?y0+3:v,6,3)
+    }
+   }
+  }
+  let part=[],count=0
+  function flush(){if(part.length>1){lines.push(part);count++}part=[]}
+  for(let i=0;i<=400;i++){
+   const x=a+(b-a)*i/400,y=f(x)
+   if(!Number.isFinite(y)||y<c||y>d){flush();continue}
+   if(part.length&&Math.abs(Y(y)-part.at(-1)[1])>height*.55)flush()
+   part.push([X(x),Y(y)])
+  }
+  flush()
+  if(!count)throw Error('График вне заданного диапазона.')
+ }else{
+  for(const cmd of word.body){
+   const [key,...args]=cmd.trim().split(/\s+/)
+   const n=(key==='text'?args.slice(0,2):args).map(Number),[x,y,u,v]=n
+   const positive=n.every(t=>Number.isFinite(t)&&Math.abs(t)<=500)
+   if(!positive)throw Error('Проверь координаты чертежа.')
+   if(key==='text'&&args.length>=3)text(args.slice(2).join(' '),x,y)
+   else if(key==='line'&&n.length>=4&&n.length%2===0){
+    for(let i=2;i<n.length;i+=2)stroke(n[i-2],n[i-1],n[i],n[i+1])
+   }else if(key==='rect'&&n.length===4&&u>0&&v>0)rect(x,y,u,v)
+   else if(key==='circle'&&n.length===3&&u>0){
+    const steps=Math.max(32,Math.ceil(12*Math.sqrt(u)))
+    lines.push(Array.from({length:steps+1},(_,i)=>[x+u*Math.cos(2*Math.PI*i/steps),y+u*Math.sin(2*Math.PI*i/steps)]))
+   }else throw Error('Проверь строку чертежа «'+cmd.slice(0,50)+'».')
+  }
+ }
+ if(!lines.length)throw Error('Пустой чертёж.')
+ const b=bounds(lines)
+ if(b.w>width+.001)throw Error('Чертёж шире рамки. Уменьши его размеры в мм.')
+ return {w:b.w,lines:lines.map(l=>l.map(([u,v])=>[u-b.x,v-b.y]))}
+}
+
+function* splitText(text,md=false){
  const delimiters=/\$\$?|\\[\[(]/g
- const plain=s=>s.split(/(\n|[^\S\n]+)/).filter(Boolean)
+ function* plain(s){
+  for(const t of s.split(/(<\/?(?:u|box|size(?:=[1-6](?:\.\d+)?)?)>)/)){
+   const m=t.match(/^<(\/?)(u|box|size)(?:=([\d.]+))?>$/)
+   if(m)yield {format:m[2],close:!!m[1],size:Number(m[3])}
+   else if(t)yield* plainTokens(md?cleanMD(t):t)
+  }
+ }
  let last=0,m
  while((m=delimiters.exec(text))){
   yield* plain(text.slice(last,m.index))
@@ -9503,9 +10609,13 @@ function* layoutWord(raw,blocks,x,h,enabled,limit=197,advance=null){
  const edges=blocks.map(b=>Math.max(...b.strokes.flat().map(p=>p[0])))
  // Lazily measure each continuation after the previous row was placed.
  // A new page can have a different frame width.
- let start=0,nextRow=false,cuts
+ let start=0,nextRow=false,cuts,base=13
  while(start<blocks.length){
-  if(nextRow&&advance)limit=advance()
+  if(nextRow&&advance){
+   const next=advance()
+   if(typeof next==='number')limit=next
+   else {limit=next.right;x=base=next.left}
+  }
   const first=blocks[start]
   let offset=x-(start?Math.min(...first.strokes.flat().map(p=>p[0])):0)
   let right=0,i=start
@@ -9523,7 +10633,7 @@ function* layoutWord(raw,blocks,x,h,enabled,limit=197,advance=null){
     best=stop;dash=mark
    }
    if(best===start){
-    if(x>13){x=13;nextRow=true;continue}
+    if(x>base){x=13;nextRow=true;continue}
     // An unbreakable token wider than the full sheet still needs the old
     // emergency line wrap; always consume at least one visible character.
     best=Math.max(start+1,i)
@@ -9545,17 +10655,22 @@ let previousText=''
 try{
  const draft=sessionStorage.getItem(draftKey)
  if(draft!==null){
-  $('source').value=draft
+  $('source').value=unpackImages(draft)
+  const prefs=JSON.parse(sessionStorage.getItem('md-draft')||'null')
+  if(prefs)[$('markdown').checked,$('autoFormula').checked,noteName='Конспект.md']=prefs
   $('draftState').textContent='Черновик из этой вкладки'
  }
 }catch{}
 function rememberText(){
  const text=$('source').value
  try{
-  sessionStorage.setItem(draftKey,text)
-  $('draftState').textContent=text?'Текст сохранён во вкладке':'Можно вставить текст'
- }catch{$('draftState').textContent='Автосохранение недоступно'}
- $('draftAction').textContent=!text&&previousText?'Вернуть текст':'Начать с чистого листа'
+  sessionStorage.setItem(draftKey,packImages(text))
+  $('draftState').textContent=text?'Сохранено во вкладке':'Можно вставить текст'
+ }catch{
+  try{sessionStorage.setItem(draftKey,text)}catch{}
+  $('draftState').textContent='Не удалось сохранить всё во вкладке. Скачай .md с исходниками.'
+ }
+ $('draftAction').textContent=!text&&previousText?'Вернуть текст':'Очистить'
 }
 $('draftAction').onclick=()=>{
  const text=$('source').value
@@ -9660,12 +10775,20 @@ function fitReplacement(old,original,edit,tilt){
 }
 
 const sideFields={R:['gridGap','gridIndent','gridWidth','gridX'],L:['leftStart','leftRed','overlap','leftIndent']}
+function paired(){return $('gridMode').checked&&['LR','RL'].includes($('sideMode').value)&&$('autoNext').checked}
+function pageShift(index){
+ return paired()&&index%2===1&&$('foldX').validity.valid?Number($('foldX').value):0
+}
+function pairCaption(){
+ const doc=previews.get(mode),i=doc.index-doc.index%2
+ return 'Страницы '+(i+1)+(doc.sheets[i+1]?' и '+(i+2):' (последняя)')
+}
 function paperSide(index=previews.get(mode)?.index||0){
  const order=$('sideMode').value
  const key=order[index%order.length],left=key==='L'
  const red=+(left?$('leftRed'):$('gridX')).value
- const start=left?+$('leftStart').value:red+ +$('gridGap').value
- const width=left?red+ +$('overlap').value-start:+$('gridWidth').value
+ let start=left?+$('leftStart').value:red+ +$('gridGap').value
+ let width=left?red+ +$('overlap').value-start:+$('gridWidth').value
  const indent=left?+$('leftIndent').value:Math.max(0,+$('gridIndent').value- +$('gridGap').value)
  return {key,red,start,width,indent,name:left?'Левая':'Правая'}
 }
@@ -9687,7 +10810,7 @@ function cellHeight(){
 }
 function pageFrame(i){
  const grid=$('gridMode').checked,side=paperSide(i)
- const baseW=grid?clamp(side.width,25,155):184
+ const baseW=grid?clamp(side.width,25,side.key==='L'?bookSize().w:155):184
  const baseH=grid?clamp(+$('gridHeight').value,20,320):279
  const x=13,y=grid?15:10
  const size=bookSize()
@@ -9701,14 +10824,23 @@ function pageFrame(i){
  const dx=mx?clamp(mx,left,right-w):0,dy=my?clamp(my,top,bottom-h):0
  return {key,x:x+dx,y:y+dy,dx,dy,w,h,baseW,baseH,left,top,right,bottom}
 }
-function render(state={seed:Math.floor(Math.random()*4294967296),edits:new Map()},draft=false){
+function render(state={seed:Math.floor(Math.random()*4294967296),edits:new Map()},draft=false,anchors=null,source=$('source').value){
+ // First pass fixes the original anchor of each block, independent of wrapping.
+ if(!anchors&&$('markdown').checked&&/^<!--move /m.test(source)){
+  const original=render(state,true,[],source)
+  if(!original.error&&original.sheets.some(s=>s.objects.some(o=>o.comment!=null)))
+   return render(state,draft,original.sheets.map(s=>s.objects),source)
+ }
+ const wrapping=!!anchors?.length
  const grid=$('gridMode').checked,step=+$('gridStep').value
  let side=paperSide(0)
  let frame=pageFrame(0),width=frame.w
  let indent=grid?side.indent:0
  let rowLeft=13
  let floor=(grid?15:10)+frame.h
- renderedSource=$('source').value
+ if(!draft)renderedSource=source
+ if(!draft)$('restoreObject').hidden=deletedObject?.after!==renderedSource
+ if(!draft)$('resetMoves').hidden=!renderedSource.includes('<!--move ')
  state.actions??=[]
  state.created??=Date.now()
  state.scores??=new Map(contextScores)
@@ -9717,7 +10849,20 @@ function render(state={seed:Math.floor(Math.random()*4294967296),edits:new Map()
  const sheets=[]
  let hits=[],edited=[],rowBreaks=[]
  let real=0,total=0,recorded=0,joins=0,matched=0,paths=[],x=13,y=20
- const h=+$('size').value,r=+$('variance').value/100
+ const baseSize=+$('size').value,r=+$('variance').value/100
+ let h=baseSize,pendingObject=null
+ const styleStack={u:[],box:[],size:[]},decorations=new Map()
+ function mark(start){
+  if(h!==baseSize)rowMath=true
+  for(const k of ['u','box'])for(const tag of styleStack[k]){
+   if(paths.length<=start)continue
+   if(!decorations.has(tag))decorations.set(tag,[start,paths.length])
+   decorations.get(tag)[1]=paths.length
+  }
+ }
+ const textBend=+$('wobble').value/100,graphicBend=+$('graphicWobble').value/100
+ const waves=pageRandom(state.seed^0x729bdc)
+ let graphicRow=false
  $('mm').value=h
  const random=pageRandom(state.seed)
  const breaks=[],autoBreaks=$('hyphenate').checked
@@ -9744,49 +10889,180 @@ function render(state={seed:Math.floor(Math.random()*4294967296),edits:new Map()
  function advanceHand(){
   for(const key in motion)motion[key]=clamp(.79*motion[key]+(drift()*2-1)*r*.58,-.8,.8)
  }
+ let heading=false,rowMath=false
  let lastBottom=grid?14.9:9,errorText='',formulaCount=0,mathCount=0,afterDisplay=false
  function newSheet(){
   frame=pageFrame(sheets.length)
   width=frame.w
   floor=(grid?15:10)+frame.h
-  const sheet={d:'',hits:[],breaks:[],edited:new Set(),hidden:new Set(),frame}
+  const sheet={d:'',objects:[],hits:[],breaks:[],edited:new Set(),hidden:new Set(),frame}
   side=paperSide(sheets.length)
   if(grid){
    indent=side.indent
    const size=bookSize()
    if(!['bookWidth','bookHeight','topCell'].every(id=>$(id).value&&$(id).validity.valid))errorText='Проверь размеры листа в разделе «Ручка».'
-   if(side.start+frame.dx<2.269||side.start+frame.dx+width>size.w+2.271||size.top+frame.dy+frame.h>size.h+.001)errorText='Рамка выходит за лист. Уменьши её или проверь размеры бумаги.'
-   if(side.width<25||side.width>155)errorText='Проверь ширину строки в настройках листа.'
+   if(side.start+frame.dx<2.269||side.start+frame.dx+frame.w>size.w+2.271||size.top+frame.dy+frame.h>size.h+.001)errorText='Рамка выходит за лист. Уменьши её или проверь размеры бумаги.'
+   if(side.width<25||side.width>(side.key==='L'?size.w:155))errorText='Проверь ширину строки в настройках листа.'
   }
   sheets.push(sheet)
   return sheet
  }
  let sheet=newSheet()
+ function noteFloor(){
+  if(!grid||!$('markdown').checked||paired()||!$('minY')?.value)return floor
+  const edge=15+Number($('gridY').value)-Number($('minY').value)-frame.dy
+  return Math.min(floor,edge)
+ }
+ let rowRight=13+width
+ const obstacles=()=>anchors?.[sheets.length-1]||[]
+ function nextPage(){
+  sheet=newSheet()
+  y=20;lastBottom=grid?14.9:9
+ }
+ // Pick the widest uninterrupted interval, keeping 2 mm clear of the ink.
+ function prepareRow(paragraph=false,minimum=24){
+  if(!wrapping)return
+  for(;;){
+   if(y+1>noteFloor()&&(sheet.d||obstacles().length))nextPage()
+   rowLeft=13+(paragraph?indent:0);rowRight=13+width
+   let gaps=[[rowLeft,rowRight]],skip=Infinity
+   for(const o of obstacles()){
+    if(y+Math.max(2,h)+frame.dy<o.y0-1||y-2*h+frame.dy>o.y1+1)continue
+    skip=Math.min(skip,o.y1-frame.dy+2*h+1.1)
+    const a=o.x0-frame.dx-2,b=o.x1-frame.dx+2
+    gaps=gaps.flatMap(([l,r])=>[[l,Math.min(r,a)],[Math.max(l,b),r]].filter(([u,v])=>v>u))
+   }
+   const best=gaps.sort((a,b)=>b[1]-b[0]-a[1]+a[0])[0]
+   if(skip===Infinity||best&&best[1]-best[0]>=minimum){
+    if(best)[rowLeft,rowRight]=best
+    x=rowLeft;return
+   }
+   const pitch=grid?step:10
+   y+=pitch*Math.max(1,Math.ceil((skip-y)/pitch))
+  }
+ }
  // Buffer one entire line, including all formula strokes and clickable areas.
  // A sheet boundary never cuts a stroke or creates a blank trailing sheet.
  function finishLine(){
   if(!paths.length)return
+  for(const [tag,[first,end]] of decorations){
+   const {x0,x1,y0,y1}=inkBounds(paths.slice(first,end))
+   if(tag.format==='u')paths.push([[x0,y1+.55],[x1,y1+.55]])
+   else{
+    const a=x0-.55,b=x1+.55,t=y0-.65,v=y1+1
+    paths.push([[a,t],[b,t],[b,t],[b,v],[b,v],[a,v],[a,v],[a,t]])
+   }
+   rowMath=true
+  }
+  decorations.clear()
   let top=Infinity,bottom=-Infinity
   const points=new Set()
   for(const path of paths)for(const p of path){
    points.add(p)
    top=Math.min(top,p[1]);bottom=Math.max(bottom,p[1])
   }
+  if(heading&&points.size){
+   let a=Infinity,b=-Infinity
+   for(const p of points){a=Math.min(a,p[0]);b=Math.max(b,p[0])}
+   bottom+=.65
+   const underline=[[a,bottom],[(a+b)/2,bottom-.15],[b,bottom]]
+   paths.push(underline)
+   for(const p of underline)points.add(p)
+   rowMath=true
+  }
+  // Consume the same four samples even on straight rows so switching one
+  // slider through zero never changes the waves on later rows.
+  const a=waves()*2*Math.PI,b=waves()*2*Math.PI,c=waves()*2*Math.PI
+  const slope=(waves()-.5)*1.6
+  const bend=graphicRow?graphicBend:textBend
+  if(bend){
+   const amplitude=bend*(graphicRow ? .85 : Math.min(1.7,h*.6))
+   let left=Infinity,right=-Infinity
+   for(const p of points){left=Math.min(left,p[0]);right=Math.max(right,p[0])}
+   for(const hit of hits)for(const l of hit.lines)for(const p of l)points.add(p)
+   const mid=(left+right)/2
+   for(const p of points){
+    const u=p[0]-left,v=p[1]-top
+    const dy=.55*Math.sin(u/14+a)+.22*Math.sin(u/5+b)+.08*Math.sin(u/2.1+c)+slope*(p[0]-mid)/width
+    if(graphicRow){
+     const dx=.6*Math.sin(v/9+c)+.27*Math.sin(v/3.3+b)+.1*Math.sin(v/1.6+a)
+     // Leave just enough room for both outside edges to bow inwards.
+     const sx=Math.min(amplitude,(right-left)*.025)
+     const sy=Math.min(amplitude,(bottom-top)*.025)
+     p[0]=+(p[0]+sx*(dx+(right+left-2*p[0])/(right-left||1))).toFixed(3)
+     p[1]=+(p[1]+sy*(dy*.75+(bottom+top-2*p[1])/(bottom-top||1))).toFixed(3)
+    }else p[1]=+(p[1]+amplitude*dy).toFixed(3)
+   }
+   top=Infinity;bottom=-Infinity
+   for(const l of paths)for(const p of l){top=Math.min(top,p[1]);bottom=Math.max(bottom,p[1])}
+   for(const hit of hits){
+    const ys=hit.lines.flat().map(p=>p[1])
+    hit.y0=Math.min(...ys);hit.y1=Math.max(...ys)
+   }
+  }
+  graphicRow=false
+  // Keep the 5 mm pitch. Only shorten strokes outside the body of
+  // ordinary text. Formula rows retain their full vertical extent.
+  if(grid&&step===5&&!rowMath){
+   const fit=v=>{
+    const above=v<y,limit=above?3.6:1.25
+    const extent=above?y-top:bottom-y
+    const body=above?Math.min(h,2.6):.55
+    const height=Math.abs(v-y)
+    if(extent<=limit||height<=body)return v
+    const fitted=body+(height-body)*(limit-body)/(extent-body)
+    return +(y+(above?-fitted:fitted)).toFixed(3)
+   }
+   for(const hit of hits){
+    for(const line of hit.lines)for(const p of line)points.add(p)
+    hit.y0=fit(hit.y0);hit.y1=fit(hit.y1)
+   }
+   for(const p of points)p[1]=fit(p[1])
+   const fittedTop=fit(top),fittedBottom=fit(bottom)
+   top=fittedTop;bottom=fittedBottom
+  }
+  rowMath=false
   let shift=Math.max(0,lastBottom+(grid ? .1 : 1.6)-top)
   if(grid)shift=5*Math.ceil(shift/5)
-  if(bottom+shift>floor||y>=floor&&sheet.d&&width!==frame.w){
-   if(sheet.d)sheet=newSheet()
+  if(bottom+shift>noteFloor()||y>=noteFloor()&&sheet.d&&width!==frame.w){
+   if(sheet.d||wrapping&&obstacles().length){
+    sheet=newSheet()
+    if(wrapping){rowLeft=13;rowRight=13+width}
+   }
    shift=grid?20-y+5*Math.ceil(Math.max(0,15-(top+20-y))/5):Math.max(10.6-top,Math.min(20-y,floor-bottom))
    if(bottom+shift>floor+.001)errorText='Строка выше рабочей области. Уменьши размер букв или раздели формулу.'
   }
   let dx=0,scaleX=1
-  if(grid||frame.w!==frame.baseW||frame.dx){
+  if(wrapping)rowRight=Math.min(rowRight,13+width)
+  if(wrapping||grid||frame.w!==frame.baseW||frame.dx){
    let left=Infinity
    for(const p of points)left=Math.min(left,p[0])
-   if(grid?left<rowLeft+2*h:left<rowLeft)dx=rowLeft-left
+   if(left<rowLeft+(grid?2*h:0)||wrapping&&left>rowRight)dx=rowLeft-left
    let edge=0
    for(const p of points)edge=Math.max(edge,p[0]+dx)
-   if(edge>13+width)scaleX=(13+width-rowLeft)/(edge-rowLeft)
+   const limit=wrapping?rowRight:13+width
+   if(edge>limit)scaleX=(limit-rowLeft)/(edge-rowLeft)
+  }
+  // A tall formula or shifted baseline can exceed the estimated band.
+  if(wrapping){
+   const box=inkBounds(paths)
+   let left=frame.dx+rowLeft+(box.x0+dx-rowLeft)*scaleX
+   let right=frame.dx+rowLeft+(box.x1+dx-rowLeft)*scaleX
+   for(;;){
+    const hit=obstacles().find(o=>left<o.x1+1&&right>o.x0-1&&
+     bottom+shift+frame.dy>o.y0-1&&top+shift+frame.dy<o.y1+1)
+    if(!hit)break
+    shift=hit.y1+1.1-frame.dy-top
+    if(grid)shift=5*Math.ceil(shift/5)
+    if(bottom+shift>noteFloor()){
+     const oldY=y
+     nextPage();y=oldY
+     shift=grid?20-y+5*Math.ceil(Math.max(0,15-(top+20-y))/5):10.6-top
+     rowLeft=13;dx=13-box.x0;scaleX=Math.min(1,width/(box.x1-box.x0||1))
+     left=frame.x;right=left+(box.x1-box.x0)*scaleX
+     if(bottom+shift>floor+.001)errorText='Строка выше рамки.'
+    }
+   }
   }
   if(shift||dx||scaleX!==1||frame.dx||frame.dy){
    const fixX=x=>+(frame.dx+rowLeft+(x+dx-rowLeft)*scaleX).toFixed(3)
@@ -9797,7 +11073,21 @@ function render(state={seed:Math.floor(Math.random()*4294967296),edits:new Map()
    y+=shift
   }
   lastBottom=bottom+shift
-  sheet.d+=paths.map(curve).join('')
+  if(pendingObject){
+   const o=pendingObject
+   const {x0,x1,y0,y1}=inkBounds(paths)
+   const [mx,my,comment,requested=1]=o.moves[o.chunk]||[0,0]
+   const w=x1-x0,height=y1-y0
+   const scale=clamp(requested,.1,Math.min(frame.w/(w||1),frame.h/(height||1)))
+   const left=frame.x-x0,right=Math.max(left,left+frame.w-w*scale)
+   const up=frame.y-y0,down=Math.max(up,up+frame.h-height*scale)
+   const tx=clamp(mx,left,right),ty=clamp(my,up,down)
+   paths=paths.map(l=>l.map(([u,v])=>coords(x0+tx+(u-x0)*scale,y0+ty+(v-y0)*scale)))
+   const d=paths.map(curve).join('')
+   sheet.objects.push({...o,comment,scale,tx,ty,left,right,up,down,...inkBounds(paths),start:sheet.d.length,d})
+   sheet.d+=d
+   pendingObject=null
+  }else sheet.d+=paths.map(curve).join('')
   sheet.hits.push(...hits)
   sheet.breaks.push(...rowBreaks)
   for(const id of edited)sheet.edited.add(id)
@@ -9812,19 +11102,78 @@ function render(state={seed:Math.floor(Math.random()*4294967296),edits:new Map()
    indent=grid?side.indent:0
   }
   rowLeft=13+(paragraph?indent:0);x=rowLeft
+  prepareRow(paragraph)
  }
+ let skipBreak=false
+ prepareRow()
  try{
- for(const word of splitText(renderedSource.normalize('NFC'))){
+ for(const word of notebookTokens(source.normalize('NFC'))){
+  if(wrapping&&word.kind){skipBreak=true;continue}
+  if(skipBreak){skipBreak=false;if(word==='\n')continue}
+  if(word.format){
+   const stack=styleStack[word.format]
+   if(word.close)stack.pop()
+   else stack.push(word)
+   h=styleStack.size.at(-1)?.size||baseSize
+   continue
+  }
   if(afterDisplay){
    if(typeof word==='string'&&!word.trim()&&word!=='\n')continue
-   newline();afterDisplay=false
+   newline();afterDisplay=false;heading=false
    if(word==='\n')continue
+  }
+  if(word.heading){heading=true;continue}
+  if(word==='\n'){newline(true);heading=false;continue}
+  if(word.kind){
+   if(paths.length)newline()
+   const height=Math.max(9,Math.ceil(h*3.5))
+   let cursor=1,chunk=0
+   do{
+    let part=word
+    if(word.kind==='table'){
+     const capacity=Math.floor((noteFloor()-(grid?20:15))/height)
+     if(capacity<Math.min(2,word.rows.length))throw Error('Для таблицы нужна более высокая рамка.')
+     const free=Math.floor((noteFloor()-Math.max(y-3,lastBottom+.1)-1)/height)
+     const count=Math.max(1,(free>=2?Math.min(free,capacity):capacity)-1)
+     part={kind:word.kind,height,rows:[word.rows[0],...word.rows.slice(cursor,cursor+count)]}
+     cursor+=count
+    }
+    const graphic=part.kind==='trace'?readTrace(part.body,width):diagram(part,width,h,random,missing)
+    pendingObject={kind:word.kind,end:word.end,line:word.line,moves:word.moves,chunk:chunk++}
+    const left=13+(width-graphic.w)/2
+    rowLeft=13
+    rowMath=true
+    graphicRow=true
+    for(const l of graphic.lines){
+     let line=l
+     if(part.kind!=='trace'&&graphicBend&&l.length===3&&dist(l[0],l[2])>9){
+      const n=Math.ceil(dist(l[0],l[2])/2)
+      line=Array.from({length:n+1},(_,i)=>{
+       const t=i/n
+       return l[0].map((x,k)=>x*(1-t)**2+2*t*(1-t)*l[1][k]+t*t*l[2][k])
+      })
+     }
+     paths.push(line.map(([u,v])=>coords(left+u,y-3+v)))
+    }
+    if(word.kind!=='table'||cursor>=word.rows.length)break
+    newline()
+   }while(true)
+   afterDisplay=true
+   continue
   }
   if(typeof word!=='string'){
    const b=parseMath(word.math,random),unit=h*(word.display?1.08:1)
-   if(x>13&&(word.display||x+b.w*unit>13+width))newline()
+   if($('numberFormulas').checked){
+    const num=parseMath('('+(formulaCount+1)+')',pageRandom(state.seed^formulaCount))
+    num.refs=[]
+    place(b,num,b.w+1,0,.8)
+   }
+   if(wrapping){
+    if(paths.length&&(word.display||x+b.w*unit>rowRight))newline()
+    if(!paths.length&&x+b.w*unit>rowRight)prepareRow(false,b.w*unit)
+   }else if(x>13&&(word.display||x+b.w*unit>13+width))newline()
    if(b.w*unit>width)throw Error('Формула шире строки. Расширь рамку, раздели формулу или уменьши размер букв.')
-   if(word.display)x=13+(width-b.w*unit)/2
+   if(word.display)x=wrapping?rowLeft+(rowRight-rowLeft-b.w*unit)/2:13+(width-b.w*unit)/2
    const lines=b.lines.map(l=>l.map(([u,v])=>coords(x+unit*u,y+unit*v)))
    // Process from the last stroke backward so changing a symbol's stroke
    // count leaves the earlier ranges in this formula intact.
@@ -9839,20 +11188,22 @@ function render(state={seed:Math.floor(Math.random()*4294967296),edits:new Map()
     const t=edit?edit.t:ref.t
     if(t){registerHit(hits,t,strokes,id,true);mathCount++}
    }
+   rowMath=true
    paths.push(...lines)
+   mark(paths.length-lines.length)
    x+=b.w*unit
    formulaCount++;afterDisplay=word.display;continue
   }
   if(!word)continue
-  if(word==='\n'){newline(true);continue}
   if(!word.trim()){x+=h*(styles[mode].space+random()*.33+motion.space*.33)*word.length;continue}
   const letters=chooseWord([...word.replaceAll('\u00ad','')],history,random,missing,state.scores)
   advanceHand()
   const blocks=compose(letters,h,r,random,motion)
   if(!blocks.length)continue
   const chars=blocks.map(b=>b.ch)
-  const runs=layoutWord(word,blocks,x,h,autoBreaks,13+width,()=>{newline();return 13+width})
+  const runs=layoutWord(word,blocks,x,h,autoBreaks,wrapping?rowRight:13+width,()=>{newline();return wrapping?{left:rowLeft,right:rowRight}:13+width})
   for(const run of runs){
+   const fromPath=paths.length
    const {offset}=run
    let prev=null,prior=null
    for(let index=run.start;index<run.stop;index++){
@@ -9892,11 +11243,21 @@ function render(state={seed:Math.floor(Math.random()*4294967296),edits:new Map()
      breaks.push(entry);rowBreaks.push(entry)
     }
    }
+   mark(fromPath)
    x=run.advance
   }
  }
  }catch(e){errorText=e.message}
  finishLine()
+ if(wrapping)anchors.forEach((list,i)=>{
+  if(!list.length)return
+  while(sheets.length<=i)newSheet()
+  const target=sheets[i]
+  for(const o of list){
+   target.objects.push({...o,start:target.d.length})
+   target.d+=o.d
+  }
+ })
  for(const page of sheets)for(const action of state.actions){
   if(action.hiddenId&&[...action.edits.keys()].some(id=>page.edited.has(id)))page.hidden.add(action.hiddenId)
  }
@@ -9957,6 +11318,7 @@ function positionFrame(f){
  $('frameSize').textContent=(drag&&!drag.dir&&move?move:+f.w.toFixed(2)+' × '+ +f.h.toFixed(2))+' мм'
 }
 function travelHeight(){
+ if(paired())return cellHeight()
  const size=bookSize()
  return +Math.max(0,Math.min(size.h-size.top,+$('gridY').value-$('minY').value)).toFixed(3)
 }
@@ -10124,20 +11486,33 @@ function syncDisplay(){
  $('helpAnchor').classList.toggle('left',side.key==='L')
  $('whichSide').textContent=grid?side.name+' страница. Красная линия '+(side.key==='L'?'справа.':'слева.'):'Выбери тетрадь для привязки по клеткам.'
  $('simpleBind').hidden=$('helpAnchor').hidden=!grid
+ $('graphicWobbleText').textContent=$('graphicWobble').value+'%'
+ $('wobbleText').textContent=$('wobble').value+'%'
  $('varianceText').textContent=$('variance').value+'%'
- $('firstRow').hidden=order.length===1
- if(order.length>1)$('firstPage').value=order
+ $('transitionUI').hidden=!grid||order.length!==2
+ $('transitionFields').hidden=!paired()
+ if(paired())$('previewLabel').textContent=pairCaption()
+ $('firstRow').hidden=order.length!==2
+ if(order.length===2)$('firstPage').value=order
  for(const [id,active] of [['rightPage',order==='R'],['leftPage',order==='L'],['bothPages',order.length===2]])$(id).setAttribute('aria-pressed',String(active))
  $('rowChoice').value=$('gridStep').value
- $('speedChoice').value=$('quickGrid').checked?'fast':'normal'
+ syncSpeedChoice()
  $('rGap').hidden=$('rEdge').hidden=side.key==='L'
- $('lGap').hidden=side.key==='R'
+ $('leftMargin').hidden=$('lGap').hidden=side.key==='R'
  const value=(id,n)=>{if(document.activeElement!==$(id))$(id).value=+n.toFixed(2)}
  value('rCells',+$('gridGap').value/5)
  value('lCells',+$('overlap').value/5)
+ if(side.key==='L'){
+  const margin=side.start-2.27,shift=doc.sheet.frame.dx
+  const min=leftLimit()
+  const mm=n=>String(+n.toFixed(3)).replace('.',',')+' мм'
+  if(document.activeElement!==$('leftCells'))$('leftCells').value=+((margin)/5).toFixed(4)
+  $('leftHint').textContent=(shift?'С учётом сдвига рамки ':'Начало строк в ')+mm(margin+shift)+' от края. '+(Number.isFinite(min)?'Печать доступна от '+mm(min)+'.':'Проверь границы печати.')
+  $('nearLeft').disabled=!Number.isFinite(min)||side.red+ +$('overlap').value-2.27-min<25||Math.abs(margin-min)<.0001
+ }
  value('edgeCells',(bookSize().w+2.27-$('gridX').value-$('gridGap').value-$('gridWidth').value)/5)
  value('paraCells',+(side.key==='R'?$('gridIndent'):$('leftIndent')).value/5)
- $('marginTip').textContent=side.key==='L'?'Плюс — писать за линией, минус — не доходить до неё.':'Все отступы в клетках по 5 мм.'
+ $('marginTip').textContent=side.key==='L'?'Плюс — писать за линией, минус — не доходить до неё.':''
  placeSpiral()
 }
 const resizeBook=new ResizeObserver(()=>{
@@ -10172,11 +11547,40 @@ function choose(id,v){
 }
 $('rightPage').onclick=()=>choose('sideMode','R')
 $('leftPage').onclick=()=>choose('sideMode','L')
+for(const id of ['autoNext','foldX'])$(id).oninput=()=>{
+ $('ready').checked=false
+ if(paired())singlePage=false
+ showPreview(previews.get(mode))
+}
 $('bothPages').onclick=()=>choose('sideMode',$('firstPage').value)
 $('firstPage').onchange=e=>choose('sideMode',e.target.value)
 $('rowChoice').onchange=e=>choose('gridStep',e.target.value)
-$('speedChoice').onchange=e=>{if($('quickGrid').checked!==(e.target.value==='fast'))$('quickGrid').click()}
-for(const id of ['rCells','lCells','edgeCells','paraCells']){
+function extraPrint(){
+ return $('gridMode').checked&&$('quickGrid').checked&&+$('feed').value===24000
+}
+function liftRate(){return extraPrint()&&$('testZ').checked?2400:600}
+$('testZ').onchange=()=>{$('ready').checked=false;updateMachine()}
+function printPen(id){
+ const command=$(id).value.trim()
+ return extraPrint()?command.replace(/^(G1 Z-?\d+(?:\.\d+)? F)[1-9]\d*$/,(_,prefix)=>prefix+liftRate()):command
+}
+function syncSpeedChoice(){
+ $('speedChoice').value=!$('quickGrid').checked?'normal':+$('feed').value===24000?'extra':'fast'
+}
+$('speedChoice').onchange=e=>{
+ const choice=e.target.value
+ $('quickGrid').checked=choice!=='normal'
+ choose('feed',{normal:2700,fast:4500,extra:24000}[choice])
+ $('ready').checked=false
+ updateMachine()
+}
+function leftLimit(){
+ if(paired())return 0
+ const field=$('minX')
+ return field?.value&&field.validity.valid?Math.max(0,+field.value-2.27):NaN
+}
+$('nearLeft').onclick=()=>choose('leftStart',+(2.27+leftLimit()).toFixed(3))
+for(const id of ['rCells','lCells','leftCells','edgeCells','paraCells']){
  $(id).oninput=()=>{
   const f=$(id)
   if(!f.value||!f.validity.valid)return
@@ -10185,6 +11589,7 @@ for(const id of ['rCells','lCells','edgeCells','paraCells']){
    $('gridWidth').value=+clamp(+$('gridWidth').value + +$('gridGap').value-n,25,155).toFixed(2)
    choose('gridGap',n)
   }else if(id==='lCells')choose('overlap',n)
+  else if(id==='leftCells')choose('leftStart',+(2.27+n).toFixed(3))
   else if(id==='edgeCells')choose('gridWidth',+clamp(bookSize().w+2.27-$('gridX').value-$('gridGap').value-n,25,155).toFixed(2))
   else choose(paperSide().key==='R'?'gridIndent':'leftIndent',n)
  }
@@ -10204,7 +11609,7 @@ function drawSpread(sheets,index){
  $('spreadToggle').hidden=!sheets[other]&&!singlePage
  if(grid){
   const f=sheets[index].frame
-  $('sideStatus').textContent=side.name+' страница · X '+(side.start+f.dx).toFixed(2)+' … '+(side.start+f.dx+f.w).toFixed(2)+' мм'
+  $('sideStatus').textContent=side.name+' страница · X '+(side.start+pageShift(index)+f.dx).toFixed(2)+' … '+(side.start+pageShift(index)+f.dx+f.w).toFixed(2)+' мм'
   for(const key of ['L','R'])$('page'+key).classList.toggle('chosen',side.key===key)
   $('sheetCountText').textContent+=' · '+side.name.toLowerCase()
  }
@@ -10225,13 +11630,14 @@ function drawSpread(sheets,index){
    const rule=red/w*100
    const border=back?'to left':'to right'
    svg.classList.toggle('back',back)
-   svg.style.backgroundImage='linear-gradient('+border+',#493d2221,transparent 4%,transparent 97%,#493d2208),linear-gradient(to right,transparent calc('+rule+'% - .7px),#ed797cd9 '+rule+'%,transparent calc('+rule+'% + .7px)),linear-gradient(#78a7d97a .75px, transparent .75px),linear-gradient(90deg,#78a7d97a .75px,transparent .75px)'
+   svg.style.backgroundImage='linear-gradient('+border+',#493d2221,transparent 4%,transparent 97%,#493d2208),linear-gradient(to right,transparent calc('+rule+'% - .7px),#dc5151 '+rule+'%,transparent calc('+rule+'% + .7px)),linear-gradient(#78a7d97a .75px, transparent .75px),linear-gradient(90deg,#78a7d97a .75px,transparent .75px)'
    svg.style.backgroundSize='100% 100%,100% 100%,100% '+500/h+'%,'+500/w+'% 100%'
    svg.style.backgroundPosition='0 0,0 0,0 '+((size.top%5)/(h-5)*100)+'%,'+((red%5)/(w-5)*100)+'% 0'
   }
   svg.setAttribute('viewBox',[start,top,w,h].join(' '))
   svg.setAttribute('width',w+'mm');svg.setAttribute('height',h+'mm')
   svg.style.setProperty('--ratio',w/h)
+  if(!frameMode)for(const obj of sheets[i].objects||[])objectHandle(svg,obj)
   paper.append(svg)
  }
  if(grid){
@@ -10241,11 +11647,12 @@ function drawSpread(sheets,index){
     const shade=document.createElement('span')
     shade.className='travelShade'
     const pct=(v,n)=>clamp(100*v/n,0,100)+'%'
-    const top=pct(size.top+ +$('gridY').value-$('maxY').value,size.h)
-    const bottom=pct(size.top+ +$('gridY').value-$('minY').value,size.h)
-    const left=pct(+$('minX').value-2.27,size.w)
-    const right=pct(+$('maxX').value-2.27,size.w)
-    shade.style.cssText='position:absolute;pointer-events:none;background:repeating-linear-gradient(135deg,#dc812119 0 5px,#dc812135 5px 6px)'
+    const [xmin,xmax,ymin,ymax]=printLimits()
+    const top=pct(size.top+ +$('gridY').value-ymax,size.h)
+    const bottom=pct(size.top+ +$('gridY').value-ymin,size.h)
+    const shift=pageShift(+svg.dataset.page),left=pct(xmin-2.27-shift,size.w)
+    const right=pct(xmax-2.27-shift,size.w)
+    shade.style.cssText='position:absolute;pointer-events:none;background:rgba(62,78,87,.09)'
     shade.style.clipPath='polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,'+left+' '+top+','+right+' '+top+','+right+' '+bottom+','+left+' '+bottom+','+left+' '+top+')'
     paper.append(shade)
    }
@@ -10278,7 +11685,7 @@ function drawSpread(sheets,index){
  }
  $('frameToggle').setAttribute('aria-pressed',String(frameMode))
  $('frameToggle').textContent=frameMode?'Готово':frames[frameKey(index)]?'Рамка изменена':'Рамка текста'
- $('paperHint').textContent=frameMode&&grid?'Оранжевая зона за пределами хода плоттера. Рамку можно растянуть до края листа.':frameMode?'Тяни внутри рамки, чтобы сдвинуть текст, за края — изменить размер. Стрелки сдвигают на 1 мм.':'Нажми на букву, чтобы заменить её.'
+ $('paperHint').textContent=frameMode&&grid?'Серым отмечена область вне печати. Рамку можно растянуть до края листа.':frameMode?'Тяни внутри рамки, чтобы сдвинуть текст, за края — изменить размер. Стрелки сдвигают на 1 мм.':sheets.some(s=>s.objects?.length)?'Тяни за угол для изменения размера, за середину для перемещения. Нажми для правки или удаления.':'Нажми на букву, чтобы заменить её.'
  $('frameFit').disabled=!sheets[index].d
  $('frameUndo').disabled=!frameHistory.length
  $('frameReset').disabled=!frames[frameKey(index)]
@@ -10294,7 +11701,8 @@ function showPreview({stats,error,sheet,sheets,index}){
  select.value=String(number)
  $('sheetCountText').textContent='из '+count
  $('startPrint').textContent=count>1?'Печатать лист '+number:'Печатать лист'
- $('gc').textContent='Скачать G-code'+(count>1?' · лист '+number:'')
+ $('gc').textContent='Скачать G-code'+(paired()?' · '+pairCaption():count>1?' · лист '+number:'')
+ if(paired())$('startPrint').textContent='Печатать · '+pairCaption()
  $('save').textContent='Скачать SVG'+(count>1?' · лист '+number:'')
  $('editBar').hidden=!sheet.edited.size
  $('editInfo').textContent='Заменено на листе — '+sheet.edited.size+'. Изменения действуют до новой генерации.'
@@ -10320,7 +11728,7 @@ $('hyphenate').onchange=()=>{
 // Chromium can emit an input event for every line of a single paste,
 // each carrying the same final value. Render that document only once.
 $('source').oninput=()=>{rememberText();if($('source').value!==renderedSource)redraw()}
-for(const id of ['size','variance'])$(id).oninput=reflowCurrent
+for(const id of ['size','variance','wobble','graphicWobble'])$(id).oninput=reflowCurrent
 $('zoom').oninput=()=>{
  $('paper').style.setProperty('--mag',+$('zoom').value/100)
  $('zoomText').textContent=$('zoom').value+'%'
@@ -10338,6 +11746,7 @@ function exportName(extension){
 $('save').onclick=()=>{
  const link=document.createElement('a')
  const copy=$('paper').firstChild.cloneNode(true)
+ copy.querySelectorAll('.noteObject').forEach(n=>n.remove())
  for(const name of ['style','class','data-page','aria-label'])copy.removeAttribute(name)
  link.href=URL.createObjectURL(new Blob([copy.outerHTML],{type:'image/svg+xml'}))
  link.download=exportName('svg');link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
@@ -10377,6 +11786,7 @@ function gridSetup(){
 $('gridMode').onchange=gridSetup
 for(const id of [...sideFields.L,...sideFields.R,'sideMode','gridHeight','gridY','gridStep'])$(id).oninput=()=>{
  if(id==='gridHeight')bottomCell=false
+ if(id==='sideMode'&&bottomCell)$('gridHeight').value=cellHeight()
  $('ready').checked=false
  if($('gridMode').checked){
   const doc=previews.get(mode)
@@ -10416,18 +11826,36 @@ $('fluidProfile').onclick=()=>{
  $('ready').checked=false
  updateMachine()
 }
-function sheetAxes(){
+const pairWidth=320
+// G54 coordinates + the board offset give machine coordinates.
+let liveOffsetX=()=>null
+function pairOffsetX(){
+ const x=$('canvasX')
+ return liveOffsetX()??(x.value!==''&&x.validity.valid?+x.value-2.27:NaN)
+}
+function printLimits(){
+ if(!paired())return ['minX','maxX','minY','maxY'].map(id=>$(id)?.value?Number($(id).value):NaN)
+ const size=bookSize(),top=+$('gridY').value+size.top
+ const offset=pairOffsetX()
+ return [+(-offset).toFixed(3),+(pairWidth-offset).toFixed(3),+(top-size.h).toFixed(3),+top.toFixed(3)]
+}
+function sheetAxes(index=previews.get(mode)?.index||0){
  if($('gridMode').checked){
-  const side=paperSide()
+  const side=paperSide(index)
   const y0=+$('gridY').value
   const valid=[...sideFields[side.key],'gridHeight','gridY','bookWidth','bookHeight','topCell'].every(id=>$(id).value!==''&&$(id).validity.valid)
-  const [minX,maxX,minY,maxY]=['minX','maxX','minY','maxY'].map(id=>$(id)?.value?Number($(id).value):NaN)
+  const [minX,maxX,minY,maxY]=printLimits()
   return {
-  label:'Тетрадь · +X вправо, +Y вверх. Печатается только выбранная страница.',
+  label:paired()?'Печать по очереди · общий Y, второй ноль сдвинут вправо.':'Тетрадь · +X вправо, +Y вверх. Печатается только выбранная страница.',
   point(x,y){
    if(!valid)throw Error('Проверь размеры и координаты в разделе «Тетрадь».')
-   const X=+(side.start+x-13).toFixed(3),Y=+(y0-y+15).toFixed(3)
-   if(!(X>=minX&&X<=maxX&&Y>=minY&&Y<=maxY))throw Error('Штрих вне области печати. '+(Y<minY?'Уменьши высоту рамки или выбери «До границы печати».':'Проверь положение рамки и привязку листа.'))
+   const shift=pageShift(index)
+   const X=+(+(side.start+x-13).toFixed(3)+shift).toFixed(3),Y=+(y0-y+15).toFixed(3)
+   if(paired()&&(X>maxX||X<minX)){
+    const machine=+(X-minX).toFixed(3)
+    throw Error('Страница '+(index+1)+' · от машинного нуля X '+machine+' мм. Доступно 0–'+pairWidth+' мм. Сдвинь рамку '+(machine<0?'вправо':'влево')+'.')
+   }
+   if(!(X>=minX&&X<=maxX&&Y>=minY&&Y<=maxY))throw Error('Штрих вне области печати. '+(X<minX&&side.key==='L'?'Увеличь отступ от левого края или нажми «К границе печати».':Y<minY?'Уменьши высоту рамки или выбери «До границы печати».':'Проверь положение рамки и привязку листа.'))
    return [X,Y]
   }
   }
@@ -10457,6 +11885,253 @@ function sheetAxes(){
 }
 // Join nearly coincident strokes. At a junction, retrace only a short tip,
 // preserving both original paths. Simplify polylines within pen width.
+// Local 2-opt: reversing the strokes as well as their order preserves ink.
+// Keep the first point and never move a stroke across a page boundary.
+// Look for seams between the last part of one stroke and the start of
+// the next. Both sides can need a retrace (e.g. a cursive oval).
+function continuousInk(paths){
+ const length=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+ const limit=5
+ function tips(path,step){
+  const seg=[]
+  let cost=0,turns=0
+  for(let k=step===1?0:path.length-1;path[k+step]&&cost<limit;k+=step){
+   const a=path[k],b=path[k+step],x=b[0]-a[0],y=b[1]-a[1],len=Math.hypot(x,y)
+   if(len<.001)continue
+   const prev=seg.at(-1)
+   if(prev)turns+=1-clamp((prev.x*x+prev.y*y)/(prev.len*len),-1,1)
+   seg.push({a,x,y,len,k,cost,turns})
+   cost+=len
+  }
+  return seg
+ }
+ function seam(p,q){
+  const air=length(p.at(-1),q[0])
+  if(air>limit+.19)return
+  let best,score=Infinity
+  const head=tips(q,1)
+  for(const a of tips(p,-1))for(const b of head){
+   if(a.cost+b.cost>limit)break
+   const dx=b.a[0]-a.a[0],dy=b.a[1]-a.a[1]
+   if(Math.hypot(dx,dy)>a.len+b.len+.19)continue
+   const det=a.x*b.y-a.y*b.x
+   function test(t,u){
+    if(t<0||t>1||u<0||u>1)return
+    const l=a.cost+t*a.len,r=b.cost+u*b.len
+    if(l+r>limit)return
+    const A=[a.a[0]+a.x*t,a.a[1]+a.y*t],B=[b.a[0]+b.x*u,b.a[1]+b.y*u]
+    const gap=length(A,B)
+    if(gap>.18)return
+    const weight=l+r+4*gap+.42*(a.turns+b.turns)
+    if(weight>=score)return
+    best={a,b,A,B};score=weight
+   }
+   if(Math.abs(det)>1e-8)test((dx*b.y-dy*b.x)/det,(dx*a.y-dy*a.x)/det)
+   for(const t of [0,1]){
+    test(t,clamp(((t*a.x-dx)*b.x+(t*a.y-dy)*b.y)/(b.len*b.len),0,1))
+    test(clamp(((t*b.x+dx)*a.x+(t*b.y+dy)*a.y)/(a.len*a.len),0,1),t)
+   }
+  }
+  if(!best||score>5.6)return
+  const {a,b,A,B}=best
+  return p.concat(p.slice(a.k,-1).reverse(),[A,B],q.slice(1,b.k+1).reverse(),q)
+   .filter((v,k,s)=>!k||length(v,s[k-1])>.001)
+ }
+ // Test both orientations of the upcoming stroke. A closed contour
+ // may be started at a different vertex without tracing it twice.
+ const out=[]
+ for(let n=0;n<paths.length;n++){
+  const p=out.at(-1),q=paths[n],next=paths[n+1]?.[0]
+  if(!p){out.push(q);continue}
+  const tail=p.at(-1)
+  let joined=null,best=Infinity
+  function trial(path){
+   if(length(tail,path[0])>limit+.19)return
+   const merge=seam(p,path)
+   if(!merge)return
+   const score=length(tail,path[0])+(next ? .35*length(path.at(-1),next) : 0)+.12*(merge.length-p.length-q.length)
+   if(score<best){best=score;joined=merge}
+  }
+  trial(q)
+  if(length(q[0],q.at(-1))<.035){
+   let bestVertex=0
+   for(let i=1;i<q.length-1;i++)if(length(tail,q[i])<length(tail,q[bestVertex]))bestVertex=i
+   if(bestVertex)trial(q.slice(bestVertex).concat(q.slice(1,bestVertex+1)))
+  }else if(length(tail,q.at(-1))<limit+.19)trial(q.slice().reverse())
+  if(joined)out[out.length-1]=joined
+  else out.push(q)
+ }
+ return out
+}
+
+function routeInk(paths){
+ const gap=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+ const join=(p,q)=>{
+  // Project the next tip onto the last millimetre. Follow the existing
+  // ink back to the junction instead of drawing a chord through a loop.
+  let length=0
+  for(let k=p.length-1;k>0&&length<1.1;k--){
+   const a=p[k],b=p[k-1],len=gap(a,b)
+   if(!len)continue
+   const u=clamp(((q[0][0]-a[0])*(b[0]-a[0])+(q[0][1]-a[1])*(b[1]-a[1]))/(len*len),0,1)
+   const tip=[a[0]+u*(b[0]-a[0]),a[1]+u*(b[1]-a[1])]
+   if(length+u*len<=1.1&&gap(tip,q[0])<=.16){
+    return p.concat(p.slice(k,-1).reverse(),[tip],q).filter((v,i,s)=>!i||gap(v,s[i-1])>.001)
+   }
+   length+=len
+  }
+ }
+ // Prefer short lifts and already touching tips, but never extend the
+ // gap threshold to draw through whitespace.
+ const cost=(a,b)=>{
+  const d=gap(a,b)
+  return d+(d>6?1:0)-(d<=.16?2:0)
+ }
+ const list=paths.slice()
+ for(let pass=0;pass<3;pass++){
+  let changed=false
+  for(let i=1;i<list.length;i++){
+   const a=list[i-1].at(-1),b=list[i][0]
+   let best=.005,end=-1
+   for(let j=i;j<Math.min(i+12,list.length);j++){
+    const c=list[j].at(-1),d=list[j+1]?.[0]
+    const gain=cost(a,b)-cost(a,c)+(d?cost(c,d)-cost(b,d):0)
+    if(gain>best){best=gain;end=j}
+   }
+   if(end>=i){
+    list.splice(i,end-i+1,...list.slice(i,end+1).reverse().map(p=>p.slice().reverse()))
+    changed=true
+   }
+  }
+  if(!changed)break
+ }
+ const result=[]
+ for(const q of list){
+  const p=result.at(-1)
+  if(p&&gap(p.at(-1),q[0])<1.27){
+   const merged=join(p,q)||join(q.slice().reverse(),p.slice().reverse())?.reverse()
+   if(merged){result[result.length-1]=merged;continue}
+  }
+  result.push(q)
+ }
+ return result
+}
+const roundMM=x=>Number(x.toFixed(3))
+// Minor arcs confined to one quadrant stay inside the endpoints' bounds.
+function arcGeometry(a,b,i,j,ccw){
+ const u=b[0]-a[0]-i,v=b[1]-a[1]-j,r=Math.hypot(i,j)
+ if(!(r>=.16&&r<=30)||Math.abs(Math.hypot(u,v)-r)>.0016)return null
+ const cross=j*u-i*v,dot=-i*u-j*v
+ if(dot<0||cross*(ccw?1:-1)<=0||-i*u<0||-j*v<0)return null
+ const angle=Math.atan2(Math.abs(cross),dot)
+ if(angle<.22)return null
+ return {r,length:r*angle}
+}
+function fitInkArc(p,start,end){
+ const a=p[start],b=p[end],m=p[(start+end)>>1]
+ const x=b[0]-a[0],y=b[1]-a[1],u=m[0]-a[0],v=m[1]-a[1]
+ const det=2*(x*v-y*u)
+ if(Math.abs(det)<.001)return
+ const i=roundMM(((x*x+y*y)*v-(u*u+v*v)*y)/det)
+ const j=roundMM(((u*u+v*v)*x-(x*x+y*y)*u)/det)
+ const ccw=det<0,arc=arcGeometry(a,b,i,j,ccw)
+ if(!arc)return
+ // Check radial extrema on every chord, including between vertices.
+ for(let k=start+1;k<=end;k++){
+  const h=p[k-1],q=p[k],dx=q[0]-h[0],dy=q[1]-h[1]
+  const hx=h[0]-a[0]-i,hy=h[1]-a[1]-j
+  if((hx*dy-hy*dx)*(ccw?1:-1)<=0)return
+  const t=clamp(-(hx*dx+hy*dy)/(dx*dx+dy*dy),0,1)
+  if(Math.hypot(hx+t*dx,hy+t*dy)<arc.r-.045||Math.hypot(hx+dx,hy+dy)>arc.r+.045)return
+ }
+ return {cmd:ccw?'G3':'G2',center:' I'+i.toFixed(3)+' J'+j.toFixed(3)}
+}
+function inkCommands(lines,p,speed,adaptive,arcs){
+ let feed=0
+ const minSpan=arcs&&flowing()?2:3
+ for(let k=0;k<p.length-1;){
+  let end=k+1,arc
+  if(arcs)for(let n=Math.min(k+9,p.length-1);n>=k+minSpan;n--){
+   arc=fitInkArc(p,k,n)
+   if(arc){end=n;break}
+  }
+  let rate=speed
+  if(adaptive&&end+1<p.length){
+   const a=p[end-1],b=p[end],c=p[end+1]
+   const x=b[0]-a[0],y=b[1]-a[1],u=c[0]-b[0],v=c[1]-b[1]
+   const cos=(x*u+y*v)/(Math.hypot(x,y)*Math.hypot(u,v)||1)
+   // Only cap the local approach. Slowing an entire long straight for its
+   // final corner wastes time; the controller already brakes at its end.
+   if(cos<.5&&Math.hypot(b[0]-p[k][0],b[1]-p[k][1])<=1.2)
+    rate=Math.min(speed,cos<-.35?1800:2400)
+  }
+  const [x,y]=p[end]
+  lines.push((arc?.cmd||'G1')+' X'+x.toFixed(3)+' Y'+y.toFixed(3)+(arc?.center||'')+(rate!==feed?' F'+rate:''))
+  feed=rate;k=end
+ }
+}
+let jobTelemetry=()=>null
+const motionPattern=/^G([123]) X(-?\d+\.\d+) Y(-?\d+\.\d+)(?: I(-?\d+\.\d+) J(-?\d+\.\d+))?(?: F([1-9]\d*))?$/
+function estimatePlot(code){
+ const board=jobTelemetry(),cfg=board?.settings||{}
+ const val=(id,fallback)=>cfg[id]||+$(id)?.value||fallback
+ const xy=Math.min(val('accX',900),val('accY',900)),az=val('accZ',300)
+ const jd=val('junction',.01)
+ const moves=[]
+ let pos=board?.pos?.slice(0,2),z=board?.pos?.[2],feed=0,air=0,arcs=0,up=true
+ function add(len,v,a,entry,exit){
+  if(len<.0001)return
+  const prev=moves.at(-1)
+  let start=0
+  if(prev&&entry&&prev.exit){
+   const dot=clamp(entry[0]*prev.exit[0]+entry[1]*prev.exit[1],-1,1)
+   const s=Math.sqrt((1+dot)/2)
+   start=Math.min(prev.v,v,Math.sqrt(a*jd*s/Math.max(.000001,1-s)),Math.sqrt(prev.start**2+2*a*prev.len))
+  }
+  moves.push({len,v,a,start,exit})
+ }
+ for(const line of code.trim().split('\n')){
+  if(line.startsWith('G1 Z')){
+   const pen=/^G1 Z(-?[\d.]+) F(\d+)$/.exec(line)
+   if(!pen)return null
+   const dest=+pen[1]
+   if(z!==undefined)add(Math.abs(dest-z),+pen[2]/60,az)
+   z=dest;up=line!==printPen('down');continue
+  }
+  if(['G21','G90','G94','G94 G17','G54'].includes(line))continue
+  const m=motionPattern.exec(line)
+  if(!m)return null
+  const q=[+m[2],+m[3]]
+  if(m[6])feed=+m[6]/60
+  if(pos){
+   const dx=q[0]-pos[0],dy=q[1]-pos[1],len=Math.hypot(dx,dy)
+   if(up)air+=len
+   if(m[4]){
+    const i=+m[4],j=+m[5],sign=m[1]==='3'?1:-1
+    const arc=arcGeometry(pos,q,i,j,sign===1)
+    if(!arc)return null
+    const f=sign/arc.r
+    add(arc.length,Math.min(feed,Math.sqrt(xy*arc.r)),xy,[j*f,-i*f],[(j-dy)*f,(dx-i)*f])
+    arcs++
+   }else if(len){
+    const dir=[dx/len,dy/len]
+    add(len,feed,xy,dir,dir)
+   }
+  }
+  pos=q
+ }
+ // Backward braking pass, then integrate triangular/trapezoidal velocity profiles.
+ let seconds=0,end=0
+ for(let k=moves.length-1;k>=0;k--){
+  const {len,v,a,start}=moves[k]
+  const begin=Math.min(start,Math.sqrt(end*end+2*a*len))
+  const peak=Math.min(v,Math.sqrt(a*len+(begin*begin+end*end)/2))
+  const cruise=Math.max(0,len-(2*peak*peak-begin*begin-end*end)/(2*a))
+  seconds+=(2*peak-begin-end)/a+cruise/peak
+  end=begin
+ }
+ return {seconds:Math.max(seconds,code.length/11520),air,arcs}
+}
 function quickPaths(raw){
  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
  function simplify(line){
@@ -10513,25 +12188,50 @@ function quickPaths(raw){
  return result.map(simplify)
 }
 $('quickGrid').onchange=()=>{
- if($('gridMode').checked&&[2700,4500].includes(+$('feed').value))$('feed').value=$('quickGrid').checked?4500:2700
+ if($('gridMode').checked&&[2700,4500,24000].includes(+$('feed').value))$('feed').value=$('quickGrid').checked?4500:2700
+ $('ready').checked=false
+ updateMachine()
+}
+for(const id of ['flowInk','routeInk','inkArcs','cornerFeed'])$(id).onchange=()=>{
  $('ready').checked=false
  updateMachine()
 }
 function program(bounds){
- const up=$('up').value.trim(),down=$('down').value.trim(),speed=+$('feed').value,fast=+$('travel').value
+ if(!paired())return pageCode(bounds,previews.get(mode).index)
+ if(!$('useG54').checked)throw Error('Для автоматического перехода нужен G54.')
+ const doc=previews.get(mode),i=doc.index-doc.index%2
+ if(doc.sheets[i+1]&&(!$('foldX').value||!$('foldX').validity.valid))throw Error('Укажи расстояние от рабочего нуля до сгиба в мм.')
+ const a=pageCode(bounds,i)
+ if(!doc.sheets[i+1])return a
+ // Full pen lift at the fold. No stroke joining across pages.
+ return a+pageCode(bounds,i+1).split('\n').slice(4+$('up').value.split('|').length).join('\n')
+}
+function pageCode(bounds,page){
+
+ const up=printPen('up'),down=printPen('down'),speed=+$('feed').value,fast=extraPrint()?24000:+$('travel').value
  if(!up||!down||up===down||![speed,fast].every(n=>Number.isSafeInteger(n)&&n>0))throw Error('Укажи разные команды пера и положительные целые скорости.')
- const axes=sheetAxes(),book=$('gridMode').checked?paperSide():null,size=bookSize()
+ const axes=sheetAxes(page),book=$('gridMode').checked?paperSide(page):null,size=bookSize()
  const lines=['G21','G90','G94']
  if($('useG54').checked)lines.push('G54')
  const pen=cmd=>lines.push(...cmd.split('|').map(s=>s.trim()))
- const raw=strokes(previews.get(mode).d)
+ const raw=strokes(previews.get(mode).sheets[page].d)
  const quick=$('gridMode').checked&&$('quickGrid').checked
- const paths=quick?quickPaths(raw):raw
- const shortLift=quick&&up==='G1 Z-1 F540'&&down==='G1 Z0.2 F540'
- if(bounds){bounds.lifts=paths.length;bounds.raw=raw.length}
+ let paths=quick?quickPaths(raw):raw
+ if(flowing()){
+  paths=continuousInk(paths)
+  for(let pass=0;pass<2;pass++){
+   const joined=continuousInk(routeInk(paths))
+   if(joined.length===paths.length){paths=joined;break}
+   paths=joined
+  }
+ }else if(quick&&$('routeInk').checked)paths=routeInk(paths)
+ const arcs=quick&&$('inkArcs').checked
+ if(arcs)lines[2]='G94 G17'
+
+ if(bounds){bounds.lifts=(bounds.lifts||0)+paths.length;bounds.raw=(bounds.raw||0)+raw.length}
  pen(up)
- for(const [index,line] of paths.entries()){
-  line.forEach(([x,y],i)=>{
+ for(const line of paths){
+  const pts=line.map(([x,y])=>{
    if(book){
     const u=book.start+x-13
     if(u<2.269||u>size.w+2.271||y<15-size.top-.001||y>15-size.top+size.h+.001)throw Error('Штрих за границей тетради')
@@ -10541,23 +12241,29 @@ function program(bounds){
     bounds.x0=Math.min(bounds.x0,x);bounds.x1=Math.max(bounds.x1,x)
     bounds.y0=Math.min(bounds.y0,y);bounds.y1=Math.max(bounds.y1,y)
    }
-   lines.push('G1 X'+x.toFixed(3)+' Y'+y.toFixed(3)+(i<2?' F'+(i?speed:fast):''))
-   if(i===0)pen(down)
+   return [x,y]
   })
-  const next=paths[index+1]?.[0],end=line.at(-1)
-  const near=next&&Math.hypot(next[0]-end[0],next[1]-end[1])<=6
-  pen(shortLift&&near?'G1 Z-0.2 F600':up)
+  lines.push('G1 X'+pts[0][0].toFixed(3)+' Y'+pts[0][1].toFixed(3)+' F'+fast)
+  pen(down)
+  inkCommands(lines,pts,speed,quick&&$('cornerFeed').checked,arcs)
+  pen(up)
  }
  return lines.join('\n')+'\n'
 }
 function updateMachine(){
+ $('estimate').hidden=true
+ if($('gridMode').checked)syncSpeedChoice()
+ $('flowLabel').hidden=!$('quickGrid').checked||!$('routeInk').checked
+ $('extraRates').hidden=!extraPrint()
+ $('travel').parentElement.hidden=extraPrint()
+ for(const id of ['up','down'])$(id).parentElement.hidden=extraPrint()&&printPen(id)!==$(id).value.trim()
  $('gc').disabled=true
  const doc=previews.get(mode)
  $('msg').textContent=doc.error
  if(!$('gridMode').checked)$('sideStatus').textContent=''
  $('directions').textContent=sheetAxes().label
  const f=previews.get(mode).sheet.frame
- $('gridStart').textContent=$('gridMode').checked?'Начало строк X '+(paperSide().start+f.dx).toFixed(2)+' мм · первая базовая линия Y '+(+$('gridY').value-5-f.dy).toFixed(2)+' мм · шаг '+$('gridStep').value+' мм. Перед экспортом проверь доступный ход до верхней линии.':''
+ $('gridStart').textContent=$('gridMode').checked?'Начало строк X '+(paperSide().start+pageShift(doc.index)+f.dx).toFixed(2)+' мм · первая базовая линия Y '+(+$('gridY').value-5-f.dy).toFixed(2)+' мм · шаг '+$('gridStep').value+' мм. Перед экспортом проверь доступный ход до верхней линии.':''
 
  $('bounds').textContent=''
  $('sheetGC').disabled=$('save').disabled
@@ -10567,9 +12273,16 @@ function updateMachine(){
  try{
  const bounds={x0:Infinity,x1:-Infinity,y0:Infinity,y1:-Infinity}
  const code=program(bounds)
+ const eta=estimatePlot(code)
+ if(eta&&bounds.lifts){
+  const sec=Math.max(1,Math.round(eta.seconds))
+  $('estimate').hidden=false
+  $('estimate').textContent='Печать ≈ '+Math.floor(sec/60)+' мин '+sec%60+' с · Подъёмы: '+bounds.lifts+' · Холостой ход: '+(eta.air/1000).toFixed(2).replace('.',',')+' м · Дуги: '+eta.arcs
+  $('estimate').title='Расчёт по длине движений, скоростям и ускорениям. Без пауз и парковки.'+(jobTelemetry()?' По данным платы.':' Без начального подхода, по настройкам профиля.')
+ }
  const range=(a,b)=>a.toFixed(2)+' … '+b.toFixed(2)+' мм'
  $('bounds').textContent='Координаты штрихов от рабочего нуля · X '+range(bounds.x0,bounds.x1)+' · Y '+range(bounds.y0,bounds.y1)
- $('info').textContent=code.trim().split('\n').length+' строк G-code · подъёмов пера '+bounds.lifts+(bounds.raw!==bounds.lifts?' вместо '+bounds.raw:'')
+ $('info').textContent=(extraPrint()?'Переходы 24 000 мм/мин · подъём '+printPen('up')+' · ':'')+code.trim().split('\n').length+' строк G-code · подъёмов пера '+bounds.lifts+(bounds.raw!==bounds.lifts?' вместо '+bounds.raw:'')
  $('gc').disabled=!$('ready').checked
  if(!$('gc').disabled){
   $('sheetGC').classList.remove('setup')
@@ -10577,8 +12290,8 @@ function updateMachine(){
  }
  }catch(e){
   $('info').textContent=e.message
-  if($('gridMode').checked&&e.message.startsWith('Штрих вне области')){
-   $('msg').textContent='Лист '+(doc.index+1)+' · '+e.message+' Печать и G-code недоступны.'
+  if(paired()||$('gridMode').checked&&e.message.startsWith('Штрих вне области')){
+   $('msg').textContent=(paired()?pairCaption():'Лист '+(doc.index+1))+' · '+e.message+' Печать и G-code недоступны.'
    $('sheetGC').disabled=true
   }
  }
@@ -10593,7 +12306,7 @@ $('sheetGC').onclick=()=>{
 $('gc').onclick=()=>{
  const link=document.createElement('a')
  link.href=URL.createObjectURL(new Blob([program()],{type:'text/plain'}))
- link.download=exportName('gcode');link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+ link.download=paired()?'spread-'+(1+Math.floor(previews.get(mode).index/2))+'.gcode':exportName('gcode');link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
 render()
 ;(()=>{
@@ -10615,7 +12328,7 @@ function note(msg,bad=false){
 }
 const cal=axes.flatMap((a,i)=>[
  ['steps'+a,'/axes/'+a.toLowerCase()+'/steps_per_mm',a+' · шагов/мм',i===2?80:100,1,1000,.001],
- ['acc'+a,'/axes/'+a.toLowerCase()+'/acceleration_mm_per_sec2',a+' · ускорение, мм/с²',i===2?300:1800,1,i===2?300:1800,1]
+ ['acc'+a,'/axes/'+a.toLowerCase()+'/acceleration_mm_per_sec2',a+' · ускорение, мм/с²',i===2?300:1800,1,i===2?600:1800,1]
 ])
 for(const [id,,label,val,min,max,step] of cal){
  $('calInputs').insertAdjacentHTML('beforeend','<label>'+label+'<input type="number" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"></label>')
@@ -10625,7 +12338,7 @@ for(const [id,txt,val] of [['minX','X от',20],['maxX','X до',180],['minY','Y
  $('limits').insertAdjacentHTML('beforeend','<label>'+txt+'<input type="number" id="'+id+'" step="any" min="-500" max="500" value="'+val+'"></label>')
 }
 const storeKey='plotter-desk-v1'
-const outputFields=['minY','up','down','feed','travel','penHigh','penLow','penRate','origin','useG54','swapXY','minusX','minusY','notebookTest']
+const outputFields=['minX','minY','up','down','feed','travel','penHigh','penLow','penRate','origin','useG54','swapXY','minusX','minusY','notebookTest']
 const perMode={a4:{},grid:{}}
 const originalGridChange=$('gridMode').onchange
 $('gridMode').onchange=()=>{
@@ -10647,7 +12360,7 @@ $('gridMode').onchange=()=>{
  for(const id of ['origin','useG54','swapXY','minusX','minusY'])$(id).disabled=grid||$('notebookTest').checked
  $('ready').checked=false;updateMachine();save()
 }
-const controls=[...document.querySelectorAll('#snap,#gridSettings input,#gridSettings select,#machine input,#machine select,#desk input,#desk select,#size,#variance,#zoom,#hyphenate')]
+const controls=[$('numberFormulas'),$('flowInk'),$('autoResumeUSB'),$('autoNext'),$('foldX'),...document.querySelectorAll('#snap,#gridSettings input,#gridSettings select,#machine input,#machine select,#desk input,#desk select,#size,#variance,#wobble,#graphicWobble,#zoom,#hyphenate')]
  .filter(f=>f.id&&!['downReach','edgeH','edgeV','freeArm','ready','settingsFile'].includes(f.id))
 function snapshot(){
  return {version:1,notebookUI:true,bottomCell,perMode,frames,profile:Object.fromEntries(controls.map(f=>[f.id,f.type==='checkbox'?f.checked:f.value])),style:mode}
@@ -10658,10 +12371,16 @@ function save(){
 }
 function restore(data){
  requireOk(data?.version===1&&data.profile&&typeof data.profile==='object','Неизвестный формат настроек.')
- const values=data.profile
+ const values={autoNext:false,foldX:'140',...data.profile}
+ values.graphicWobble??=values.wobble??'0'
+ if(!values.foldX)values.foldX='140'
+ for(const id of ['seekX','seekY']){
+  if(Number(values[id])>Number($(id).max))values[id]=$(id).max
+ }
+ if(['pair','adjacent'].includes(values.sideMode)){values.sideMode='LR';values.autoNext=false}
  const savedFrames={}
  for(const [k,v] of Object.entries(data.frames||{})){
-  requireOk(/^[ALR]-[0-9]+$/.test(k)&&Array.isArray(v)&&v.length===4&&v.every(n=>Number.isFinite(n)&&Math.abs(n)<=300),'Ошибка размеров рамки')
+  requireOk(/^[ALRPHSTMVDJK]-[0-9]+$/.test(k)&&Array.isArray(v)&&v.length===4&&v.every(n=>Number.isFinite(n)&&Math.abs(n)<=300),'Ошибка размеров рамки')
   savedFrames[k]=v
  }
  for(const f of controls){
@@ -10750,7 +12469,7 @@ $('openDesk').onclick=()=>{
  $('desk').open=!$('desk').open
  if($('desk').open)$('desk').scrollIntoView()
 }
-$('desk').ontoggle=()=>{$('openDesk').textContent=$('desk').open?'Скрыть':'Ручка'}
+$('desk').ontoggle=()=>{$('openDesk').textContent=$('desk').open?'Скрыть':'Плоттер';$('openDesk').setAttribute('aria-expanded',String($('desk').open))}
 $('usePen').onclick=()=>{
  try{
   const rate=num('penRate'),high=num('penHigh'),low=num('penLow')
@@ -10793,7 +12512,10 @@ $('calcSteps').onclick=()=>{
   save()
  }catch(err){note(err.message,true)}
 }
+let recovery=null
 let device=null,busy=false,running=false,paused=false
+jobTelemetry=()=>device?.identified&&!device.closed?device:null
+liveOffsetX=()=>device?.identified&&!device.closed?device.offset?.[0]??null:null
 $('limits').oninput=()=>{
  $('ready').checked=false
  if($('gridMode').checked)render(previews.get(mode).state)
@@ -10804,6 +12526,37 @@ const encoder=new TextEncoder()
 const noPort='Открой index.html в настольном Chrome или Edge с поддержкой Web Serial. Экспорт G-code работает и без USB.'
 if(!serial){$('usbHelp').textContent=noPort;$('linkLabel').textContent='USB недоступен'}
 const validStatus=s=>/^<(Idle|Run|Jog|Hold|Alarm|Door|Check|Home|Sleep)(:|[|>])/.test(s)
+function stateAdvice(d){
+ const pins=d.pins||''
+ const active=[pins.includes('X')?'левый':'',pins.includes('Y')?'верхний':''].filter(Boolean)
+ if(active.length)return 'Активны концевики · '+active.join(', ')+'. Проверь рычажки и проводку.'
+ if(pins)return 'Активен вход '+pins+'. Проверь его и считай состояние снова.'
+ return ({
+  Alarm:d.homeConfirmed?'Обе оси нашли ноль, но FluidNC всё ещё сообщает Alarm. Переход отменён. Проверь состояние платы.':'FluidNC сообщает Alarm. Проверь концевики и свободный путь. Если это первое подключение, выбери «Найти ноль».',
+  Hold:'Плоттер на паузе. Проверь причину остановки.',
+  Door:'Сработала защитная блокировка Door. Проверь защитный вход.',
+  Run:'Плоттер выполняет движение. Дождись остановки и нажми «Считать с платы».',
+  Jog:'Каретка ещё движется. Дождись остановки и нажми «Считать с платы».',
+  Home:'Идёт поиск нуля. Дождись завершения и нажми «Считать с платы».',
+  Sleep:'Контроллер в режиме сна. Проверь питание и подключение.',
+  Check:'Включён режим проверки G-code. Движение отключено.'
+ })[d.status]||'Состояние контроллера · '+d.status
+}
+function showSwitches(d){
+ for(const [axis,title] of [['X','Левый'],['Y','Верхний']]){
+  const el=$('pin'+axis),active=!!d?.pins?.includes(axis)
+  const label=title+' · '+(!d?'—':active?'нажат':'отпущен')
+  if(el.textContent!==label)el.textContent=label
+  el.dataset.active=d?String(active):''
+ }
+ const status=d?.status==='Alarm'?'Блокировка платы · Alarm':''
+ if($('limitState').textContent!==status)$('limitState').textContent=status
+}
+function switchNotice(d){
+ if(/[XY]/.test(d.pins||''))return stateAdvice(d)
+ if(d.status==='Alarm')return 'Оба концевика отпущены. Плата остаётся в состоянии Alarm.'
+ return 'Оба концевика отпущены.'+(d.status==='Idle'&&!d.pins?'':' '+stateAdvice(d))
+}
 class FluidPort{
  constructor(port){
   this.port=port
@@ -10829,18 +12582,20 @@ class FluidPort{
       throw Error('Контроллер · '+line)
      }
      if(validStatus(line)){
+      this.pins=line.match(/\|Pn:([^|>]+)/)?.[1]||''
       this.status=line.slice(1).split(/[|:>]/)[0]
+      if(this===device)showSwitches(this)
       if(this.waiter?.status)this.finish(null,line)
       else if(this.identified&&['Alarm','Door','Sleep'].includes(this.status))throw Error(line)
      }else if(this.waiter&&!this.waiter.status){
       if(line==='ok')this.finish(null,this.waiter.lines)
-      else this.waiter.lines.push(line)
+      else this.waiter.lines.push(this.waiter.yaml?text.trimEnd():line)
      }
     }
    }
-   if(!this.closed)throw Error('USB отключён.')
+   if(!this.closed){this.lostUSB=true;throw Error('USB отключён.')}
   }catch(e){
-   if(!this.closed)this.fault(e)
+   if(!this.closed){if(e.name==="NetworkError")this.lostUSB=true;this.fault(e)}
   }finally{this.reader.releaseLock()}
  }
  finish(error,data){
@@ -10851,7 +12606,9 @@ class FluidPort{
  }
  fault(e){
   if(this.closed)return
-  if(running)this.send('!').catch(()=>{})
+  this.lostUSB=!paused&&(this.lostUSB||e.name==='NetworkError'||/device has been lost/i.test(e.message))
+  if(this.homing)this.send('\x18').catch(()=>{})
+  else if(running&&!this.lostUSB&&!recovery)this.send('!').catch(()=>{})
   this.closed=true
   this.finish(e)
   if(device===this){
@@ -10876,7 +12633,7 @@ class FluidPort{
   requireOk(!this.closed&&!this.waiter,'Нет связи или порт занят.')
   const status=cmd==='?'
   return new Promise((resolve,reject)=>{
-   const item=this.waiter={status,lines:[],resolve,reject}
+   const item=this.waiter={status,yaml:cmd==='$CD',lines:[],resolve,reject}
    function expire(){
     if(paused){item.timer=setTimeout(timeout,ms);return}
     if(item===this.waiter)this.fault(Error('Нет ответа от платы.'))
@@ -10902,7 +12659,12 @@ class FluidPort{
   return this.status
  }
  async idle(){
-  requireOk(await this.position()==='Idle','Плата занята или заблокирована.')
+  await this.position()
+  for(let n=0;n<12&&(['Run','Jog'].includes(this.status)||(this.homeConfirmed&&this.status==='Alarm'&&!this.pins));n++){
+   await sleep(100)
+   await this.position()
+  }
+  requireOk(this.status==='Idle',stateAdvice(this))
  }
  async offsets(){
   const lines=await this.ask('$#')
@@ -10913,7 +12675,9 @@ class FluidPort{
   }
   const g=read('G54')
   requireOk(finite3(g)&&[...read('G92'),...read('TLO')].every(x=>x===0),'Проверь G54 и дополнительные смещения G92/TLO.')
+  const previousX=this.offset?.[0]
   this.offset=g
+  if(this.identified&&paired()&&previousX!==g[0])updateMachine()
  }
  async value(key){
   const res=await this.ask('$'+key)
@@ -10928,12 +12692,13 @@ class FluidPort{
   this.settings=state
   $('boardCal').textContent='На плате · '+axes.map(a=>a+' '+state['steps'+a]+' / '+state['acc'+a]).join(' · ')+' · угол '+state.junction+' мм (шаги и ускорение)'
  }
- async verify(){
+ async verify(allowHome=false){
   const line=(await this.ask('$G')).find(s=>s.startsWith('[GC:'))||''
   const parts=line.replace('[GC:','').replace(']','').split(/\s+/)
   requireOk(['G54','G21','G90','G94','M5'].every(c=>parts.includes(c)),'Ожидается G54, мм, абсолютный режим, M5. Проверь состояние платы.')
   await this.offsets()
-  await this.idle()
+  if(allowHome)await this.position()
+  else await this.idle()
  }
  async waitIdle(expected){
   for(let n=0;n<600;n++){
@@ -10949,18 +12714,51 @@ class FluidPort{
   throw Error('Истекло время ожидания остановки.')
  }
 }
+// G54 = machine position minus the work offset. Both switch pull-offs are MPos 0.
+function room(d){
+ return [Math.round((d.pos[0]+d.offset[0])*1000)/1000,Math.round((-d.pos[1]-d.offset[1])*1000)/1000]
+}
+function guardXY(d,[x,y]){
+ if(!d.edgeLimits)return
+ requireOk(Math.round((+fmt(x)+d.offset[0])*1000)>=0,'Точка за левым краем. Проверь привязку листа.')
+ requireOk(Math.round((+fmt(y)+d.offset[1])*1000)<=0,'Точка выше верхнего края. Проверь привязку листа.')
+}
+function edgeUI(d){
+ const label=$('edgeRoom')
+ label.textContent='После поиска нуля сайт ограничит движение влево и вверх.'
+ if(!d?.edgeLimits||!d.pos||d.status!=='Idle')return
+ const [left,up]=room(d)
+ label.textContent='До границы · влево '+fmt(left)+' мм · вверх '+fmt(up)+' мм'
+ for(const [key,n] of [['X-',left],['Y+',up]]){
+  const button=document.querySelector('[data-step="'+key+'"]')
+  if(n<=0)button.disabled=true
+ }
+}
 function refresh(){
  guide()
  const online=!!device?.identified&&!device.closed
+ showSwitches(online?device:null)
  $('dock').classList.toggle('online',online)
  $('printHint').textContent=online?sheetInfo():'Для печати подключи плоттер'
  $('linkUSB').textContent=online?'Отключить':'Подключить USB'
  $('linkUSB').disabled=busy
  $('linkLabel').textContent=online?(paused?'Пауза':running?'Идёт печать':'MKS DLC32 · USB'):serial?'Плоттер отключён':'USB недоступен'
  for(const el of document.querySelectorAll('[data-live]'))el.disabled=!online||busy
- $('pauseJob').hidden=!running
+ edgeUI(online?device:null)
+ $('captureCanvas').disabled=$('bindCanvas').disabled=busy||!online||!device.homedXY
+ $('canvasTop').disabled=busy||!online||!canvasBound(device)
+ const bound=online&&canvasBound(device)
+ const dx=bound?room(device)[0]-num('canvasX'):0,dy=bound?room(device)[1]-num('canvasY'):0
+ $('canvasInfo').textContent=bound?'От угла · '+(dx<0?'влево ':'вправо ')+fmt(Math.abs(dx))+' мм · '+(dy<0?'вверх ':'вниз ')+fmt(Math.abs(dy))+' мм':online&&device.homedXY?'Нажми «Запомнить ноль холста», чтобы применить начало листа.':'Для привязки найди ноль по обеим осям.'
+ if(online&&device.status!=='Idle'){
+  for(const el of document.querySelectorAll('[data-live]')){
+   if(el.id!=='syncBoard'&&!(device.status==='Alarm'&&el.id==='findHome'))el.disabled=true
+  }
+ }
+ $('autoResumeUSB').disabled=busy
+ $('pauseJob').hidden=!running||!!recovery
  $('pauseJob').textContent=paused?'Продолжить':'Пауза'
- $('stopJob').disabled=!online
+ $('stopJob').disabled=!online&&!recovery
  $('desk').inert=busy
  if(!online){
   $('coords').textContent='X —　Y —　Z —'
@@ -10971,7 +12769,10 @@ function refresh(){
 async function task(fn){
  if(busy)return
  busy=true;refresh()
- try{await fn(device)}
+ try{
+  if(device?.monitor)await device.monitor
+  await fn(device)
+ }
  catch(e){
   if(e.name==='NotFoundError')note('Порт не выбран.')
   else note(e.message||'Ошибка подключения.',true)
@@ -10987,9 +12788,9 @@ function live(id,fn){
   await fn(d)
  })
 }
-function invalidate(){
+function invalidate(keepXY=false){
  disableSession(device)
- if(device)device.ruler=null
+ if(device&&!keepXY){device.ruler=null;device.returnVerified=false;device.canvasOrigin=null}
  clearMeasurements()
  $('freeArm').checked=$('ready').checked=false
  updateMachine()
@@ -11002,28 +12803,74 @@ $('linkUSB').onclick=()=>task(async d=>{
  requireOk(serial,noPort)
  await openBoard(await serial.requestPort())
 })
-async function openBoard(port){
+async function openBoard(port,reconnect=null){
  note('Подключаюсь. Движение не запускается.')
  await port.open({baudRate:115200,bufferSize:8192,flowControl:'none'})
  const board=device=new FluidPort(port)
  try{
   await sleep(1400)
+  if(reconnect){
+   for(let i=0;i<60;i++){
+    requireOk(!reconnect.cancel,'Автопродолжение отменено.')
+    await board.ask('?')
+    if(board.status==='Idle')break
+    requireOk(board.status==='Run','Плата в состоянии '+board.status+'. Продолжение отменено.')
+    await sleep(150)
+   }
+   requireOk(board.status==='Idle'&&!board.pins,'Проверь остановку и концевики.')
+   // Clear a possibly truncated serial line before sending a newline.
+   await board.send('\b'.repeat(96))
+  }
   const info=(await board.ask('$I')).join(' ')
   requireOk(info.includes('FluidNC')&&/Machine:\s*Pen plotter\]/i.test(info),'Ожидается FluidNC с именем Pen plotter.')
   board.identity=info
-  await board.verify()
+  await board.verify(true)
   board.identified=true
+  board.edgeLimits=localStorage.getItem('plotter.guardXY')==='on'
   await board.calibration()
   $('freeArm').checked=$('ready').checked=false
   updateMachine()
-  note('Плоттер подключён. Нажми «Ручка», чтобы проверить положение листа и высоту касания.')
+  note(board.status!=='Idle'?stateAdvice(board):'Плоттер подключён. Нажми «Ручка», чтобы проверить положение листа и высоту касания.')
  }catch(err){
   if(!board.closed){board.closed=true;device=null;await board.release()}
   throw err
  }
  return board
 }
-live('syncBoard',async d=>{await d.verify();await d.calibration();note('Координаты и параметры прочитаны.')})
+// Keep background reads separate from the single outstanding USB command.
+// A missing Pn field in a new status report means no asserted inputs.
+async function monitorSwitches(){
+ const d=device
+ if(!d?.identified||d.closed||busy||d.monitor||d.waiter||document.hidden)return
+ if(!$('desk').open&&!d.pins&&d.status!=='Alarm')return
+ const previous=d.pins,oldStatus=d.status
+ d.monitor=d.ask('?')
+ try{
+  await d.monitor
+  if(device!==d||busy||d.closed)return
+  if(previous!==d.pins||oldStatus!==d.status){
+   const stale=/^(Активны концевики|Оба концевика отпущены|Вход активен|Активен вход)/.test($('usbNotice').textContent)
+   if(stale||d.pins||previous)note(switchNotice(d),d.status!=='Idle'||!!d.pins)
+   refresh()
+  }
+ }catch(e){if(!d.closed)note(e.message,true)}
+ finally{d.monitor=null}
+}
+setInterval(monitorSwitches,450)
+$('desk').addEventListener('toggle',monitorSwitches)
+live('syncBoard',async d=>{
+ // Drain a queued report and sample again after contact bounce.
+ await d.ask('?')
+ await sleep(90)
+ await d.ask('?')
+ if(d.status!=='Idle'||d.pins){note(switchNotice(d),true);return}
+ await d.verify(true)
+ if(d.status!=='Idle'||d.pins){note(switchNotice(d),true);return}
+ await d.calibration()
+ await d.ask('?')
+ if(d.status!=='Idle'||d.pins){note(switchNotice(d),true);return}
+ note('Оба концевика отпущены. Координаты и параметры прочитаны.')
+})
 // Centimetres are only used by the ruler UI. Stored geometry and controller
 // coordinates remain in millimetres. Never restore a previous pen reading.
 const cm=n=>fmt(n/10).replace('.',',')
@@ -11108,6 +12955,7 @@ function measuredPosition(d){
   g.x=project(a.point(1,0));g.y=project(a.point(0,1))
  }
  g.x=+fmt(g.x);g.y=+fmt(g.y)
+ if(canvasBound(d)&&g.y<0)throw Error('Ручка выше листа на '+fmt(-g.y)+' мм, от левого края '+fmt(g.x)+' мм.')
  requireOk(g.x>=0&&g.x<=g.w&&g.y>=0&&g.y<=g.h,'По данным платы ручка за краем листа.')
  return g
 }
@@ -11161,6 +13009,186 @@ live('bindEdges',async d=>{
   note('Положение проверено по ответу платы. Перед движением проверь высоту и свободный путь.')
  }
 })
+function approachX(){return num('canvasX')<0?4:num('canvasX')}
+function canvasEdited(){
+ if(paired())updateMachine()
+ disableSession(device)
+ $('ready').checked=false
+ save()
+ refresh()
+}
+function fillCanvas(x,y){
+ $('canvasX').value=x
+ $('canvasY').value=y
+ canvasEdited()
+}
+for(const id of ['canvasX','canvasY'])$(id).addEventListener('input',canvasEdited)
+$('resetCanvas').onclick=()=>fillCanvas(-7,18.6)
+live('captureCanvas',async d=>{
+ await d.verify()
+ requireOk(d.homedXY,'Сначала найди ноль по обеим осям.')
+ const [x,y]=room(d)
+ requireOk(x>=0&&y>=0&&x<=210&&y<=300,'Положение за пределами настройки холста.')
+ fillCanvas(x,y)
+ note('Положение считано. Нажми «Запомнить ноль холста» для привязки.')
+})
+function canvasHome(){
+ const right=num("canvasX"),canvasDrop=num("canvasY")
+ const g=geometry()
+ if(g.grid)return [2.27-right,num('gridY')+g.top+canvasDrop]
+ const a=sheetAxes(),[x,y]=a.point(0,0)
+ requireOk(a.point(1,0)[0]===x+1&&a.point(0,1)[1]===y-1,'Для холста выбери направление вправо и вниз по листу или включи тетрадь.')
+ return [x-right,y+canvasDrop]
+}
+function canvasKey(){return JSON.stringify([num('canvasX'),num('canvasY')])}
+function canvasMatches(d){
+ try{return !!d?.offset&&canvasHome().every((n,i)=>Math.abs(n+d.offset[i])<.001)}
+ catch{return false}
+}
+function canvasBound(d){
+ return canvasMatches(d)&&d.canvasOrigin===canvasKey()&&(d.homedXY||d.returnVerified)
+}
+function confirmReturn(d){
+ if(canvasBound(d)||!canvasMatches(d)||d.homedXY===false)return
+ const [x,y]=room(d)
+ if(x<0||y<0||d.pins)return
+ const msg='Проверка возврата после подключения. По данным платы ручка от машинного нуля на '+fmt(x)+' мм вправо и '+fmt(y)+' мм вниз. Положение совпадает, питание не отключалось и каретку вручную не двигали? Если нет, отмени печать и нажми «Найти ноль».'
+ requireOk(confirm(msg),'Печать отменена. Для возврата нажми «Найти ноль» с включённой привязкой холста.')
+ d.canvasOrigin=canvasKey()
+ d.returnVerified=true
+ d.edgeLimits=true
+}
+function atCanvasStart(d){
+ return canvasBound(d)&&closeTo(d.pos,canvasTarget(d,d.pos[2]))
+}
+async function bindCanvas(d,auto=false){
+ requireOk(d.homedXY,'Сначала найди ноль по обоим концевикам.')
+ $('editor').inert=true
+ await d.verify()
+ const [left,up]=room(d),[x,y]=canvasHome()
+ requireOk(left>=0&&up>=0,'Проверь машинный ноль.')
+ const point=[x+left,y-up]
+ if(!canvasHome().every((v,i)=>Math.abs(v+d.offset[i])<.001)){
+  if(!await setZero(d,'XY',point,'Привязать верхний левый угол листа по заданным отступам ('+num('canvasX')+' мм вправо, '+num('canvasY')+' мм вниз)?',auto))return
+ }
+ d.ruler=rulerKey(d)
+ d.canvasOrigin=canvasKey()
+ requireOk(canvasBound(d),'Проверь привязку холста.')
+ clearMeasurements()
+ const firstX=+fmt(Math.max(2.27,x))
+ if($('gridMode').checked&&[20,9.27,Number(localStorage.getItem('canvas.minX'))].includes(num('minX'))&&firstX<num('maxX')&&num('maxX')-firstX<=210){
+  perMode.a4.minX??=$('minX').value
+  $('minX').value=firstX
+  localStorage.setItem('canvas.minX',String(firstX))
+  redraw()
+  save()
+ }
+ note('Холст привязан. Высота ручки не меняется.')
+}
+live('bindCanvas',d=>bindCanvas(d))
+live('canvasTop',d=>goCanvasTop(d))
+function canvasTarget(d,z){
+ requireOk(canvasBound(d),'Проверь привязку начала холста.')
+ const target=[approachX()-d.offset[0],-num('canvasY')-d.offset[1],z]
+ guardXY(d,target)
+ return target
+}
+async function goCanvasTop(d,auto=false){
+ const canvasRight=approachX(),canvasDrop=num('canvasY')
+ await d.verify()
+ if(auto){
+  const status=await d.ask('?')
+  requireOk(/^<Idle\|MPos:0(?:\.0+)?,0(?:\.0+)?,/.test(status)&&!status.includes('Pn:'),'Проверь машинный ноль и концевики. Переход отменён.')
+ }
+ requireOk(canvasBound(d),'Сначала запомни ноль холста.')
+ const [left,up]=room(d)
+ requireOk(left>=0&&left<=canvasRight&&up>=0&&up<=canvasDrop,'Для подхода к краю сначала вернись к концевикам через «Найти ноль».')
+ if(left===canvasRight&&up===canvasDrop){note('Ручка уже на верхнем крае.');return}
+ if(!auto)requireOk($('freeArm').checked,'Подними или сними ручку и отметь свободный путь.')
+ const target=canvasTarget(d,d.pos[2])
+ const feed=Math.min(1200,num('jogF'))
+ if(!auto&&!confirm('Переместить ручку на '+fmt(canvasDrop-up)+' мм вниз и '+fmt(canvasRight-left)+' мм вправо без изменения высоты? Путь свободен?'))return
+ $('freeArm').checked=false
+ disableSession(d)
+ await d.ask('G21 G90 G94 G54 G1 X'+fmt(target[0])+' Y'+fmt(target[1])+' F'+feed,25000)
+ await d.waitIdle(target)
+ note('Верхний край холста · '+fmt(canvasRight-num('canvasX'))+' мм от левого края.')
+}
+if(localStorage.getItem('plotter.home.speed')==='3600')$('homeSpeed').value='3600'
+$('homeSpeed').onchange=()=>localStorage.setItem('plotter.home.speed',$('homeSpeed').value)
+live('findHome',async d=>{
+ const auto=$('autoTop').checked
+ if(auto){$('editor').inert=true;canvasHome();num('jogF')}
+ const reach={Y:num('seekY'),X:num('seekX')}
+ const fast=$('homeSpeed').value==='3600', speed=fast?3600:120
+ const check=async()=>{
+  const status=await d.ask('?')
+  requireOk(/^<(Idle|Alarm)\|/.test(status),stateAdvice(d))
+  requireOk(!status.includes('Pn:'),stateAdvice(d))
+  return status
+ }
+ await check()
+ const cfg='\n'+(await d.ask('$CD',6000)).join('\n')
+ const params=[]
+ for(const axis of ['Y','X']){
+  const block=cfg.split('\n  '+axis+':')[1]?.split(/\n  \w/)[0]||''
+  const read=name=>block.match(new RegExp('^ +'+name+': +([^\\s]+)','m'))?.[1]
+  const top=axis==='Y'
+  requireOk(read('allow_single_axis')==='true'&&read('positive_direction')===String(top)&&
+   read(top?'limit_pos_pin':'limit_neg_pin')===(top?'gpio.36':'gpio.35')&&
+   read(top?'limit_neg_pin':'limit_pos_pin')==='NO_PIN'&&read('limit_all_pin')==='NO_PIN'&&
+   +read('steps_per_mm')===100&&+read('max_travel_mm')===10&&+read('mpos_mm')===0&&
+   +read('pulloff_mm')===1&&+read('feed_mm_per_min')===50&&+read('max_rate_mm_per_min')>=speed,
+   'Проверь профиль xy-yplus.yaml и концевик '+axis+'. Поиск отменён.')
+  const base='/axes/'+axis.toLowerCase()+'/homing/'
+  for(const [key,value] of [['seek_scaler',reach[axis]/Number(read('max_travel_mm'))],['seek_mm_per_min',speed]]){
+   const old=await d.value(base+key)
+   requireOk(old>0,'Неверный параметр '+key)
+   if(old!==value)params.push([base+key,value,old])
+  }
+ }
+ if(!confirm((auto?'После поиска записать привязку листа в G54 и сразу пройти '+num('canvasY')+' мм вниз и '+approachX()+' мм вправо. Проверь весь путь.\n':'')+'Поиск вверх до '+reach.Y+' мм, затем влево до '+reach.X+' мм. Ручка снята, путь свободен, оба выключателя проверены?\n'+
+  (fast?'Быстрый подход 60 мм/с. Используй только при достаточном запасе хода выключателей.':'Проверочный подход 2 мм/с.')+
+  '\nДержи руки вне пути и будь готов отключить питание. Привязку листа нужно проверить заново.'))return
+ invalidate()
+ d.homeConfirmed=false
+ d.homedXY=false
+ const changed=[]
+ async function set(key,value){
+  await d.ask('$'+key+'='+value)
+  requireOk(Math.abs(await d.value(key)-value)<.001,'Плата не подтвердила '+key)
+ }
+ try{
+  for(const entry of params){changed.push(entry);await set(entry[0],entry[1])}
+  for(const a of ['Y','X']){
+   await check()
+   note(a==='Y'?'Ищу верхний концевик…':'Верх найден. Ищу левый концевик…')
+   d.homing=true
+   const timeout=Math.ceil(60000*reach[a]/speed)+20000
+   let reply
+   try{reply=await d.ask('$H'+a,timeout)}
+   catch(e){throw Error((a==='Y'?'Верхний':'Левый')+' концевик · предел поиска '+reach[a]+' мм. '+e.message)}
+   finally{d.homing=false}
+   requireOk(reply.includes('[MSG:Homed:'+a+']'),'Нет подтверждения нуля '+a)
+   const status=await check()
+   const pos=status.match(/\|MPos:([^|>]+)/)?.[1].split(',').map(Number)
+   requireOk(pos&&finite3(pos)&&pos[1]===0&&(a==='Y'||pos[0]===0),'Проверь машинный ноль '+a)
+  }
+ }finally{
+  if(!d.closed)for(const [key,,old] of changed.reverse())await set(key,old)
+ }
+ d.homeConfirmed=true
+ await d.verify()
+ d.homedXY=true
+ d.edgeLimits=true
+ localStorage.setItem('plotter.guardXY','on')
+ if(auto){
+  await bindCanvas(d,true)
+  await goCanvasTop(d,true)
+  return
+ }
+ note('Ноль найден сверху слева. Проверь привязку листа и высоту ручки перед печатью.')
+})
 live('goBase',async d=>{
  $('editor').inert=true
  disableSession(d)
@@ -11170,6 +13198,7 @@ live('goBase',async d=>{
  await d.verify()
  await d.calibration()
  requireOk(axes.every(a=>d.settings['steps'+a]===num('steps'+a)),'Шаги на плате и в профиле различаются. Сверь калибровку.')
+ guardXY(d,target)
  const [x,y,z]=d.pos
  requireOk(inTravel([x,y]),'Ручка за пределами рабочего поля. Проверь замеры и положение перед возвратом.')
  requireOk(z>=-6&&z<=.5&&Math.abs(z-high)<=6,'Проверь высоту касания ручки.')
@@ -11193,6 +13222,7 @@ async function notPaused(d){
  requireOk(!d.closed,'Связь закрыта. Проверь положение перед продолжением.')
 }
 $('stopJob').onclick=async()=>{
+ if(recovery){recovery.cancel=true;note('Автопродолжение отменено. Проверь остановку каретки.',true);return}
  const d=device
  if(!d?.identified)return
  paused=false
@@ -11217,6 +13247,7 @@ async function move(d,letter,target,feed){
  disableSession(d)
  const pos=d.pos.slice(),axis=axes.indexOf(letter)
  pos[axis]=target
+ if(axis<2)guardXY(d,pos)
  await d.ask('G21 G90 G94 G54 G1 '+letter+fmt(target)+' F'+feed,25000)
  await d.waitIdle(pos)
 }
@@ -11229,21 +13260,28 @@ for(const btn of document.querySelectorAll('[data-step]')){
   const delta=num(a==='Z'?'jogZ':'jogXY')*(sign==='+'?1:-1)
   const feed=num(a==='Z'?'jogZF':'jogF')
   await d.verify()
-  await move(d,a,d.pos[axes.indexOf(a)]+delta,feed)
-  note(btn.textContent+' · '+Math.abs(delta)+' мм по шкале плоттера.')
+  const i=axes.indexOf(a)
+  let step=delta
+  if(d.edgeLimits&&btn.dataset.step.match(/^(X-|Y[+])$/)){
+   const remaining=room(d)[i]
+   requireOk(remaining>0,'Каретка уже у границы.')
+   step=Math.sign(delta)*Math.min(remaining,Math.abs(delta))
+  }
+  await move(d,a,d.pos[i]+step,feed)
+  note(btn.textContent+' · '+fmt(Math.abs(step))+' мм'+(step!==delta?' · до границы.':'.'))
  })
 }
-async function setZero(d,letters,point,message){
+async function setZero(d,letters,point,message,confirmed=false){
  const ref=letters||'XY'
  const values=point||ref.split('').map(a=>letters?0:num('ref'+a))
  const words=values.map((v,i)=>ref[i]+fmt(v)).join(' ')
  const prompt=document.body.classList.contains('expert')?'Сохранить '+words+' для текущей точки в G54?':letters==='Z'?'Ручка слегка касается бумаги? Запомнить эту высоту?':'Запомнить пересечение красной и первой синей линии под ручкой?'
- if(!confirm((message||prompt)+' Каретка останется на месте.'))return
+ if(!confirmed&&!confirm((message||prompt)+' Каретка останется на месте.'))return
  await d.verify()
  const next=d.pos.slice()
  values.forEach((v,i)=>next[axes.indexOf(ref[i])]=v)
  await d.ask('G10 L20 P1 '+words)
- invalidate()
+ invalidate(ref==='Z')
  await d.verify()
  requireOk(closeTo(d.pos,next),'Проверь результат записи G54.')
  note(document.body.classList.contains('expert')?'Записано в G54 · '+words+'. Проверь привязку.':letters==='Z'?'Высота касания сохранена.':'Положение листа сохранено.')
@@ -11269,8 +13307,25 @@ live('applyCal',async d=>{
  await applyChanges(d,changes)
  note('Параметры проверены. После перезагрузки платы примени их снова.')
 })
-async function applyChanges(d,changes){
- invalidate()
+live('applyPen2400',async d=>{
+ await d.verify()
+ requireOk(!d.pins,'Проверь концевики перед настройкой.')
+ await d.calibration()
+ requireOk(d.settings.stepsZ===80,'Проверь калибровку пера.')
+ const changes=[]
+ for(const [name,value] of [['max_rate_mm_per_min',2400],['acceleration_mm_per_sec2',300]]){
+  const key='/axes/z/'+name,old=await d.value(key)
+  if(old!==value)changes.push({key,old,value,label:name})
+ }
+ if(changes.length)await applyChanges(d,changes,true)
+ $('accZ').value='300'
+ $('testZ').checked=true
+ $('testZ').onchange()
+ save()
+ note('Перо · 2 400 мм/мин, 300 мм/с² до перезагрузки. Каретка осталась на месте.')
+})
+async function applyChanges(d,changes,keepXY=false){
+ invalidate(keepXY)
  const applied=[]
  try{
   for(const c of changes){
@@ -11288,6 +13343,7 @@ async function applyChanges(d,changes){
  }
 }
 function sheetInfo(){
+ if(paired())return pairCaption()
  const doc=previews.get(mode)
  return 'Лист '+(doc.index+1)+' из '+doc.sheets.length+($('gridMode').checked?' · '+paperSide().name.toLowerCase()+' страница':' · A4')
 }
@@ -11296,22 +13352,25 @@ function prepareJob(){
  requireOk($('useG54').checked,'Для отправки включи G54 в настройках G-code или выбери режим тетради.')
  const bounds={x0:Infinity,x1:-Infinity,y0:Infinity,y1:-Infinity},code=program(bounds)
  const lines=code.trim().split('\n')
- requireOk(lines.slice(0,4).join(' ')==='G21 G90 G94 G54','Неподдерживаемый заголовок задания.')
- const high=$('up').value.trim(),low=$('down').value.trim()
+ requireOk(['G21 G90 G94 G54','G21 G90 G94 G17 G54'].includes(lines.slice(0,4).join(' ')),'Неподдерживаемый заголовок задания.')
+ const high=printPen('up'),low=printPen('down')
  const pen=/^G1 Z(-?\d+(?:\.\d+)?) F([1-9]\d*)$/
  const a=pen.exec(high),b=pen.exec(low)
- requireOk(a&&b&&+a[1]>=-6&&+a[1]<=-.1&&+b[1]>=-.1&&+b[1]<=.5&&+a[1]<+b[1]&&+a[2]<=600&&+b[2]<=600,'По USB доступны только проверяемые команды пера G1 Z… F… в диапазоне Z от −6 до 0,5 и F до 600.')
+ requireOk(a&&b&&+a[1]>=-6&&+a[1]<=-.1&&+b[1]>=-.1&&+b[1]<=.5&&+a[1]<+b[1]&&+a[2]<=liftRate()&&+b[2]<=liftRate(),'По USB доступны только проверяемые команды пера G1 Z… F… в диапазоне Z от −6 до 0,5 и F до '+liftRate()+'.')
  requireOk(lines[4]===high&&lines.at(-1)===high&&bounds.lifts>0,'Проверь подъём ручки.')
- requireOk(num('travel')<=24000&&num('feed')<=24000,'Подача XY превышает 24 000 мм/мин.')
+ requireOk((extraPrint()||num('travel')<=24000)&&num('feed')<=24000,'Подача XY превышает 24 000 мм/мин.')
  let lifted=true,x,y,first,needsFeed=true
- const limits=['minX','maxX','minY','maxY'].map(num)
+ const limits=paired()?printLimits():['minX','maxX','minY','maxY'].map(num)
  for(const line of lines.slice(4)){
-  if(line===high||line===low||line==='G1 Z-0.2 F600'){
+  if(line===high||line===low){
    lifted=line!==low;needsFeed=true;continue
   }
-  const m=/^G1 X(-?\d+\.\d+) Y(-?\d+\.\d+)(?: F([1-9]\d*))?$/.exec(line)
-  requireOk(m&&(!needsFeed||m[3])&&(!m[3]||+m[3]<=24000),'Посторонняя команда в файле. Отправка отменена.')
-  x=+m[1];y=+m[2]
+  const m=motionPattern.exec(line)
+  requireOk(m&&(!needsFeed||m[6])&&(!m[6]||+m[6]<=24000),'Посторонняя команда в файле. Отправка отменена.')
+  const point=[+m[2],+m[3]]
+  if(m[1]==='1')requireOk(!m[4],'Недопустимый центр дуги.')
+  else requireOk(!lifted&&first&&lines[2]==='G94 G17'&&m[4]&&arcGeometry([x,y],point,+m[4],+m[5],m[1]==='3'),'Некорректная дуга. Отключи дуги в настройках тетради.')
+  ;[x,y]=point
   requireOk(x>=limits[0]&&x<=limits[1]&&y>=limits[2]&&y<=limits[3],'Штрихи выходят за пределы печати. Проверь поля и пределы G54.')
   first??=[x,y]
   needsFeed=false
@@ -11319,19 +13378,109 @@ function prepareJob(){
  requireOk(first&&lifted,'Нет траектории.')
  return {lines,first,final:[x,y,+a[1]],high,bounds,caption:sheetInfo()}
 }
+// One outstanding command. At Idle the lost acknowledgement leaves at most
+// two plausible endpoints. Never search the entire drawing for a nearby point.
+function resumeIndex(lines,initial,sent,pending,pos){
+ const expected=initial.slice()
+ const advance=line=>{
+  for(const [,axis,n] of line.matchAll(/([XYZ])(-?[\d.]+)/g))expected[axes.indexOf(axis)]=Number(n)
+ }
+ for(let i=0;i<sent;i++)advance(lines[i])
+ const matches=()=>expected.every((v,i)=>Math.abs(v-pos[i])<=.007)
+ const before=matches()
+ if(!pending||sent<4){
+  requireOk(before,'Положение не совпало с заданием.')
+  return sent
+ }
+ advance(lines[sent])
+ const after=matches()
+ requireOk(before!==after,'Не удалось однозначно определить последний выполненный штрих.')
+ return sent+Number(after)
+}
+async function recoverPrint(old,lines,initial,sent,pending){
+ const token={cancel:false}
+ recovery=token
+ const active=()=>requireOk(!token.cancel,'Автопродолжение отменено.')
+ refresh()
+ try{
+  note('USB отключён. Ищу плоттер до 20 секунд. Не трогай каретку и лист. Для отмены нажми «Стоп».',true)
+  const until=performance.now()+20000
+  let next
+  while(!next&&performance.now()<until){
+   await sleep(600);active()
+   const ports=(await serial.getPorts()).filter(p=>usbKey(p)===usbKey(old.port))
+   active()
+   requireOk(ports.length<=1,'Найдено несколько одинаковых USB-портов.')
+   if(!ports.length)continue
+   try{next=await openBoard(ports[0],token)}
+   catch(e){
+    if(!['NetworkError','InvalidStateError','NotFoundError'].includes(e.name))throw e
+   }
+  }
+  active()
+  requireOk(next,'USB не восстановлен. Переподключи плоттер вручную.')
+  const check=()=>{
+   active()
+   requireOk(next===device&&!next.closed&&next.status==='Idle'&&!next.pins,'Плата не готова к продолжению.')
+   requireOk(next.identity===old.identity,'Изменился контроллер.')
+   requireOk(next.offset.every((v,i)=>Math.abs(v-old.offset[i])<.001),'Изменился рабочий ноль.')
+   requireOk(cal.every(([id])=>next.settings[id]===old.settings[id]),'Изменились параметры двигателей.')
+   return resumeIndex(lines,initial,sent,pending,next.pos)
+  }
+  const index=check()
+  if(extraPrint())requireOk(await next.value('/axes/z/max_rate_mm_per_min')>=liftRate(),'Изменился предел скорости пера.')
+  for(let n=3;n>0;n--){
+   active()
+   note('USB восстановлен. Через '+n+' с печать продолжится с команды '+(index+1)+'. Для отмены нажми «Стоп».')
+   await sleep(1000)
+  }
+  active()
+  await next.verify()
+  requireOk(check()===index,'Положение изменилось перед продолжением.')
+  for(const key of ['edgeLimits','homedXY','canvasOrigin','returnVerified','ruler','homeConfirmed'])next[key]=old[key]
+  note('Связь восстановлена. Продолжаю печать.')
+  return {next,index}
+ }finally{recovery=null;refresh()}
+}
+
 async function start(d,positionOnly,profile=null){
+ if(d.homedXY&&d.canvasOrigin)requireOk(d.canvasOrigin===canvasKey(),'Начало холста изменилось. Нажми «Запомнить ноль холста».')
  const job=prepareJob()
  const {lines,first,final,high,bounds,caption}=job
+ const checkPath=()=>{
+  guardXY(d,positionOnly?first:[bounds.x0,bounds.y1])
+  if(paired())requireOk(+fmt(bounds.x0+d.offset[0])>=0&&+fmt(bounds.x1+d.offset[0])<=pairWidth,'По X от машинного нуля требуется '+fmt(bounds.x0+d.offset[0])+'…'+fmt(bounds.x1+d.offset[0])+' мм. Доступно 0–'+pairWidth+' мм.')
+ }
  const boardText=()=>axes.map((a,i)=>a+' '+fmt(d.pos[i])).join('  ')
  await d.verify()
+ checkPath()
  await d.calibration()
  requireOk(axes.every(a=>d.settings['steps'+a]===num('steps'+a)),'Шаги на плате и в профиле различаются. Сверь калибровку.')
  requireOk(d.pos[2]>=-6&&d.pos[2]<=.5,'Z вне диапазона. Проверь точку касания бумаги.')
+ if(extraPrint()){
+  const maxZ=await d.value('/axes/z/max_rate_mm_per_min')
+  requireOk(maxZ>=liftRate(),'Предел Z на плате '+maxZ+' мм/мин. Требуется '+liftRate()+' мм/мин. Печать отменена.')
+  if(liftRate()===2400)requireOk(d.settings.accZ===300,'Профиль пера требует ускорения 300 мм/с². Печать отменена.')
+ }
+ if(!positionOnly){
+  confirmReturn(d)
+  if(d.canvasOrigin||d.homedXY)requireOk(canvasBound(d),'Для возврата нажми «Запомнить ноль холста» или повтори поиск нуля с привязкой.')
+ }
+ const park=!positionOnly&&canvasBound(d)?canvasTarget(d,final[2]):null
+ const parkRates=[]
+ if(park){
+  for(const axis of ['x','y']){
+   const rate=Math.floor(await d.value('/axes/'+axis+'/max_rate_mm_per_min'))
+   requireOk(rate>0,'Проверь максимальную скорость оси '+axis.toUpperCase()+'.')
+   parkRates.push(Math.min(24000,rate))
+  }
+ }
+ const returnInfo=positionOnly?'':park?'Возврат по X, затем по Y. Проверь оба участка пути и зажимы.\n':'Холст не привязан. После печати ручка останется у последнего штриха.\n'
  const difference=cal.some(([id])=>num(id)!==d.settings[id])
  const prompt=[caption,positionOnly?'Поднять ручку и перейти к первому штриху?':'Начать печать выбранного листа?', 'Сейчас G54 · '+boardText(),
  'Начало · X '+first[0]+'  Y '+first[1],
  'Границы · X '+fmt(bounds.x0)+'…'+fmt(bounds.x1)+'  Y '+fmt(bounds.y0)+'…'+fmt(bounds.y1),
- 'Перо · '+high+' / '+$('down').value,
+ 'Перо · '+high+' / '+printPen('down'),
  difference?'Ускорения отличаются от профиля. Будут использованы текущие параметры платы.':'',
  'Проверь ноль, зажимы и зазор. При столкновении отключи питание.'].filter(Boolean).join('\n')
  const dx=first[0]-d.pos[0],dy=first[1]-d.pos[1]
@@ -11339,16 +13488,20 @@ async function start(d,positionOnly,profile=null){
  if(profile){
   checkMatch(d,profile)
   requireOk(!changesFor(d,profile).length,'Параметры платы не совпали с сохранёнными.')
- }else if(!confirm(document.body.classList.contains('expert')?prompt:plain))return
+ }else if(!confirm(returnInfo+(paired()&&previews.get(mode).sheets[previews.get(mode).index|1]?'Вторая страница · X +'+$('foldX').value+' мм, Y без изменения. Сгиб свободно проходит под поднятой ручкой?\n':'')+(document.body.classList.contains('expert')?prompt:plain)))return
  const before=d.pos.slice()
  await d.verify()
+ checkPath()
  requireOk(closeTo(before,d.pos),'Положение изменилось. Повтори проверку.')
+ if(park)requireOk(closeTo(canvasTarget(d,final[2]),park),'Привязка изменилась. Проверь начало холста.')
  if(profile)checkMatch(d,profile)
  disableSession(d)
  const sequence=positionOnly?lines.slice(0,6):lines
  const target=positionOnly?[...first,final[2]]:final
  $('jobMeter').hidden=false
  $('doneJob').max=sequence.length;$('doneJob').value=0
+ const forecast=positionOnly?null:estimatePlot(sequence.join('\n'))
+ const clockTime=sec=>Math.floor(sec/60)+':'+String(Math.floor(sec%60)).padStart(2,'0')
  const start=performance.now()
  running=true;refresh()
  note(caption+(positionOnly?' · переход без письма':' · печать'))
@@ -11358,16 +13511,56 @@ async function start(d,positionOnly,profile=null){
   $('runText').textContent=label+' · '+(document.body.classList.contains('expert')?count+' / '+sequence.length:percent+'%')+' · '+Math.round((performance.now()-start)/1000)+' с'
  }
  try{
-  for(const [i,line] of sequence.entries()){
-   await notPaused(d)
-   await d.ask(line,30000)
-   if(i%20===0)progress(i+1,'Принято')
+  let i=0,retries=0,pending=false
+  const canResume=!positionOnly&&$('autoResumeUSB').checked&&serial?.getPorts&&usbKey(d.port)&&/MAC=[0-9a-f:]{17}/i.test(d.identity)
+  while(true){
+   try{
+    while(i<sequence.length){
+     await notPaused(d)
+     pending=true
+     await d.ask(sequence[i],30000)
+     pending=false
+     if(i%20===0)progress(i+1,'Принято')
+     i++
+    }
+    progress(sequence.length,'Ожидание остановки')
+    await d.waitIdle(target)
+    break
+   }catch(e){
+    if(!canResume||!d.lostUSB||++retries>3)throw e
+    progress(i,'Восстановление USB')
+    const result=await recoverPrint(d,sequence,before,i,pending)
+    d=result.next;i=result.index;pending=false
+    // Restore feed explicitly if the first remaining segment was modal.
+    if(/^G[123] X/.test(sequence[i]||'')&&!sequence[i].includes(' F')){
+     const feed=sequence.slice(0,i).reverse().find(line=>line.includes(' F')).split(' F')[1]
+     sequence[i]+=' F'+feed
+    }
+   }
   }
-  progress(sequence.length,'Ожидание остановки')
-  await d.waitIdle(target)
+  const printedSeconds=(performance.now()-start)/1000
+  if(park){
+   progress(sequence.length,'Возврат к началу холста')
+   await notPaused(d)
+   await d.verify()
+   requireOk(!d.pins&&closeTo(d.pos,final)&&closeTo(canvasTarget(d,final[2]),park),'Положение пера или привязка изменились. Возврат отменён.')
+   for(const [i,axis] of ['X','Y'].entries()){
+    if(Math.abs(d.pos[i]-park[i])<.026)continue
+    await notPaused(d)
+    requireOk(!d.pins&&d.status==='Idle','Возврат остановлен. Проверь концевики и состояние платы.')
+    const end=[...d.pos]
+    end[i]=park[i]
+    end[2]=final[2]
+    guardXY(d,end)
+    progress(sequence.length,'Возврат по '+axis)
+    await d.ask('G21 G90 G94 G54 G1 '+axis+fmt(end[i])+' F'+parkRates[i],30000)
+    await d.waitIdle(end)
+   }
+   requireOk(!d.pins&&closeTo(d.pos,park),'Проверь положение ручки и концевики после возврата.')
+  }
   if(!positionOnly){
-   completed={sheet:previews.get(mode).sheet}
-   if($('gridMode').checked){
+   completed={sheet:previews.get(mode).sheet,paired:paired()}
+   if($('gridMode').checked&&!paired()){
     if(profile){
      try{checkpoint(d)}
      catch{quick=null;disableSession(d);progress(sequence.length,'Завершено');note('Лист напечатан. Не удалось сохранить положение для следующей печати.',true);return}
@@ -11376,7 +13569,10 @@ async function start(d,positionOnly,profile=null){
    }
   }
   progress(sequence.length,'Завершено')
-  note(caption+(positionOnly?' · у первой точки. Проверь зазор.':' · готово. Плата подтвердила подъём пера.'))
+  if(forecast){
+   $('runText').textContent='Завершено · Печать '+clockTime(Math.round(printedSeconds))+' · Прогноз '+clockTime(Math.round(forecast.seconds))+(park?' · С возвратом '+clockTime(Math.round((performance.now()-start)/1000)):'')
+  }
+  note(caption+(positionOnly?' · у первой точки. Проверь зазор.':park?' · готово. Ручка поднята и вернулась к началу холста.':' · готово. Ручка поднята. Для возврата привяжи холст.'))
  }catch(e){
   progress(+$('doneJob').value,'Прервано')
   if(!d.closed)await d.send('!').catch(()=>{})
@@ -11401,16 +13597,17 @@ try{
  if(p?.version===1&&finite3(p.offset)&&finite3(p.pos)&&p.settings&&p.board&&p.layout)quick=p
 }catch{}
 function layoutKey(){
- return JSON.stringify(['bookWidth','bookHeight','topCell','gridY','gridX','leftRed','minX','maxX','minY','maxY','up','down','travel','feed','quickGrid','useG54','swapXY','minusX','minusY','origin'].map(id=>$(id).type==='checkbox'?$(id).checked:$(id).value))
+ return (liftRate()===2400?'testZ:':'')+JSON.stringify(['flowInk','routeInk','inkArcs','cornerFeed','canvasX','canvasY','bookWidth','bookHeight','topCell','gridY','gridX','leftRed','minX','maxX','minY','maxY','up','down','travel','feed','quickGrid','useG54','swapXY','minusX','minusY','origin'].map(id=>$(id).type==='checkbox'?$(id).checked:$(id).value))
 }
 function usbKey(port){
  const info=port.getInfo?.()
  return Number.isInteger(info?.usbVendorId)&&Number.isInteger(info.usbProductId)?info.usbVendorId+'-'+info.usbProductId:''
 }
 function quickEnabled(){
- return quick&&$('gridMode').checked&&!document.body.classList.contains('expert')
+ return liftRate()===600&&!paired()&&quick&&$('gridMode').checked&&!document.body.classList.contains('expert')
 }
 function quickStatus(){
+ $('quickSetup').hidden=paired()
  const d=device
  const saveable=d?.trial&&d.trial.layout===layoutKey()&&$('gridMode').checked
  const recheck=!!(quick&&d?.identified&&!d.armed&&!saveable&&$('gridMode').checked&&quick.layout===layoutKey())
@@ -11443,7 +13640,7 @@ function checkMatch(d,p){
  requireOk(p.board===d.identity&&p.usb===usbKey(d.port),'Подключён другой контроллер. Проверь плоттер в разделе «Ручка».')
  requireOk(p.layout===layoutKey(),'Изменились размеры, границы или параметры ручки. Проверь настройки и напечатай пробный лист.')
  requireOk(closeTo(p.offset,d.offset)&&closeTo(p.pos,d.pos),'Положение отличается от сохранённого. Проверь привязку листа и касание в разделе «Ручка». Движение отменено.')
- requireOk(inTravel(d.pos)&&d.pos[2]<=-.1&&d.pos[2]>=-6,'Проверь, что ручка поднята и находится в рабочей области.')
+ requireOk((inTravel(d.pos)||atCanvasStart(d))&&d.pos[2]<=-.1&&d.pos[2]>=-6,'Проверь, что ручка поднята и находится в рабочей области.')
 }
 function changesFor(d,p){
  return cal.flatMap(([id,key])=>{
@@ -11465,7 +13662,7 @@ live('recheckSetup',async d=>{
   return
  }
  const g=measuredPosition(d)
- requireOk(inTravel(d.pos)&&d.pos[2]<=-.1&&d.pos[2]>=-6,'Проверь положение листа и подними ручку перед проверкой.')
+ requireOk((inTravel(d.pos)||atCanvasStart(d))&&d.pos[2]<=-.1&&d.pos[2]>=-6,'Проверь положение листа и подними ручку перед проверкой.')
  const pos=[...d.pos],offset=[...d.offset]
  if(!confirm('Сверь кончик ручки с линейкой. Слева '+cm(g.x)+' см, сверху '+cm(g.y)+' см. Расстояния совпадают, касание проверено и ручка поднята? Следующая печать запустится одним нажатием.'))return
  await d.verify()
@@ -11507,6 +13704,7 @@ async function quickJob(d){
   requireOk(d.identified&&!d.closed,'Подключи плоттер заново.')
   prepareJob()
   await d.verify();await d.calibration()
+  confirmReturn(d)
   checkMatch(d,profile)
   const changes=changesFor(d,profile)
   if(!d.armed||changes.length){
@@ -11528,6 +13726,10 @@ function nextAction(){
  const doc=previews.get(mode),online=device?.identified&&!device.closed
  const n=doc.index+1,caption='Лист '+n+' из '+doc.sheets.length
  if(busy)return ['wait',paused?'На паузе':running?'Идёт печать':'Проверяю…',running?caption:'Дождись ответа плоттера']
+ if(online&&device.status!=='Idle'){
+  if(device.status==='Alarm'&&!device.pins&&!device.homeConfirmed)return ['home','Найти ноль',stateAdvice(device)]
+  return ['status','Считать с платы',stateAdvice(device)]
+ }
  if(!$('source').value.trim())return ['write','Ввести текст','Вставь конспект в поле текста']
  if(doc.error){
   if(/шире строки|Рамка выходит|шире рамки|выше рабочей области/.test(doc.error)&&!frameMode)return ['frame','Изменить рамку','Проверь размер области письма']
@@ -11546,7 +13748,12 @@ function nextAction(){
  if(quickEnabled()&&quick.layout===layoutKey()&&!online&&quick.usb&&serial.getPorts)return ['auto','Печатать лист '+n,'Подключу плоттер и проверю настройку']
  if(!online)return ['connect','Подключить плоттер','Выбери USB-порт. Ручка останется на месте']
  if(!readyForSheet())return ['setup','Настроить лист','Проверь положение бумаги и высоту ручки']
- if(completed?.sheet===doc.sheet){
+ if(paired()){
+  const next=doc.index-doc.index%2+2
+  if(completed?.sheet===doc.sheet&&completed.paired&&next<doc.sheets.length)return ['pairNext','Следующие страницы','Замени лист']
+  return ['print','Печатать · '+pairCaption(),'По очереди · автоматический переход']
+ }
+ if(completed?.sheet===doc.sheet&&!completed.paired){
   if(n<doc.sheets.length)return ['next','К листу '+(n+1)+' →','Лист '+n+' готов. Замени бумагу']
   return ['again','Напечатать ещё раз','Готово! Последний лист напечатан']
  }
@@ -11564,12 +13771,14 @@ function guide(){
  button.textContent=title
  button.dataset.step=step
  button.disabled=step==='wait'
- $('easyHint').textContent=tip
+ $('easyHint').textContent=tip+(device?.identified&&['print','auto','again'].includes(step)?(canvasBound(device)?' · Возврат к началу холста':canvasMatches(device)?' · Подтверди положение перед возвратом':' · Для возврата найди ноль с привязкой холста'):'')
  $('goFirst').classList.toggle('technical',!['print','again'].includes(step))
 }
 $('easyPrint').onclick=()=>{
  const [step]=nextAction()
  switch(step){
+  case 'home':$('desk').open=true;$('findHome').click();break
+  case 'status':$('desk').open=true;$('syncBoard').click();break
   case 'check':
    $('desk').open=true
    $('quickSetup').scrollIntoView({block:'center'})
@@ -11588,6 +13797,7 @@ $('easyPrint').onclick=()=>{
    break
   case 'setup':
    advanced(true);$('machine').open=true;$('machine').scrollIntoView({block:'center'});break
+  case 'pairNext':selectSheet(2+2*Math.floor(previews.get(mode).index/2));break
   case 'next':$('nextSheet').click();break
   case 'print':case 'again':$('startPrint').click();break
  }
