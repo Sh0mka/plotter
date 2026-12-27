@@ -8258,11 +8258,11 @@ s:'88 59 18 16 84 81 50 00',y:'09 01 30 89 6,-9 2,-12 0,-9 95',
 for(let [a,b] of Object.entries({x:'х',a:'а',o:'о',c:'с',e:'е',m:'м',n:'п',p:'р',k:'к','−':'-','—':'-','’':"'",'′':"'",'–':'-'}))glyph[a]=glyph[b]
 const $=id=>document.getElementById(id)
 function curve(points){
- let d='M'+points[0]
+ let d='M'+points[0][0]+','+points[0][1]
  for(let i=1;i<points.length-1;i++){
  const [x,y]=points[i], [u,v]=points[i+1]
- d+=' Q'+points[i]+' '+((x+u)/2).toFixed(3)+','+((y+v)/2).toFixed(3)}
- return d+' L'+points.at(-1)
+ d+=' Q'+x+','+y+' '+((x+u)/2).toFixed(3)+','+((y+v)/2).toFixed(3)}
+ const end=points[points.length-1];return d+' L'+end[0]+','+end[1]
 }
 // Repair clipped central lines in small numerical crops, retaining sample IDs.
 const repairs={
@@ -8306,7 +8306,12 @@ for(const t of items.values()) if(t.previous){
 }
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
-const coords=(x,y)=>[+x.toFixed(3),+y.toFixed(3)]
+// Exact millimetre rounding: keep the original conversion at binary ties.
+function mm3(x){
+ const n=x*1000,k=Math.round(n)
+ return Math.abs(n-k)===.5||Math.abs(n)>1e9?+x.toFixed(3):k/1000
+}
+const coords=(x,y)=>[mm3(x),mm3(y)]
 const russian=ch=>/^[а-яё]$/i.test(ch)
 // Samples selected by comparing individual strokes in the user's notebooks.
 const clearForms = new Set(Object.values({
@@ -8774,8 +8779,8 @@ $('paper').onclick=e=>{
  $('chosen').showModal()
 }
 function registerHit(hits,t,lines,slot,formula=false,context=null){
- const points=lines.flat(),xs=points.map(p=>p[0]),ys=points.map(p=>p[1])
- hits.push({t,slot,formula,context,lines:lines.map(l=>l.slice()),x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)})
+ const {x0,x1,y0,y1}=inkBounds(lines)
+ hits.push({t,slot,formula,context,lines:lines.map(l=>l.slice()),x0,x1,y0,y1})
 }
 for(const [ch,list] of all)$('letter').add(new Option(ch+'  ·  '+list.length,ch))
 $('letter').value='д'
@@ -8832,7 +8837,17 @@ function edgeOf(t){
  edgeFeatures.set(t,features)
  return features
 }
+const flowScores={clear:new WeakMap(),quick:new WeakMap()}
 function matchFlow(prev,t){
+ if(!prev)return 1
+ const cache=flowScores[mode]
+ let row=cache.get(prev)
+ if(!row){row=new WeakMap();cache.set(prev,row)}
+ let score=row.get(t)
+ if(score===undefined){score=flowScore(prev,t);row.set(t,score)}
+ return score
+}
+function flowScore(prev,t){
  if(!prev||!russian(t.ch)||!russian(prev.ch))return 1
  const a=edgeOf(prev).exit,b=edgeOf(t).entry
  if(!a||!b)return 1
@@ -8860,16 +8875,8 @@ function chooseWord(chars,history,random,missing,scores=contextScores){
     if(readable && russian(cur.ch) && !chosenClear.has(cur.id))break
     run.push(cur)
    }
-   const left=chars[i-1]||'',right=chars[i+run.length]||''
-   const fit=(left && entry.left===left?2.9:!left && entry.index===0?1.5:1)*
-             (right && run.at(-1).right===right?2.3:!right&&run.at(-1).right===''?1.4:1)
-   const repeat=run.reduce((n,t)=>n+(history.get(t.ch)||[]).includes(t),0)
-   const flow=readable?1:1+run.filter(t=>t.link).length*.42
-   const complete=entry.index===0&&run.length===entry.word?.length&&run.length===chars.length
-   const phrase=complete?2.9:run.length>=3?1.8:1
    const penalty=scores.size?run.reduce((p,t,j)=>p*(.18**(scores.get(contextKey(t.id,...around(chars,i+j)))||0)),1):1
-   const weight=fit*flow*phrase*penalty*matchFlow(out.at(-1)?.t,entry)*pageWeight(entry)*(out.at(-1)?.t?.photo===entry.photo?2.5:1)*Math.pow(.065,repeat/run.length)*(entry.photo<0&&!entry.guided?.48:1)
-   options.push({run,weight,penalty,complete,recent:history.get(key)?.includes(entry)})
+   options.push({run,weight:0,penalty,complete:false,recent:history.get(key)?.includes(entry)})
   }
   if(!options.length){
    const data=glyph[key]||mathGlyph[key]||glyph[ch.toLowerCase()]
@@ -8891,7 +8898,21 @@ function chooseWord(chars,history,random,missing,scores=contextScores){
   const target=preferred.length&&random()<.74?Math.max(...preferred.map(o=>o.run.length)):longest
   const min=target>1&&random()<.85?Math.min(target,4):1
   const pool=eligible.filter(o=>o.run.length>=min)
-  for(const o of pool)o.weight*=Math.pow(2.7,Math.min(o.run.length-1,5))
+  // Compute expensive geometry and recency only for selectable candidates.
+  const prior=out.at(-1)?.t
+  for(const o of pool){
+   const {run,penalty}=o,entry=run[0]
+   const left=chars[i-1]||'',right=chars[i+run.length]||''
+   const fit=(left && entry.left===left?2.9:!left && entry.index===0?1.5:1)*
+             (right && run.at(-1).right===right?2.3:!right&&run.at(-1).right===''?1.4:1)
+   const repeat=run.reduce((n,t)=>n+(history.get(t.ch)||[]).includes(t),0)
+   const flow=readable?1:1+run.filter(t=>t.link).length*.42
+   const complete=entry.index===0&&run.length===entry.word?.length&&run.length===chars.length
+   const phrase=complete?2.9:run.length>=3?1.8:1
+   const weight=fit*flow*phrase*penalty*matchFlow(prior,entry)*pageWeight(entry)*(prior?.photo===entry.photo?2.5:1)*Math.pow(.065,repeat/run.length)*(entry.photo<0&&!entry.guided?.48:1)
+   o.complete=complete
+   o.weight=weight*Math.pow(2.7,Math.min(run.length-1,5))
+  }
   let draw=random()*pool.reduce((a,b)=>a+b.weight,0)
   const {run,complete}=pool.find(o=>(draw-=o.weight)<=0)||pool.at(-1)
   let length=run.length
@@ -9308,10 +9329,12 @@ function compose(letters,h,r,random,handMotion={tilt:0,width:0,height:0,base:0})
   const personal=readable&&t&&russian(t.ch)
   const paths=personal?clearPaths(t):letter.paths
   const factor=cap?1.56:1
-  const points=paths.flat(), body=points.filter(p=>p[1]>-3)
+  let maxU=1,minU=personal?Infinity:0
+  for(const path of paths)for(const p of path)if(p[1]>-3){
+   maxU=Math.max(maxU,p[0]);minU=Math.min(minU,p[0])
+  }
+  if(minU===Infinity)minU=0
   const width=scale*factor*rhythm*(!personal&&t?.guided&&t.word?.length>1?.86:1)
-  const maxU=Math.max(...body.map(p=>p[0]),1)
-  const minU=personal&&body.length?Math.min(...body.map(p=>p[0])):Math.min(...body.map(p=>p[0]),0)
   const cursive=last && ((russian(last.ch) && /^[а-яё]$/.test(ch)) || (recorded && !/\p{P}/u.test(last.ch) && /^[a-z]$/.test(ch)))
   const russianPair=readable && cursive && russian(ch)
   const transition=russianPair?selectTransition(letters,blocks.length,last,random):null
@@ -9367,11 +9390,13 @@ function compose(letters,h,r,random,handMotion={tilt:0,width:0,height:0,base:0})
   if(personal&&cursive){
    // Correct the side bearings after tilt and baseline variation. Ignore
    // descenders when adjusting the gap between the main strokes.
-   const axis=([u,v])=>u+tilt*v
-   const bodyLine=pt=>pt[1]<.3*h&&pt[1]>-1.25*h
-   const left=last.strokes.flat().filter(bodyLine),right=strokes.flat().filter(bodyLine)
-   if(left.length&&right.length){
-    const gap=Math.min(...right.map(axis))-Math.max(...left.map(axis))
+   let left=-Infinity,right=Infinity
+   for(const line of last.strokes)for(const p of line)
+    if(p[1]<.3*h&&p[1]>-1.25*h)left=Math.max(left,p[0]+tilt*p[1])
+   for(const line of strokes)for(const p of line)
+    if(p[1]<.3*h&&p[1]>-1.25*h)right=Math.min(right,p[0]+tilt*p[1])
+   if(Number.isFinite(left)&&Number.isFinite(right)){
+    const gap=right-left
     const shift=clamp(space*h-gap,-.42*h,.6*h)*(gap<.17*h?.94:.72)
     x+=shift
     for(const line of strokes)for(const p of line)p[0]+=shift
@@ -10646,7 +10671,7 @@ function breakOptions(raw){
 // Compute a line at a time from the actual stroke bounds, before applying
 // local edits. No kerning, offsets or pen paths carry across the break.
 function* layoutWord(raw,blocks,x,h,enabled,limit=197,advance=null){
- const edges=blocks.map(b=>Math.max(...b.strokes.flat().map(p=>p[0])))
+ const edges=blocks.map(b=>inkBounds(b.strokes).x1)
  // Lazily measure each continuation after the previous row was placed.
  // A new page can have a different frame width.
  let start=0,nextRow=false,cuts,base=13
@@ -10657,7 +10682,7 @@ function* layoutWord(raw,blocks,x,h,enabled,limit=197,advance=null){
    else {limit=next.right;x=base=next.left}
   }
   const first=blocks[start]
-  let offset=x-(start?Math.min(...first.strokes.flat().map(p=>p[0])):0)
+  let offset=x-(start?inkBounds(first.strokes).x0:0)
   let right=0,i=start
   for(;i<blocks.length&&offset+edges[i]<=limit;i++)right=Math.max(right,edges[i])
   let dash=false
@@ -10724,7 +10749,7 @@ $('takeDraft').onclick=()=>{
  a.href=URL.createObjectURL(new Blob([$('source').value],{type:'text/plain;charset=utf-8'}))
  a.download='Конспект.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
-let renderedSource
+let renderedSource,restoringDraft=false
 gallery()
 function reflowCurrent(){
  const doc=previews.get(mode)
@@ -10732,6 +10757,11 @@ function reflowCurrent(){
  render(doc?.state)
 }
 function redraw(){
+ if(restoringDraft&&$('source').value.length>=2500){
+  previews.clear()
+  render(undefined,false,null,'')
+  return
+ }
  previews.clear()
  render()
 }
@@ -11183,10 +11213,10 @@ function* renderCore(state={seed:Math.floor(Math.random()*4294967296),edits:new 
    }
   }
   if(shift||dx||scaleX!==1||frame.dx||frame.dy){
-   const fixX=x=>+(frame.dx+rowLeft+(x+dx-rowLeft)*scaleX).toFixed(3)
+   const fixX=x=>mm3(frame.dx+rowLeft+(x+dx-rowLeft)*scaleX)
    // Joined ovals may have been resampled after hit testing was registered.
    for(const hit of hits)for(const l of hit.lines)for(const p of l)points.add(p)
-   for(const p of points){p[1]=+(p[1]+shift+frame.dy).toFixed(3);p[0]=fixX(p[0])}
+   for(const p of points){p[1]=mm3(p[1]+shift+frame.dy);p[0]=fixX(p[0])}
    for(const hit of hits){hit.y0+=shift+frame.dy;hit.y1+=shift+frame.dy;hit.x0=fixX(hit.x0);hit.x1=fixX(hit.x1)}
    y+=shift
   }
@@ -11224,8 +11254,18 @@ function* renderCore(state={seed:Math.floor(Math.random()*4294967296),edits:new 
  }
  let skipBreak=false
  prepareRow()
- // Preserve complete lines only. Pending joins, partial formulas and float
- // anchors must never be reused after a change to the text that follows.
+ // At a word boundary the only mutable geometry is the current line.
+ // Copy shared points once so transforms affect both strokes and hit targets.
+ function copyRow(paths,hits){
+  const points=new Map()
+  function copy(p){
+   let q=points.get(p)
+   if(!q){q=p.slice();points.set(p,q)}
+   return q
+  }
+  const lines=list=>list.map(line=>line.map(copy))
+  return {paths:lines(paths),hits:hits.map(hit=>({...hit,lines:lines(hit.lines)}))}
+ }
  const checkpoints=[]
  let tokens,tokenIndex=0,resumed=0
  const canResume=task&&!anchors&&!state.edits.size
@@ -11257,6 +11297,11 @@ function* renderCore(state={seed:Math.floor(Math.random()*4294967296),edits:new 
     for(const ch of saved.missing)missing.add(ch)
     for(let i=0;i<saved.breaks;i++)breaks.push(old.breaksAll[i])
     Object.assign(motion,saved.motion)
+    if(saved.row){
+     ;({paths,hits}=copyRow(saved.row.paths,saved.row.hits))
+     rowMath=saved.rowMath
+     rowBreaks=saved.rowBreaks.slice()
+    }
     mathHistory.set(random,new Map(saved.math));random.restore(saved.rand);waves.restore(saved.wave);drift.restore(saved.drift)
     sheets.length=0
     for(let i=0;i<saved.page;i++)sheets.push(old.sheets[i])
@@ -11270,9 +11315,11 @@ function* renderCore(state={seed:Math.floor(Math.random()*4294967296),edits:new 
  }
  for(const word of tokens){
   if(canResume){
-   if(!paths.length&&!afterDisplay&&!errorText&&tokenIndex-(checkpoints.at(-1)?.at||0)>=90&&
+   const since=tokenIndex-(checkpoints.at(-1)?.at||0)
+   if((!paths.length||since>=160)&&!decorations.size&&!afterDisplay&&!errorText&&since>=90&&
       !styleStack.size.length&&!styleStack.u.length&&!styleStack.box.length){
     checkpoints.push({at:tokenIndex,side,width,indent,rowLeft,floor,frame,slot,real,total,recorded,joins,matched,x,y,lastBottom,formulaCount,mathCount,heading,
+     row:paths.length?copyRow(paths,hits):null,rowMath,rowBreaks:rowBreaks.slice(),
      page:sheets.length-1,length:sheet.d.length,hits:sheet.hits.length,objects:sheet.objects.length,pageBreaks:sheet.breaks.length,
      history:Array.from(history,([ch,list])=>[ch,list.slice()]),fallback:[...fallback],missing:[...missing],breaks:breaks.length,
      math:new Map(mathHistory.get(random)),motion:{...motion},rand:random.snapshot(),wave:waves.snapshot(),drift:drift.snapshot()})
@@ -11937,12 +11984,12 @@ $('save').onclick=()=>{
 function strokes(d){
  const result=[]
  function add(a,b,c,depth=0){
-  const mid=(p,q)=>p.map((x,i)=>(x+q[i])/2)
+  const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2]
   const ab=mid(a,b),bc=mid(b,c),m=mid(ab,bc),ac=mid(a,c)
   if(depth>10||Math.hypot(m[0]-ac[0],m[1]-ac[1])<.025-1e-10)result.at(-1).push(c)
   else{add(a,ab,m,depth+1);add(m,bc,c,depth+1)}
  }
- for(const [cmd,args] of Array.from(d.matchAll(/([MLQ])([^MLQ]+)/g),m=>m.slice(1))){
+ for(const [,cmd,args] of d.matchAll(/([MLQ])([^MLQ]+)/g)){
   const p=args.trim().split(/[ ,]+/).map(Number)
   if(p.some(v=>!Number.isFinite(v))||p.length!==(cmd==='Q'?4:2))throw Error('Ошибка координат')
   if(cmd==='M')result.push([p])
@@ -11977,7 +12024,7 @@ for(const id of [...sideFields.L,...sideFields.R,'sideMode','gridHeight','gridY'
    const i=doc.sheets.findIndex((s,i)=>paperSide(i).key===target)
    if(i!==-1)doc.index=i
   }
-  reflowCurrent()
+  queueLayout(true)
  }
 }
 function setPaperTest(active){
@@ -12027,13 +12074,13 @@ function sheetAxes(index=previews.get(mode)?.index||0){
   const y0=+$('gridY').value
   const valid=[...sideFields[side.key],'gridHeight','gridY','bookWidth','bookHeight','topCell'].every(id=>$(id).value!==''&&$(id).validity.valid)
   const [minX,maxX,minY,maxY]=printLimits()
+  const shift=pageShift(index),pair=paired()
   return {
-  label:paired()?'Печать по очереди · общий Y, второй ноль сдвинут вправо.':'Тетрадь · +X вправо, +Y вверх. Печатается только выбранная страница.',
+  label:pair?'Печать по очереди · общий Y, второй ноль сдвинут вправо.':'Тетрадь · +X вправо, +Y вверх. Печатается только выбранная страница.',
   point(x,y){
    if(!valid)throw Error('Проверь размеры и координаты в разделе «Тетрадь».')
-   const shift=pageShift(index)
-   const X=+(+(side.start+x-13).toFixed(3)+shift).toFixed(3),Y=+(y0-y+15).toFixed(3)
-   if(paired()&&(X>maxX||X<minX)){
+   const X=mm3(mm3(side.start+x-13)+shift),Y=mm3(y0-y+15)
+   if(pair&&(X>maxX||X<minX)){
     const machine=+(X-minX).toFixed(3)
     throw Error('Страница '+(index+1)+' · от машинного нуля X '+machine+' мм. Доступно 0–'+pairWidth+' мм. Сдвинь рамку '+(machine<0?'вправо':'влево')+'.')
    }
@@ -12254,11 +12301,16 @@ function inkCommands(lines,p,speed,adaptive,arcs){
 }
 let jobTelemetry=()=>null
 const motionPattern=/^G([123]) X(-?\d+\.\d+) Y(-?\d+\.\d+)(?: I(-?\d+\.\d+) J(-?\d+\.\d+))?(?: F([1-9]\d*))?$/
+const recentEstimates=[]
 function estimatePlot(code){
  const board=jobTelemetry(),cfg=board?.settings||{}
  const val=(id,fallback)=>cfg[id]||+$(id)?.value||fallback
  const xy=Math.min(val('accX',900),val('accY',900)),az=val('accZ',300)
  const jd=val('junction',.01)
+ const down=printPen('down')
+ const key=[xy,az,jd,down,...(board?.pos||[])]
+ const cached=recentEstimates.find(e=>e.key.length===key.length&&key.every((v,i)=>e.key[i]===v)&&e.code===code)
+ if(cached)return {...cached.value}
  const moves=[]
  let pos=board?.pos?.slice(0,2),z=board?.pos?.[2],feed=0,air=0,arcs=0,up=true
  function add(len,v,a,entry,exit){
@@ -12278,7 +12330,7 @@ function estimatePlot(code){
    if(!pen)return null
    const dest=+pen[1]
    if(z!==undefined)add(Math.abs(dest-z),+pen[2]/60,az)
-   z=dest;up=line!==printPen('down');continue
+   z=dest;up=line!==down;continue
   }
   if(['G21','G90','G94','G94 G17','G54'].includes(line))continue
   const m=motionPattern.exec(line)
@@ -12312,7 +12364,12 @@ function estimatePlot(code){
   seconds+=(2*peak-begin-end)/a+cruise/peak
   end=begin
  }
- return {seconds:Math.max(seconds,code.length/11520),air,arcs}
+ const value={seconds:Math.max(seconds,code.length/11520),air,arcs}
+ if(code.length<1000000){
+  recentEstimates.unshift({key,code,value})
+  if(recentEstimates.length>5)recentEstimates.pop()
+ }
+ return {...value}
 }
 function quickPaths(raw){
  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
@@ -12378,18 +12435,46 @@ for(const id of ['flowInk','routeInk','inkArcs','cornerFeed'])$(id).onchange=()=
  $('ready').checked=false
  updateMachine()
 }
-function program(bounds){
+function program(bounds,previewOnly=false){
  if(layoutTask)throw Error('Дождись обновления конспекта.')
- if(!paired())return pageCode(bounds,previews.get(mode).index)
+ if(!paired())return pageCode(bounds,previews.get(mode).index,previewOnly)
  if(!$('useG54').checked)throw Error('Для автоматического перехода нужен G54.')
  const doc=previews.get(mode),i=doc.index-doc.index%2
  if(doc.sheets[i+1]&&(!$('foldX').value||!$('foldX').validity.valid))throw Error('Укажи расстояние от рабочего нуля до сгиба в мм.')
- const a=pageCode(bounds,i)
+ const a=pageCode(bounds,i,previewOnly)
  if(!doc.sheets[i+1])return a
  // Full pen lift at the fold. No stroke joining across pages.
- return a+pageCode(bounds,i+1).split('\n').slice(4+$('up').value.split('|').length).join('\n')
+ return a+pageCode(bounds,i+1,previewOnly).split('\n').slice(4+$('up').value.split('|').length).join('\n')
 }
-function pageCode(bounds,page){
+// Cache only sheet-space geometry. Recompute calibration, bounds, feeds,
+// pen commands and the final G-code on every call, including USB jobs.
+const routeCache=[]
+function pageRoute(d,quick){
+ const join=flowing(),route=quick&&$('routeInk').checked
+ const i=routeCache.findIndex(e=>e.quick===quick&&e.join===join&&e.route===route&&e.d===d)
+ if(i>=0){
+  const [hit]=routeCache.splice(i,1)
+  routeCache.unshift(hit)
+  return hit
+ }
+ const raw=strokes(d)
+ let paths=quick?quickPaths(raw):raw
+ if(join){
+  paths=continuousInk(paths)
+  for(let pass=0;pass<2;pass++){
+   const joined=continuousInk(routeInk(paths))
+   if(joined.length===paths.length){paths=joined;break}
+   paths=joined
+  }
+ }else if(route)paths=routeInk(paths)
+ const entry={d,quick,join,route,paths,rawCount:raw.length}
+ if(d.length<=1200000){
+  routeCache.unshift(entry)
+  if(routeCache.length>5)routeCache.pop()
+ }
+ return entry
+}
+function pageCode(bounds,page,previewOnly=false){
 
  const up=printPen('up'),down=printPen('down'),speed=+$('feed').value,fast=extraPrint()?24000:+$('travel').value
  if(!up||!down||up===down||![speed,fast].every(n=>Number.isSafeInteger(n)&&n>0))throw Error('Укажи разные команды пера и положительные целые скорости.')
@@ -12397,29 +12482,30 @@ function pageCode(bounds,page){
  const lines=['G21','G90','G94']
  if($('useG54').checked)lines.push('G54')
  const pen=cmd=>lines.push(...cmd.split('|').map(s=>s.trim()))
- const raw=strokes(previews.get(mode).sheets[page].d)
  const quick=$('gridMode').checked&&$('quickGrid').checked
- let paths=quick?quickPaths(raw):raw
- if(flowing()){
-  paths=continuousInk(paths)
-  for(let pass=0;pass<2;pass++){
-   const joined=continuousInk(routeInk(paths))
-   if(joined.length===paths.length){paths=joined;break}
-   paths=joined
-  }
- }else if(quick&&$('routeInk').checked)paths=routeInk(paths)
+ const route=pageRoute(previews.get(mode).sheets[page].d,quick)
+ const {paths,rawCount}=route
  const arcs=quick&&$('inkArcs').checked
  if(arcs)lines[2]='G94 G17'
 
- if(bounds){bounds.lifts=(bounds.lifts||0)+paths.length;bounds.raw=(bounds.raw||0)+raw.length}
+ if(bounds){bounds.lifts=(bounds.lifts||0)+paths.length;bounds.raw=(bounds.raw||0)+rawCount}
+ // Only the UI may reuse arc fitting. Validate every converted coordinate
+ // against current travel limits even when the preview appears unchanged.
+ const adaptive=quick&&$('cornerFeed').checked
+ const prev=previewOnly&&route.preview
+ const same=prev&&prev.arcs===arcs&&prev.adaptive===adaptive&&prev.speed===speed
+ const segments=previewOnly?[]:null
  pen(up)
- for(const line of paths){
-  const pts=line.map(([x,y])=>{
+ for(let n=0;n<paths.length;n++){
+  const line=paths[n],old=same&&prev.segments[n]
+  let reuse=!!old
+  const pts=line.map(([x,y],i)=>{
    if(book){
     const u=book.start+x-13
     if(u<2.269||u>size.w+2.271||y<15-size.top-.001||y>15-size.top+size.h+.001)throw Error('Штрих за границей тетради')
    }else if(x<0||x>210||y<0||y>297)throw Error('Штрих за границей листа')
    ;[x,y]=axes.point(x,y)
+   if(reuse&&(!Object.is(old.pts[i][0],x)||!Object.is(old.pts[i][1],y)))reuse=false
    if(bounds){
     bounds.x0=Math.min(bounds.x0,x);bounds.x1=Math.max(bounds.x1,x)
     bounds.y0=Math.min(bounds.y0,y);bounds.y1=Math.max(bounds.y1,y)
@@ -12428,9 +12514,16 @@ function pageCode(bounds,page){
   })
   lines.push('G1 X'+pts[0][0].toFixed(3)+' Y'+pts[0][1].toFixed(3)+' F'+fast)
   pen(down)
-  inkCommands(lines,pts,speed,quick&&$('cornerFeed').checked,arcs)
+  if(!previewOnly)inkCommands(lines,pts,speed,adaptive,arcs)
+  else{
+   const segment=reuse?old:{pts,commands:[]}
+   if(!reuse)inkCommands(segment.commands,pts,speed,adaptive,arcs)
+   for(const cmd of segment.commands)lines.push(cmd)
+   segments.push(segment)
+  }
   pen(up)
  }
+ if(previewOnly)route.preview={arcs,adaptive,speed,segments}
  return lines.join('\n')+'\n'
 }
 function updateMachine(){
@@ -12455,7 +12548,7 @@ function updateMachine(){
  if($('save').disabled){$('info').textContent='Исправь ошибки текста.';return}
  try{
  const bounds={x0:Infinity,x1:-Infinity,y0:Infinity,y1:-Infinity}
- const code=program(bounds)
+ const code=program(bounds,true)
  const eta=estimatePlot(code)
  if(eta&&bounds.lifts){
   const sec=Math.max(1,Math.round(eta.seconds))
@@ -12491,7 +12584,9 @@ $('gc').onclick=()=>{
  link.href=URL.createObjectURL(new Blob([program()],{type:'text/plain'}))
  link.download=paired()?'spread-'+(1+Math.floor(previews.get(mode).index/2))+'.gcode':exportName('gcode');link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
-render()
+// Initialize controls without laying out a saved draft in the wrong profile.
+restoringDraft=true
+render(undefined,false,null,'')
 ;(()=>{
 'use strict'
 const axes=['X','Y','Z']
@@ -12614,6 +12709,8 @@ try{
   if(!profile.notebookUI&&!$('gridMode').checked&&!$('useG54').checked&&!$('up').value&&!$('down').value)$('gridMode').click()
  }else $('gridMode').click()
 }catch{$('savedState').textContent='Настройки не загрузились. Проверь профиль.'}
+restoringDraft=false
+if(renderedSource!==$('source').value)queueLayout()
 document.addEventListener('framechange',save)
 function paperSwatches(){
  for(const key of ['R','L']){
